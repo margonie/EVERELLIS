@@ -722,8 +722,17 @@ async function renderAdmin() {
             <h3>${escapeHTML(c.surname)} ${escapeHTML(c.name)}</h3>
             <p>Имэйл: ${escapeHTML(c.email || "")}</p>
             <p>Нэвтрэх нэр: ${escapeHTML(c.username)}</p>
-            <p>Анхдагч дүр: ${escapeHTML(c.character_name)}</p>
-            <p>Хоёрдогч дүр: ${escapeHTML(c.second_character_name)}</p>
+           <p>Анхдагч дүр: ${escapeHTML(c.character_name)}</p>
+<p class="character-update-date">
+  Анхдагч дүр шинэчилсэн:
+  ${formatCharacterUpdateDate(c.primary_character_updated_at)}
+</p>
+
+<p>Хоёрдогч дүр: ${escapeHTML(c.second_character_name)}</p>
+<p class="character-update-date">
+  Хоёрдогч дүр шинэчилсэн:
+  ${formatCharacterUpdateDate(c.secondary_character_updated_at)}
+</p>
             <p>Хот: ${escapeHTML(c.city)}</p>
             <p>Өргөө: ${escapeHTML(c.house)}</p>
             <p>Цол: ${escapeHTML(c.tsol)}</p>
@@ -775,8 +784,17 @@ async function renderAdmin() {
             <h3>${escapeHTML(c.surname)} ${escapeHTML(c.name)}</h3>
             <p>Имэйл: ${escapeHTML(c.email || "")}</p>
             <p>Нэвтрэх нэр: ${escapeHTML(c.username)}</p>
-            <p>Анхдагч дүр: ${escapeHTML(c.character_name)}</p>
-            <p>Хоёрдогч дүр: ${escapeHTML(c.second_character_name)}</p>
+           <p>Анхдагч дүр: ${escapeHTML(c.character_name)}</p>
+<p class="character-update-date">
+  Анхдагч дүр шинэчилсэн:
+  ${formatCharacterUpdateDate(c.primary_character_updated_at)}
+</p>
+
+<p>Хоёрдогч дүр: ${escapeHTML(c.second_character_name)}</p>
+<p class="character-update-date">
+  Хоёрдогч дүр шинэчилсэн:
+  ${formatCharacterUpdateDate(c.secondary_character_updated_at)}
+</p>
             <p>Хот: ${escapeHTML(c.city)}</p>
             <p>Өргөө: ${escapeHTML(c.house)}</p>
             <p>Цол: ${escapeHTML(c.tsol)}</p>
@@ -1149,6 +1167,18 @@ function hideNotification() {
   if (notification) {
     notification.classList.remove("show");
   }
+}
+function formatCharacterUpdateDate(date) {
+  if (!date) return "Одоогоор шинэчлээгүй";
+
+  return new Intl.DateTimeFormat("mn-MN", {
+    timeZone: "Asia/Ulaanbaatar",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(date));
 }
 function formatCharacterUpdateDate(date) {
   if (!date) return "Одоогоор шинэчлээгүй";
