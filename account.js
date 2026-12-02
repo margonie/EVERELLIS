@@ -408,28 +408,44 @@ async function renderDashboard() {
       "Тавтай морил, " + citizen.name + "!";
 
     // Иргэний мэдээлэл
+    // Иргэний мэдээлэл
     const fields = [
       ["Овог", citizen.surname],
       ["Нэр", citizen.name],
-
       ["Хот", citizen.city],
       ["Өргөө", citizen.house],
       ["Цол", citizen.tsol],
       ["Албан тушаал", citizen.albantushaal],
-      ["Анхдагч дүр", citizen.character_name],
-      ["Хоёрдогч дүр", citizen.second_character_name],
     ];
 
-    document.getElementById("citizenInfo").innerHTML = fields
-      .map(
-        ([label, value]) => `
-          <div class="info-item">
-            <small>${escapeHTML(label)}</small>
-            <strong>${escapeHTML(value ?? "-")}</strong>
-          </div>
-        `,
-      )
-      .join("");
+    document.getElementById("citizenInfo").innerHTML =
+      fields
+        .map(
+          ([label, value]) => `
+    <div class="info-item">
+      <small>${escapeHTML(label)}</small>
+      <strong>${escapeHTML(value ?? "-")}</strong>
+    </div>
+  `,
+        )
+        .join("") +
+      `
+    <div class="info-item">
+      <small>Анхдагч дүр</small>
+      <strong>${escapeHTML(citizen.character_name ?? "-")}</strong>
+      <span class="character-update-date">
+        Сүүлд шинэчилсэн: ${formatCharacterUpdateDate(citizen.primary_character_updated_at)}
+      </span>
+    </div>
+
+    <div class="info-item">
+      <small>Хоёрдогч дүр</small>
+      <strong>${escapeHTML(citizen.second_character_name ?? "-")}</strong>
+      <span class="character-update-date">
+        Сүүлд шинэчилсэн: ${formatCharacterUpdateDate(citizen.secondary_character_updated_at)}
+      </span>
+    </div>
+  `;
 
     // Дансны дугаар
     document.getElementById("myAccount").textContent =
@@ -505,18 +521,30 @@ async function editCitizen() {
   );
   if (secondCharacter === null) return;
 
+  const now = new Date().toISOString();
+
+  const updateData = {
+    surname: surname.trim(),
+    name: name.trim(),
+    city: city.trim(),
+    house: house.trim(),
+    tsol: tsol.trim(),
+    albantushaal: albantushaal.trim(),
+    character_name: character.trim(),
+    second_character_name: secondCharacter.trim(),
+  };
+
+  if (character.trim() !== (citizen.character_name || "")) {
+    updateData.primary_character_updated_at = now;
+  }
+
+  if (secondCharacter.trim() !== (citizen.second_character_name || "")) {
+    updateData.secondary_character_updated_at = now;
+  }
+
   const { data: updatedCitizen, error: updateError } = await supabaseClient
     .from("citizens")
-    .update({
-      surname: surname.trim(),
-      name: name.trim(),
-      city: city.trim(),
-      house: house.trim(),
-      tsol: tsol.trim(),
-      albantushaal: albantushaal.trim(),
-      character_name: character.trim(),
-      second_character_name: secondCharacter.trim(),
-    })
+    .update(updateData)
     .eq("id", user.id)
     .select()
     .maybeSingle();
@@ -894,19 +922,32 @@ async function adminEdit(id) {
   const account_number = prompt("Данс:", c.account_number || "");
   if (account_number === null) return;
 
+  const { error: updateError } = await supabaseClient.from("citizens");
+  const now = new Date().toISOString();
+
+  const updateData = {
+    surname: surname.trim(),
+    name: name.trim(),
+    character_name: character.trim(),
+    second_character_name: secondCharacter.trim(),
+    city: city.trim(),
+    house: house.trim(),
+    tsol: tsol.trim(),
+    albantushaal: albantushaal.trim(),
+    account_number: account_number.trim(),
+  };
+
+  if (character.trim() !== (c.character_name || "")) {
+    updateData.primary_character_updated_at = now;
+  }
+
+  if (secondCharacter.trim() !== (c.second_character_name || "")) {
+    updateData.secondary_character_updated_at = now;
+  }
+
   const { error: updateError } = await supabaseClient
     .from("citizens")
-    .update({
-      surname: surname.trim(),
-      name: name.trim(),
-      character_name: character.trim(),
-      second_character_name: secondCharacter.trim(),
-      city: city.trim(),
-      house: house.trim(),
-      tsol: tsol.trim(),
-      albantushaal: albantushaal.trim(),
-      account_number: account_number.trim(),
-    })
+    .update(updateData)
     .eq("id", id);
 
   if (updateError) {
@@ -1109,6 +1150,18 @@ function hideNotification() {
   if (notification) {
     notification.classList.remove("show");
   }
+}
+function formatCharacterUpdateDate(date) {
+  if (!date) return "Одоогоор шинэчлээгүй";
+
+  return new Intl.DateTimeFormat("mn-MN", {
+    timeZone: "Asia/Ulaanbaatar",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(date));
 }
 // ===================================
 // HTML TEXT PROTECTION

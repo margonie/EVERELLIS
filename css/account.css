@@ -359,3 +359,12 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
+.character-update-date {
+  display: block;
+  margin-top: 8px;
+  color: #c9a45e;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
