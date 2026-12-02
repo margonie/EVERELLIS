@@ -922,7 +922,6 @@ async function adminEdit(id) {
   const account_number = prompt("Данс:", c.account_number || "");
   if (account_number === null) return;
 
-  const { error: updateError } = await supabaseClient.from("citizens");
   const now = new Date().toISOString();
 
   const updateData = {
