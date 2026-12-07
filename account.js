@@ -2157,6 +2157,8 @@ async function addLawChapter() {
   }
 
   const nextOrder = existing?.length ? existing[0].sort_order + 1 : 1;
+  console.log("selectedLawId:", selectedLawId);
+  console.log("selectedLawId type:", typeof selectedLawId);
 
   const { data, error } = await supabaseClient
     .from("law_chapters")
