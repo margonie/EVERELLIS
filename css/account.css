@@ -376,3 +376,18 @@
   letter-spacing: 0.4px;
   opacity: 0.85;
 }
+.danger-btn {
+  background: #8b2525;
+  color: #fff;
+  border: 1px solid #c54b4b;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.danger-btn:hover {
+  background: #b52d2d;
+  box-shadow: 0 0 15px #b52d2d66;
+}

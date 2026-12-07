@@ -2439,3 +2439,51 @@ async function transferFunds(event) {
     button.textContent = "ШИЛЖҮҮЛЭХ";
   }
 }
+// =====================================
+// ХУУЛИЙН БҮЛЭГ УСТГАХ
+// =====================================
+
+async function deleteLawChapter() {
+  if (!isLawAdmin()) {
+    alert("Зөвхөн админ бүлэг устгах эрхтэй.");
+    return;
+  }
+
+  if (!selectedLawId || !selectedChapterId) {
+    alert("Эхлээд устгах бүлгээ сонгоно уу.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Та энэ бүлгийг устгахдаа итгэлтэй байна уу?\n\n" +
+      "Анхаар: Тухайн бүлгийн бүх зүйл, заалт хамт устах боломжтой.\n" +
+      "Энэ үйлдлийг буцаах боломжгүй.",
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { error } = await window.supabaseClient
+      .from("law_chapters")
+      .delete()
+      .eq("id", selectedChapterId)
+      .eq("law_id", selectedLawId);
+
+    if (error) throw error;
+
+    alert("Хуулийн бүлгийг амжилттай устгалаа.");
+
+    selectedChapterId = null;
+
+    const chapterSelect = document.getElementById("adminChapterSelect");
+
+    if (chapterSelect) {
+      chapterSelect.value = "";
+    }
+
+    await renderAdminChapters();
+  } catch (error) {
+    console.error("Chapter delete error:", error);
+    alert("Бүлэг устгахад алдаа гарлаа: " + error.message);
+  }
+}
