@@ -1788,11 +1788,10 @@ async function renderAdminLaws() {
 
   // Өмнөх сонголт байвал хадгална, үгүй бол эхний хуулийг сонгоно
   const lawStillExists = data.some(
-    (law) => Number(law.id) === Number(previousLawId),
+    (law) => String(law.id) === String(previousLawId),
   );
 
-  selectedLawId = lawStillExists ? Number(previousLawId) : Number(data[0].id);
-
+  selectedLawId = lawStillExists ? String(previousLawId) : String(data[0].id);
   lawSelect.value = String(selectedLawId);
 
   function updateLawStatus() {
@@ -1865,11 +1864,11 @@ async function renderAdminChapters() {
     select.appendChild(option);
   });
 
-  selectedChapterId = Number(select.value);
+  selectedChapterId = String(select.value);
 
   // Бүлэг солих үед тухайн бүлгийн зүйлүүдийг харуулах
   select.onchange = async function () {
-    selectedChapterId = Number(this.value);
+    selectedChapterId = String(this.value);
     await renderAdminArticles();
   };
 
