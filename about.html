@@ -3,11 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a10" />
     <title>Хаант улсын тухай | Everellis de Valmont</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Noto+Sans+Mongolian:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
-  <body>
+  <body class="about-page">
     <header>
       <a href="index.html" class="brand">
         <div class="brand-icon"><span>♛</span></div>
@@ -16,6 +24,7 @@
           <div class="brand-sub">ХААНТ УЛСЫН АЛБАН ЁСНЫ ЦАХИМ ХУУДАС</div>
         </div>
       </a>
+
       <button
         class="menu-btn"
         id="menuBtn"
@@ -25,84 +34,264 @@
       >
         ☰
       </button>
+
       <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
         <a href="about.html" class="active">ХААНТ УЛС</a>
-
         <a href="map.html">ГАЗРЫН ЗУРАГ</a>
         <a href="laws.html">ХУУЛЬ</a>
         <a href="events.html">ЭВЕНТ</a>
-        <a href="account.html" class="active">ИРГЭНИЙ БҮРТГЭЛ</a>
+        <a href="account.html">ИРГЭНИЙ БҮРТГЭЛ</a>
       </nav>
     </header>
 
-    <main>
-      <div class="container">
-        <div class="eyebrow">I — ХААНТ УЛСЫН ТУХАЙ</div>
+    <main class="about-main">
+      <!-- HERO -->
+      <section class="about-hero">
+        <div class="about-hero-art" aria-hidden="true">
+          <div class="about-orbit orbit-one"></div>
+          <div class="about-orbit orbit-two"></div>
+          <div class="about-orbit orbit-three"></div>
+          <div class="about-sun"></div>
+          <div class="about-arch">
+            <div class="arch-inner"></div>
+          </div>
+          <div class="about-hero-crown">♛</div>
+        </div>
 
-        <h1 class="title">ЭВЕРЕЛЛИСИЙН ХААНТ УЛС</h1>
+        <div class="about-hero-content">
+          <div class="about-kicker">
+            <span></span>
+            THE ROYAL ARCHIVE · EST. 300 YEARS
+            <span></span>
+          </div>
 
-        <p class="description">
-          Регнум Эвэреллис де Валмонт нь гурван зуун жилийн түүх, өв уламжлал,
-          язгууртны ёс жаяг, хааны эрх мэдэлд тулгуурласан тусгаар тогтносон
-          титэмт хаант улс юм. Валмонтын эртний хааны угсааны дор нэгдсэн тус
-          улс нь хаант ёсны уламжлал, төрийн тогтвортой байдал, язгууртны эрхэм
-          чанар, үндэсний эв нэгдлийг эрхэмлэдэг.
-        </p>
-        <div class="baiguullaguud">
-          <div class="baiguullaga">
-            <button class="baiguullaga-btn terguun">
-              <small>эгэл ардаас ихэс дээдэс хүртэлх зэрэг дэв</small>
-              <a href="ranks.html"> <h2>ХЭРГЭМ ЗЭРГИЙН ДАРААЛАЛ</h2></a>
-            </button>
+          <p class="about-roman">REGNUM EVERELLIS DE VALMONT</p>
+
+          <h1>
+            НЭГ ТИТЭМ.<br />
+            <span>НЭГ ХААНТ УЛС.</span>
+          </h1>
+
+          <p class="about-hero-description">
+            Гурван зуун жилийн түүх, үе дамжсан өв уламжлал, хааны титмийн дор
+            нэгдсэн Эвэреллисийн хаант улс.
+          </p>
+
+          <a href="#kingdom-story" class="about-discover">
+            <span class="discover-line"></span>
+            ХААНТ УЛСТАЙ ТАНИЛЦАХ
+            <span class="discover-arrow">↓</span>
+          </a>
+        </div>
+
+        <div class="about-hero-index">
+          <span>CHAPTER I</span>
+          <span>THE CROWN & THE KINGDOM</span>
+        </div>
+      </section>
+
+      <!-- KINGDOM STORY -->
+      <section class="about-story" id="kingdom-story">
+        <div class="about-section-label">
+          <span>01</span>
+          <span>THE KINGDOM</span>
+          <span></span>
+        </div>
+
+        <div class="about-story-grid">
+          <div class="about-story-heading">
+            <p class="about-overline">A LEGACY THROUGH GENERATIONS</p>
+            <h2>
+              ЭВЕРЕЛЛИСИЙН<br />
+              <span>ӨВ УЛАМЖЛАЛ</span>
+            </h2>
+
+            <div class="about-ornament">✦ ───── ♛ ───── ✦</div>
+          </div>
+
+          <div class="about-story-text">
+            <p class="about-lead">
+              Регнум Эвэреллис де Валмонт нь гурван зуун жилийн түүх, өв
+              уламжлал, язгууртны ёс жаяг, хааны эрх мэдэлд тулгуурласан тусгаар
+              тогтносон титэмт хаант улс юм.
+            </p>
+
+            <p>
+              Валмонтын эртний хааны угсааны дор нэгдсэн тус улс нь хаант ёсны
+              уламжлал, төрийн тогтвортой байдал, язгууртны эрхэм чанар,
+              үндэсний эв нэгдлийг эрхэмлэдэг.
+            </p>
+
+            <p>
+              Эвэреллисийн оршин тогтнол нь зөвхөн хаан ширээ, титмээр
+              хэмжигдэхгүй. Энэ нь үе дамжин уламжлагдах түүх, язгууртны нэр
+              төр, төрийн ёс жаяг, ард түмний нэгдмэл байдлын илэрхийлэл юм.
+            </p>
           </div>
         </div>
-        <p class="description">
-          Тус улс нь өргөн эрх мэдэл бүхий холимог хаант засаглалтай бөгөөд
-          төрийн тэргүүн нь Хаан эсвэл Хатан хаан байна. Төрийн эрх мэдлийг
-          тэргүүн зөвлөл, титмийн зөвлөл болон дээд шүүхийн байгууллагуудаар
-          дамжуулан хэрэгжүүлнэ.
-        </p>
-        <div class="baiguullaguud">
-          <div class="baiguullaga">
-            <button class="baiguullaga-btn terguun">
-              <small>ХУУЛЬ ТОГТООХ</small>
-              <a href="terguun.html"> <h2>ТЭРГҮҮН ЗӨВЛӨЛ</h2></a>
-            </button>
+      </section>
+
+      <!-- GOVERNMENT -->
+      <section class="about-government">
+        <div class="about-section-label">
+          <span>02</span>
+          <span>THE ROYAL GOVERNMENT</span>
+          <span></span>
+        </div>
+
+        <div class="about-government-intro">
+          <p class="about-overline">THE STRUCTURE OF POWER</p>
+          <h2>ТӨРИЙН <span>ТОГТОЛЦОО</span></h2>
+          <p>
+            Хааны титмийн дор нэгдсэн төрийн байгууллагууд, эрх мэдлийн
+            хуваарилалт болон хаант улсын удирдлагын бүтэц.
+          </p>
+        </div>
+
+        <div class="about-government-feature">
+          <div class="government-emblem">♛</div>
+          <div>
+            <span>THE SOVEREIGN</span>
+            <h3>ХААН / ХАТАН ХААН</h3>
+            <p>
+              Төрийн тэргүүн бөгөөд хаант улсын бүрэн эрхт байдлын бэлгэдэл.
+            </p>
+          </div>
+          <div class="government-number">00</div>
+        </div>
+
+        <div class="about-institutions">
+          <a href="terguun.html" class="institution-card">
+            <div class="institution-top">
+              <span>LEGISLATIVE AUTHORITY</span>
+              <span class="institution-number">01</span>
+            </div>
+            <div class="institution-symbol">⚖</div>
+            <h3>ТЭРГҮҮН ЗӨВЛӨЛ</h3>
+            <p>Хууль тогтоох байгууллага</p>
+            <div class="institution-bottom">
+              <span>ДЭЛГЭРЭНГҮЙ</span>
+              <span>↗</span>
+            </div>
+          </a>
+
+          <a href="titmiin.html" class="institution-card">
+            <div class="institution-top">
+              <span>EXECUTIVE AUTHORITY</span>
+              <span class="institution-number">02</span>
+            </div>
+            <div class="institution-symbol">♜</div>
+            <h3>ТИТМИЙН ЗӨВЛӨЛ</h3>
+            <p>Гүйцэтгэх үүрэг бүхий байгууллага</p>
+            <div class="institution-bottom">
+              <span>ДЭЛГЭРЭНГҮЙ</span>
+              <span>↗</span>
+            </div>
+          </a>
+
+          <a href="deed-shuuh.html" class="institution-card">
+            <div class="institution-top">
+              <span>JUDICIAL AUTHORITY</span>
+              <span class="institution-number">03</span>
+            </div>
+            <div class="institution-symbol">⚜</div>
+            <h3>ДЭЭД ШҮҮХ</h3>
+            <p>Шүүх эрх мэдлийн байгууллага</p>
+            <div class="institution-bottom">
+              <span>ДЭЛГЭРЭНГҮЙ</span>
+              <span>↗</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- NOBILITY -->
+      <section class="about-ranks">
+        <div class="ranks-art" aria-hidden="true">♛</div>
+
+        <div class="ranks-content">
+          <div class="about-section-label">
+            <span>03</span>
+            <span>THE NOBILITY</span>
+            <span></span>
           </div>
 
-          <div class="baiguullaga">
-            <button class="baiguullaga-btn titmiin">
-              <small>ГҮЙЦЭТГЭХ ҮҮРЭГ</small>
-              <a href="titmiin.html"><h2>ТИТМИЙН ЗӨВЛӨЛ</h2></a>
-            </button>
+          <p class="about-overline">HONOUR · HERITAGE · STATUS</p>
+
+          <h2>
+            ХЭРГЭМ ЗЭРГИЙН<br />
+            <span>ӨВ УЛАМЖЛАЛ</span>
+          </h2>
+
+          <p>
+            Эгэл ардаас ихэс дээдэс хүртэлх нийгмийн зэрэг дэв, хэргэм цолны
+            уламжлалт дараалал.
+          </p>
+
+          <a href="ranks.html" class="about-outline-button">
+            ХЭРГЭМ ЗЭРГИЙН ДАРААЛАЛ
+            <span>↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- TERRITORIES -->
+      <section class="about-territories">
+        <div class="about-section-label">
+          <span>04</span>
+          <span>THE TERRITORIES</span>
+          <span></span>
+        </div>
+
+        <div class="territories-heading">
+          <div>
+            <p class="about-overline">FIVE CITIES · ONE KINGDOM</p>
+            <h2>ХААНТ УЛСЫН <span>НУТАГ ДЭВСГЭР</span></h2>
           </div>
 
-          <div class="baiguullaga">
-            <button class="baiguullaga-btn deed">
-              <small>ШҮҮХ БАЙГУУЛЛАГА</small>
-              <a href="deed-shuuh.html"><h2>ДЭЭД ШҮҮХ</h2></a>
-            </button>
+          <p>
+            Нэгэн титмийн дор орших хотууд, өөр өөрийн онцлог, уламжлал бүхий
+            Эвэреллисийн нутаг дэвсгэр.
+          </p>
+        </div>
+
+        <div class="territory-feature">
+          <div class="territory-capital-art">
+            <div class="capital-orbit"></div>
+            <div class="capital-symbol">♛</div>
+            <span>THE ROYAL CAPITAL</span>
+          </div>
+
+          <div class="territory-capital-info">
+            <span class="capital-label">SPECIAL ADMINISTRATIVE STATUS</span>
+            <h3>ARCELIA</h3>
+            <p>
+              Хаант улсын нийслэл Arcelia нь бүс нутгуудаас хараат бус тусгай
+              захиргааны статустай бөгөөд хааны ордон, төрийн дээд
+              байгууллагуудын төв байрладаг.
+            </p>
+            <a href="map.html">ГАЗРЫН ЗУРАГ ҮЗЭХ ↗</a>
           </div>
         </div>
-        <p class="description">
-          Эвэреллис улс нь дөрвөн томоохон бүс нутагт хуваагддаг. Үүнд
-          Aurevayne, Solméria, Eldoria болон Vaelthéra багтана. Бүс бүр өөрийн
-          язгууртны удирдах угсаа, захиргааны онцлог, залгамжлалын уламжлалтай.
-          Харин Vaelthéra бүс нь эхийн эрхт ёсны өвөрмөц тогтолцоогоороо бусад
-          бүсээс ялгардаг. Улсын нийслэл Arcelia нь бүс нутгуудаас хараат бус
-          тусгай захиргааны статустай бөгөөд хааны ордон, төрийн дээд
-          байгууллагуудын төв байрладаг.
-        </p>
-        <a href="map.html" class="gold-button"> ГАЗРЫН ЗУРАГ →</a>
-        <br />
-        <br />
-        <p class="description">
-          Регнум Эвэреллис де Валмонтын оршин тогтнол нь зөвхөн хаан ширээ,
-          титмээр хэмжигдэхгүй. Энэ нь үе дамжин уламжлагдах түүх, язгууртны нэр
-          төр, төрийн ёс жаяг, ард түмний нэгдмэл байдлын илэрхийлэл юм.
-        </p>
-      </div>
+
+        <div class="territory-note">
+          <span>THE FIVE CITIES OF EVERELLIS</span>
+          <span>UNA CORONA UNUM REGNUM</span>
+        </div>
+      </section>
+
+      <!-- FINAL -->
+      <section class="about-ending">
+        <div class="ending-crown">♛</div>
+        <p>REGNUM EVERELLIS DE VALMONT</p>
+        <h2>
+          ТҮҮХЭЭР<br />
+          <span>МӨНХӨРНӨ.</span>
+        </h2>
+        <div class="ending-ornament">✦ ───────── ✦</div>
+        <span class="ending-motto"> UNA CORONA · UNUM REGNUM </span>
+      </section>
     </main>
 
     <footer>
