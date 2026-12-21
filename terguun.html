@@ -1,170 +1,410 @@
 <!doctype html>
 <html lang="mn">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a10" />
+
     <title>Тэргүүн зөвлөл | Regnum Everellis de Valmont</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+Mongolian:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
-  <body>
+  <body class="council-page">
     <header class="header">
-      <div class="logo">
-        <a href="index.html">REGNUM EVERELLIS</a>
-      </div>
+      <a href="index.html" class="council-brand">
+        <span class="council-brand-symbol">♛</span>
+        <span>
+          <strong>REGNUM EVERELLIS</strong>
+          <small>DE VALMONT</small>
+        </span>
+      </a>
 
-      <nav>
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Цэс нээх"
+        aria-expanded="false"
+        onclick="toggleMenu()"
+      >
+        ☰
+      </button>
+
+      <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
         <a href="about.html">ХААНТ УЛС</a>
+        <a href="terguun.html" class="active">ТЭРГҮҮН ЗӨВЛӨЛ</a>
         <a href="titmiin.html">ТИТМИЙН ЗӨВЛӨЛ</a>
         <a href="deed-shuuh.html">ДЭЭД ШҮҮХ</a>
       </nav>
     </header>
 
-    <main class="council-page">
+    <main class="council-main">
+      <!-- HERO -->
       <section class="council-hero">
-        <p class="eyebrow">REGNUM EVERELLIS DE VALMONT</p>
+        <div class="council-hero-decoration" aria-hidden="true">
+          <div class="council-halo"></div>
+          <div class="council-halo halo-two"></div>
+          <div class="council-hero-emblem">⚖</div>
+          <div class="council-hero-crown">♛</div>
+        </div>
 
-        <div class="royal-line"></div>
+        <div class="council-hero-content">
+          <div class="council-kicker">
+            <span></span>
+            THE SUPREME LEGISLATIVE AUTHORITY
+            <span></span>
+          </div>
 
-        <h1>ТЭРГҮҮН ЗӨВЛӨЛ</h1>
+          <p class="council-roman">REGNUM EVERELLIS DE VALMONT</p>
 
-        <p class="subtitle">ХУУЛЬ ТОГТООХ ДЭЭД БАЙГУУЛЛАГА</p>
+          <h1>
+            ТЭРГҮҮН<br />
+            <span>ЗӨВЛӨЛ</span>
+          </h1>
 
-        <div class="royal-line"></div>
+          <div class="council-title-line"></div>
 
-        <p class="hero-description">
-          Хаант улсын тусгаар тогтнол, төрийн тогтвортой байдал, ард иргэдийн
-          эрх ашгийг хамгаалах хууль тогтоох дээд байгууллага.
-        </p>
+          <p class="council-subtitle">ХУУЛЬ ТОГТООХ ДЭЭД БАЙГУУЛЛАГА</p>
+
+          <p class="council-hero-description">
+            Хаант улсын тусгаар тогтнол, төрийн тогтвортой байдал, ард иргэдийн
+            эрх ашгийг хамгаалах хууль тогтоох дээд байгууллага.
+          </p>
+
+          <a href="#council-about" class="council-discover">
+            ЗӨВЛӨЛИЙН ТУХАЙ
+            <span>↓</span>
+          </a>
+        </div>
+
+        <div class="council-hero-index">
+          <span>ROYAL INSTITUTION</span>
+          <span>CHAPTER I · LEGISLATURE</span>
+        </div>
       </section>
 
-      <section class="council-content">
-        <div class="council-section">
-          <span class="section-number">I</span>
-          <h2>ЗӨВЛӨЛИЙН ТУХАЙ</h2>
-
-          <p>
-            Тэргүүн зөвлөл нь Regnum Everellis de Valmont хаант улсын хууль
-            тогтоох эрх мэдлийг хэрэгжүүлэгч үндсэн байгууллага юм.
-          </p>
-
-          <p>
-            Тус байгууллага нь улсын хууль, дүрэм журмыг боловсруулах, хэлэлцэх,
-            батлах болон төрийн бодлогын үндсэн чиглэлийг тодорхойлоход
-            оролцоно.
-          </p>
+      <!-- ABOUT -->
+      <section class="council-content" id="council-about">
+        <div class="council-section-label">
+          <span>I</span>
+          <span>THE INSTITUTION</span>
+          <span></span>
         </div>
 
-        <div class="council-section">
-          <span class="section-number">II</span>
-          <h2>ҮНДСЭН ЧИГ ҮҮРЭГ</h2>
+        <div class="council-about-grid">
+          <div class="council-about-heading">
+            <p class="council-overline">THE FOUNDATION OF LAW</p>
 
-          <div class="duty-grid">
-            <div class="duty-card">
-              <h3>01</h3>
-              <h4>Хууль тогтоох</h4>
-              <p>Шинэ хууль, журам боловсруулах болон батлах.</p>
-            </div>
+            <h2>
+              ЗӨВЛӨЛИЙН<br />
+              <span>ТУХАЙ</span>
+            </h2>
 
-            <div class="duty-card">
-              <h3>02</h3>
-              <h4>Төрийн бодлого</h4>
-              <p>Хаант улсын хөгжлийн бодлогыг хэлэлцэх.</p>
-            </div>
-
-            <div class="duty-card">
-              <h3>03</h3>
-              <h4>Хяналт тавих</h4>
-              <p>Төрийн байгууллагуудын үйл ажиллагаанд хяналт тавих.</p>
-            </div>
-
-            <div class="duty-card">
-              <h3>04</h3>
-              <h4>Төлөөлөх</h4>
-              <p>Ард иргэдийн санал, хүсэлтийг хэлэлцэх.</p>
-            </div>
+            <div class="council-ornament">✦ ───── ⚖ ───── ✦</div>
           </div>
-        </div>
 
-        <div class="council-section">
-          <span class="section-number">III</span>
-          <h2>ЗОХИОН БАЙГУУЛАЛТ</h2>
+          <div class="council-about-text">
+            <p class="council-lead">
+              Тэргүүн зөвлөл нь Regnum Everellis de Valmont хаант улсын хууль
+              тогтоох эрх мэдлийг хэрэгжүүлэгч үндсэн байгууллага юм.
+            </p>
 
-          <div class="structure">
-            <div class="structure-box supreme">
-              <small>ДЭЭД УДИРДЛАГА</small>
-              <h3>Эзэн хаан</h3>
-            </div>
+            <p>
+              Тус байгууллага нь улсын хууль, дүрэм журмыг боловсруулах,
+              хэлэлцэх, батлах болон төрийн бодлогын үндсэн чиглэлийг
+              тодорхойлоход оролцоно.
+            </p>
 
-            <div class="structure-connector"></div>
-
-            <div class="structure-box">
-              <small>УДИРДЛАГЫН БҮРЭЛДЭХҮҮН</small>
-              <br />
-              <br />
-
-              <h3>Crown prince/princesses</h3>
-              <small>титэмт ханхүү/гүнж</small>
-              <h3>Duke/Duchess</h3>
-              <small>хотын удирдагч нар</small>
-              <h3>Marquess/Marchioness</h3>
-              <small>зөвлөлийн гишүүд</small>
-              <h3>Lord chief Justice</h3>
-              <small>Их заргач</small>
-              <h3>Royal Chancellor</h3>
-              <small> Хааны зөвлөх</small>
-            </div>
-
-            <div class="structure-connector"></div>
-
-            <div class="structure-box">
-              <small>ДОТООД ҮЙЛ АЖИЛЛАГАА</small>
-              <br />
-              <br />
-              <h4>Гишүүн сонгон шалгаруулах</h4>
-              <br />
-              <h4>Гишүүнээр баламжлах</h4>
-              <br />
-              <h4>Тангараг өргөх</h4>
-              <br />
-              <h4>Хуралдаан зарлах</h4>
-              <br />
-              <h4>Асуудал дэвшүүлэх</h4>
-              <br />
-              <h4>Хэлэлцүүлэг явуулах</h4>
-              <br />
-              <h4>Санал хураалт явуулах</h4>
-              <br />
-              <h4>Шийдвэр батлах</h4>
-              <br />
-              <h4>Хааны нэрийн өмнөөс соёрхуулах</h4>
-            </div>
-          </div>
-        </div>
-
-        <div class="council-section">
-          <span class="section-number">IV</span>
-          <h2>ЗӨВЛӨЛИЙН ЗАРЧИМ</h2>
-
-          <div class="principles">
-            <span>ХУУЛЬ ДЭЭДЛЭХ</span>
-            <span>ШУДАРГА ЁС</span>
-            <span>ХАРИУЦЛАГА</span>
-            <span>ТӨРИЙН ТОГТВОРТОЙ БАЙДАЛ</span>
+            <p>
+              Хаант улсын хууль ёсны тогтолцоо, төрийн байгууллагуудын
+              хариуцлага, иргэдийн эрх ашгийг хамгаалах нь зөвлөлийн үйл
+              ажиллагааны үндсэн зорилго юм.
+            </p>
           </div>
         </div>
       </section>
 
-      <div class="back-area">
-        <a href="about.html" class="back-button">← БУЦАХ</a>
-      </div>
+      <!-- DUTIES -->
+      <section class="council-duties">
+        <div class="council-section-label">
+          <span>II</span>
+          <span>THE RESPONSIBILITIES</span>
+          <span></span>
+        </div>
+
+        <div class="council-section-heading">
+          <p class="council-overline">FOUR PILLARS OF AUTHORITY</p>
+          <h2>ҮНДСЭН <span>ЧИГ ҮҮРЭГ</span></h2>
+          <p>
+            Тэргүүн зөвлөлийн үйл ажиллагааг тодорхойлох үндсэн дөрвөн чиглэл.
+          </p>
+        </div>
+
+        <div class="duty-grid">
+          <article class="duty-card">
+            <div class="duty-card-top">
+              <span>LEGISLATION</span>
+              <span>01</span>
+            </div>
+            <div class="duty-icon">⚖</div>
+            <h3>Хууль тогтоох</h3>
+            <p>Шинэ хууль, журам боловсруулах, хэлэлцэх болон батлах.</p>
+            <div class="duty-card-bottom">THE LAW</div>
+          </article>
+
+          <article class="duty-card">
+            <div class="duty-card-top">
+              <span>POLICY</span>
+              <span>02</span>
+            </div>
+            <div class="duty-icon">♜</div>
+            <h3>Төрийн бодлого</h3>
+            <p>Хаант улсын хөгжлийн бодлого, үндсэн чиглэлийг хэлэлцэх.</p>
+            <div class="duty-card-bottom">THE STATE</div>
+          </article>
+
+          <article class="duty-card">
+            <div class="duty-card-top">
+              <span>OVERSIGHT</span>
+              <span>03</span>
+            </div>
+            <div class="duty-icon">✧</div>
+            <h3>Хяналт тавих</h3>
+            <p>Төрийн байгууллагуудын үйл ажиллагаанд хяналт тавих.</p>
+            <div class="duty-card-bottom">THE ORDER</div>
+          </article>
+
+          <article class="duty-card">
+            <div class="duty-card-top">
+              <span>REPRESENTATION</span>
+              <span>04</span>
+            </div>
+            <div class="duty-icon">♧</div>
+            <h3>Төлөөлөх</h3>
+            <p>Ард иргэдийн санал, хүсэлтийг хэлэлцэх.</p>
+            <div class="duty-card-bottom">THE PEOPLE</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- STRUCTURE -->
+      <section class="council-structure-section">
+        <div class="council-section-label">
+          <span>III</span>
+          <span>THE ORGANIZATION</span>
+          <span></span>
+        </div>
+
+        <div class="council-section-heading">
+          <p class="council-overline">THE HIERARCHY OF AUTHORITY</p>
+          <h2>ЗОХИОН <span>БАЙГУУЛАЛТ</span></h2>
+          <p>
+            Тэргүүн зөвлөлийн удирдлагын бүрэлдэхүүн болон дотоод үйл
+            ажиллагааны бүтэц.
+          </p>
+        </div>
+
+        <div class="structure">
+          <div class="structure-box supreme">
+            <div class="structure-box-symbol">♛</div>
+            <small>ДЭЭД УДИРДЛАГА</small>
+            <h3>ЭЗЭН ХААН</h3>
+            <p>THE SOVEREIGN</p>
+          </div>
+
+          <div class="structure-connector">
+            <span></span>
+          </div>
+
+          <div class="structure-box leadership">
+            <div class="structure-heading">
+              <span>THE LEADERSHIP</span>
+              <span>01 — 05</span>
+            </div>
+
+            <div class="structure-role">
+              <span class="role-number">01</span>
+              <div>
+                <h3>Crown Prince / Princesses</h3>
+                <small>Титэмт ханхүү / гүнж</small>
+              </div>
+            </div>
+
+            <div class="structure-role">
+              <span class="role-number">02</span>
+              <div>
+                <h3>Duke / Duchess</h3>
+                <small>Хотын удирдагч нар</small>
+              </div>
+            </div>
+
+            <div class="structure-role">
+              <span class="role-number">03</span>
+              <div>
+                <h3>Marquess / Marchioness</h3>
+                <small>Зөвлөлийн гишүүд</small>
+              </div>
+            </div>
+
+            <div class="structure-role">
+              <span class="role-number">04</span>
+              <div>
+                <h3>Lord Chief Justice</h3>
+                <small>Их заргач</small>
+              </div>
+            </div>
+
+            <div class="structure-role">
+              <span class="role-number">05</span>
+              <div>
+                <h3>Royal Chancellor</h3>
+                <small>Хааны зөвлөх</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="structure-connector">
+            <span></span>
+          </div>
+
+          <div class="structure-box operations">
+            <div class="structure-heading">
+              <span>INTERNAL PROCEEDINGS</span>
+              <span>THE PROCESS</span>
+            </div>
+
+            <div class="operation-grid">
+              <div class="operation-item">
+                <span>01</span>
+                <p>Гишүүн сонгон шалгаруулах</p>
+              </div>
+
+              <div class="operation-item">
+                <span>02</span>
+                <p>Гишүүнээр томилогдох</p>
+              </div>
+
+              <div class="operation-item">
+                <span>03</span>
+                <p>Тангараг өргөх</p>
+              </div>
+
+              <div class="operation-item">
+                <span>04</span>
+                <p>Хуралдаан зарлах</p>
+              </div>
+
+              <div class="operation-item">
+                <span>05</span>
+                <p>Асуудал дэвшүүлэх</p>
+              </div>
+
+              <div class="operation-item">
+                <span>06</span>
+                <p>Хэлэлцүүлэг явуулах</p>
+              </div>
+
+              <div class="operation-item">
+                <span>07</span>
+                <p>Санал хураалт явуулах</p>
+              </div>
+
+              <div class="operation-item">
+                <span>08</span>
+                <p>Шийдвэр батлах</p>
+              </div>
+
+              <div class="operation-item">
+                <span>09</span>
+                <p>Хааны нэрийн өмнөөс соёрхуулах</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRINCIPLES -->
+      <section class="council-principles">
+        <div class="council-section-label">
+          <span>IV</span>
+          <span>THE PRINCIPLES</span>
+          <span></span>
+        </div>
+
+        <div class="principles-content">
+          <div class="principles-emblem">⚖</div>
+
+          <p class="council-overline">THE FOUNDATION OF THE COUNCIL</p>
+
+          <h2>
+            ЗӨВЛӨЛИЙН<br />
+            <span>ЗАРЧИМ</span>
+          </h2>
+
+          <p class="principles-description">
+            Төрийн үйл ажиллагаа, хууль тогтоох үйл явцад баримтлах үндсэн үнэт
+            зүйлс.
+          </p>
+        </div>
+
+        <div class="principles-list">
+          <div class="principle-item">
+            <span>01</span>
+            <strong>ХУУЛЬ ДЭЭДЛЭХ</strong>
+            <span>THE RULE OF LAW</span>
+          </div>
+
+          <div class="principle-item">
+            <span>02</span>
+            <strong>ШУДАРГА ЁС</strong>
+            <span>JUSTICE</span>
+          </div>
+
+          <div class="principle-item">
+            <span>03</span>
+            <strong>ХАРИУЦЛАГА</strong>
+            <span>RESPONSIBILITY</span>
+          </div>
+
+          <div class="principle-item">
+            <span>04</span>
+            <strong>ТӨРИЙН ТОГТВОРТОЙ БАЙДАЛ</strong>
+            <span>STATE STABILITY</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENDING -->
+      <section class="council-ending">
+        <div class="council-ending-symbol">⚖</div>
+        <p>REGNUM EVERELLIS DE VALMONT</p>
+
+        <h2>
+          ХУУЛЬ БОЛ<br />
+          <span>ТӨРИЙН СУУРЬ.</span>
+        </h2>
+
+        <div class="council-ending-ornament">✦ ───────── ✦</div>
+
+        <a href="about.html" class="council-back-button">
+          ← ХААНТ УЛСЫН ТАНИЛЦУУЛГА
+        </a>
+      </section>
     </main>
 
     <footer>
       <p>REGNUM EVERELLIS DE VALMONT</p>
       <small>ХААНТ УЛСЫН АЛБАН ЁСНЫ ЦАХИМ ХУУДАС</small>
     </footer>
+
+    <script src="js/main.js"></script>
   </body>
 </html>

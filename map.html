@@ -1,40 +1,23 @@
 <!doctype html>
 <html lang="mn">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Хаант улсын газрын зураг</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a10" />
 
-    <style>
-      .map-box {
-        background: #101722;
-        border: 1px solid var(--border);
-        padding: 20px;
-      }
-      .map-box svg {
-        width: 100%;
-        min-height: 350px;
-      }
-      .region {
-        fill: #34483d;
-        stroke: #c9a45e;
-        stroke-width: 2;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-      .region:hover {
-        fill: #9a8051;
-      }
-      .region-label {
-        fill: #f0d8a5;
-        font-size: 13px;
-        text-anchor: middle;
-      }
-    </style>
+    <title>Хаант улсын газрын зураг | Everellis de Valmont</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+Mongolian:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+
+  <body class="map-page">
     <header>
       <a href="index.html" class="brand">
         <div class="brand-icon"><span>♛</span></div>
@@ -43,6 +26,7 @@
           <div class="brand-sub">ХААНТ УЛСЫН АЛБАН ЁСНЫ ЦАХИМ ХУУДАС</div>
         </div>
       </a>
+
       <button
         class="menu-btn"
         id="menuBtn"
@@ -52,85 +36,355 @@
       >
         ☰
       </button>
+
       <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
         <a href="about.html">ХААНТ УЛС</a>
-
         <a href="map.html" class="active">ГАЗРЫН ЗУРАГ</a>
         <a href="laws.html">ХУУЛЬ</a>
         <a href="events.html">ЭВЕНТ</a>
-        <a href="account.html" class="active">ИРГЭНИЙ БҮРТГЭЛ</a>
+        <a href="account.html">ИРГЭНИЙ БҮРТГЭЛ</a>
       </nav>
     </header>
 
-    <div class="map-container">
-      <div class="map-heading">
-        <small>REGNUM EVERELLIS DE VALMONT</small>
-        <h1>ХААНТ УЛСЫН ГАЗРЫН ЗУРАГ</h1>
-        <p>Хот болон мужийн нэр дээр дарж дэлгэрэнгүй танилцана уу.</p>
-      </div>
+    <main class="royal-map-main">
+      <!-- INTRO -->
+      <section class="map-hero">
+        <div class="map-hero-decoration">♛</div>
 
-      <div class="map-box">
-        <svg
-          class="kingdom-map"
-          viewBox="0 0 800 570"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <!-- ХОЙД МУЖ -->
-          <a href="hoid.html" class="map-region north">
-            <path d="M230 55 L570 55 L650 180 L400 275 L150 180 Z" />
-            <text x="400" y="135" text-anchor="middle">AUREVAYNE</text>
-            <text x="400" y="160" text-anchor="middle" class="region-sub">
-              ХОЙД БҮС
-            </text>
-          </a>
+        <div class="map-hero-content">
+          <div class="map-eyebrow">
+            <span></span>
+            THE ROYAL CARTOGRAPHIC ARCHIVE
+            <span></span>
+          </div>
 
-          <!-- БАРУУН МУЖ -->
-          <a href="baruun.html" class="map-region west">
-            <path d="M150 180 L400 275 L400 350 L190 445 L65 340 L65 235 Z" />
-            <text x="200" y="300" text-anchor="middle">VAELTHERA</text>
-            <text x="200" y="325" text-anchor="middle" class="region-sub">
-              БАРУУН БҮС
-            </text>
-          </a>
+          <p class="map-roman">REGNUM EVERELLIS DE VALMONT</p>
 
-          <!-- ЗҮҮН МУЖ -->
-          <a href="zuun.html" class="map-region east">
-            <path d="M650 180 L735 235 L735 340 L610 445 L400 350 L400 275 Z" />
-            <text x="600" y="300" text-anchor="middle">ELDORIA</text>
-            <text x="600" y="325" text-anchor="middle" class="region-sub">
-              ЗҮҮН БҮС
-            </text>
-          </a>
+          <h1>
+            THE LANDS<br />
+            <span>OF EVERELLIS</span>
+          </h1>
 
-          <!-- ӨМНӨД МУЖ -->
-          <a href="urd.html" class="map-region south">
-            <path d="M190 445 L400 350 L610 445 L555 525 L245 525 Z" />
-            <text x="400" y="470" text-anchor="middle">SOLMERIA</text>
-            <text x="400" y="495" text-anchor="middle" class="region-sub">
-              ӨМНӨД БҮС
-            </text>
-          </a>
+          <p class="map-hero-description">
+            Нэгэн титмийн дор нэгдсэн таван хотын нутаг дэвсгэр, өв уламжлал
+            болон хаант улсын газарзүйн зураглал.
+          </p>
 
-          <!-- НИЙСЛЭЛ -->
-          <a href="niislel.html" class="capital-region">
-            <circle cx="400" cy="305" r="66" />
-            <circle cx="400" cy="305" r="53" class="capital-inner" />
+          <div class="map-hero-bottom">
+            <span>ROYAL ATLAS · VOL. I</span>
+            <span>EST. MMXXVI</span>
+          </div>
+        </div>
+      </section>
 
-            <text x="400" y="300" text-anchor="middle" class="crown">♛</text>
+      <!-- MAP -->
+      <section class="royal-atlas">
+        <div class="atlas-heading">
+          <div>
+            <p class="map-overline">THE KINGDOM'S TERRITORIES</p>
+            <h2>ХААНТ УЛСЫН <span>АТЛАС</span></h2>
+          </div>
 
-            <text x="400" y="325" text-anchor="middle" class="capital-name">
-              ARCELIA
-            </text>
-          </a>
-        </svg>
-      </div>
+          <div class="atlas-status">
+            <span class="status-dot"></span>
+            ROYAL TERRITORY
+          </div>
+        </div>
 
-      <div class="map-instruction">
-        <span>♛</span> Нийслэл — ARCELIA
-        <p>Таван хотын аль нэгийг сонгон танилцуулгын хуудсанд шилжинэ үү.</p>
-      </div>
-    </div>
+        <div class="atlas-frame">
+          <div class="atlas-topline">
+            <span>REGNUM EVERELLIS</span>
+            <span>MAP No. 001</span>
+          </div>
+
+          <div class="atlas-map-layout">
+            <!-- MAP SVG -->
+            <div class="atlas-map-visual">
+              <div class="map-grid-pattern"></div>
+
+              <div class="map-compass">
+                <span class="compass-n">N</span>
+                <div class="compass-symbol">✥</div>
+                <span class="compass-s">S</span>
+              </div>
+
+              <svg
+                class="kingdom-map"
+                viewBox="0 0 800 650"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Эвэреллисийн таван хотын газрын зураг"
+              >
+                <defs>
+                  <filter id="mapGlow">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+
+                  <pattern
+                    id="mapTexture"
+                    width="20"
+                    height="20"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle cx="3" cy="4" r="1" fill="#d7b77b" opacity=".16" />
+                    <circle
+                      cx="14"
+                      cy="13"
+                      r=".8"
+                      fill="#d7b77b"
+                      opacity=".1"
+                    />
+                  </pattern>
+                </defs>
+
+                <!-- TERRITORY OUTLINE -->
+                <path
+                  class="kingdom-outline"
+                  d="
+                  M210 75
+                  L310 48
+                  L450 62
+                  L560 100
+                  L655 175
+                  L720 260
+                  L700 380
+                  L640 470
+                  L590 550
+                  L470 585
+                  L340 590
+                  L225 550
+                  L135 470
+                  L75 365
+                  L90 245
+                  L135 150
+                  Z
+                "
+                />
+
+                <!-- NORTH: AUREVAYNE -->
+                <a href="hoid.html" class="atlas-region north">
+                  <path
+                    d="
+                  M210 75
+                  L310 48
+                  L450 62
+                  L560 100
+                  L625 175
+                  L400 270
+                  L175 175
+                  Z
+                "
+                  />
+                  <path
+                    d="M210 75 L310 48 L450 62 L560 100 L625 175 L400 270 L175 175 Z"
+                    class="region-texture"
+                  />
+                  <text x="400" y="142" class="map-city-name">AUREVAYNE</text>
+                  <text x="400" y="166" class="map-city-sub">
+                    NORTHERN TERRITORY
+                  </text>
+                  <text x="400" y="195" class="map-city-star">✦</text>
+                </a>
+
+                <!-- WEST: VAELTHERA -->
+                <a href="baruun.html" class="atlas-region west">
+                  <path
+                    d="
+                  M175 175
+                  L400 270
+                  L400 365
+                  L185 465
+                  L95 365
+                  L90 245
+                  Z
+                "
+                  />
+                  <path
+                    d="M175 175 L400 270 L400 365 L185 465 L95 365 L90 245 Z"
+                    class="region-texture"
+                  />
+                  <text x="215" y="305" class="map-city-name">VAELTHERA</text>
+                  <text x="215" y="330" class="map-city-sub">
+                    WESTERN TERRITORY
+                  </text>
+                  <text x="215" y="358" class="map-city-star">✦</text>
+                </a>
+
+                <!-- EAST: ELDORIA -->
+                <a href="zuun.html" class="atlas-region east">
+                  <path
+                    d="
+                  M625 175
+                  L710 245
+                  L720 365
+                  L640 465
+                  L400 365
+                  L400 270
+                  Z
+                "
+                  />
+                  <path
+                    d="M625 175 L710 245 L720 365 L640 465 L400 365 L400 270 Z"
+                    class="region-texture"
+                  />
+                  <text x="590" y="305" class="map-city-name">ELDORIA</text>
+                  <text x="590" y="330" class="map-city-sub">
+                    EASTERN TERRITORY
+                  </text>
+                  <text x="590" y="358" class="map-city-star">✦</text>
+                </a>
+
+                <!-- SOUTH: SOLMERIA -->
+                <a href="urd.html" class="atlas-region south">
+                  <path
+                    d="
+                  M185 465
+                  L400 365
+                  L640 465
+                  L590 550
+                  L470 585
+                  L340 590
+                  L225 550
+                  Z
+                "
+                  />
+                  <path
+                    d="M185 465 L400 365 L640 465 L590 550 L470 585 L340 590 L225 550 Z"
+                    class="region-texture"
+                  />
+                  <text x="400" y="485" class="map-city-name">SOLMERIA</text>
+                  <text x="400" y="510" class="map-city-sub">
+                    SOUTHERN TERRITORY
+                  </text>
+                  <text x="400" y="535" class="map-city-star">✦</text>
+                </a>
+
+                <!-- CAPITAL -->
+                <a href="niislel.html" class="atlas-capital">
+                  <circle cx="400" cy="318" r="76" class="capital-halo" />
+                  <circle cx="400" cy="318" r="61" class="capital-ring" />
+                  <circle cx="400" cy="318" r="48" class="capital-inner" />
+                  <text x="400" y="310" class="capital-crown">♛</text>
+                  <text x="400" y="339" class="capital-name">ARCELIA</text>
+                  <text x="400" y="355" class="capital-sub">ROYAL CAPITAL</text>
+                </a>
+
+                <!-- DECORATIVE MARKERS -->
+                <g class="map-decoration">
+                  <circle cx="120" cy="110" r="3" />
+                  <circle cx="680" cy="120" r="3" />
+                  <circle cx="110" cy="520" r="3" />
+                  <circle cx="690" cy="525" r="3" />
+                  <path
+                    d="M120 110 L150 130 M680 120 L650 140 M110 520 L140 500 M690 525 L660 500"
+                  />
+                </g>
+
+                <rect
+                  x="75"
+                  y="35"
+                  width="650"
+                  height="570"
+                  fill="url(#mapTexture)"
+                  pointer-events="none"
+                  opacity=".18"
+                />
+              </svg>
+
+              <div class="map-coordinate coordinate-one">48° 12' N</div>
+
+              <div class="map-coordinate coordinate-two">21° 45' E</div>
+            </div>
+
+            <!-- SIDE INFORMATION -->
+            <aside class="atlas-sidebar">
+              <div class="atlas-sidebar-title">
+                <span>INDEX OF TERRITORIES</span>
+                <span>05</span>
+              </div>
+
+              <a href="niislel.html" class="atlas-place capital-place">
+                <span class="place-number">00</span>
+                <span class="place-info">
+                  <strong>ARCELIA</strong>
+                  <small>THE ROYAL CAPITAL</small>
+                </span>
+                <span class="place-arrow">↗</span>
+              </a>
+
+              <a href="hoid.html" class="atlas-place">
+                <span class="place-number">01</span>
+                <span class="place-info">
+                  <strong>AUREVAYNE</strong>
+                  <small>NORTHERN TERRITORY</small>
+                </span>
+                <span class="place-arrow">↗</span>
+              </a>
+
+              <a href="baruun.html" class="atlas-place">
+                <span class="place-number">02</span>
+                <span class="place-info">
+                  <strong>VAELTHERA</strong>
+                  <small>WESTERN TERRITORY</small>
+                </span>
+                <span class="place-arrow">↗</span>
+              </a>
+
+              <a href="zuun.html" class="atlas-place">
+                <span class="place-number">03</span>
+                <span class="place-info">
+                  <strong>ELDORIA</strong>
+                  <small>EASTERN TERRITORY</small>
+                </span>
+                <span class="place-arrow">↗</span>
+              </a>
+
+              <a href="urd.html" class="atlas-place">
+                <span class="place-number">04</span>
+                <span class="place-info">
+                  <strong>SOLMERIA</strong>
+                  <small>SOUTHERN TERRITORY</small>
+                </span>
+                <span class="place-arrow">↗</span>
+              </a>
+
+              <div class="atlas-legend">
+                <div class="legend-symbol">♛</div>
+                <div>
+                  <strong>THE CROWN</strong>
+                  <small>ХААНТ УЛСЫН НИЙСЛЭЛ</small>
+                </div>
+              </div>
+
+              <p class="atlas-hint">
+                Хотын нэр дээр дарж тухайн хотын танилцуулгатай танилцана уу.
+              </p>
+            </aside>
+          </div>
+
+          <div class="atlas-bottomline">
+            <span>UNA CORONA · UNUM REGNUM</span>
+            <span>THE ROYAL CARTOGRAPHIC COLLECTION</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER MESSAGE -->
+      <section class="map-closing">
+        <div class="map-closing-symbol">✦</div>
+        <p>FIVE CITIES. ONE KINGDOM.</p>
+        <h2>
+          НЭГЭН ТИТМИЙН<br />
+          <span>ДОР НЭГДЭВ.</span>
+        </h2>
+        <a href="about.html">ХААНТ УЛСЫН ТУХАЙ →</a>
+      </section>
+    </main>
 
     <footer>
       <div>© 2026 <span>EVERELLIS DE VALMONT</span></div>

@@ -3,30 +3,419 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Хаант улсын хууль | Everellis de Valmont</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <title>Хууль цааз | Everellis de Valmont</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Noto+Sans+Mongolian:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0b1119;
+        --panel: #121c28;
+        --panel-light: #1a2938;
+        --silver: #a8b7c8;
+        --white: #e5eaf0;
+        --muted: #8292a4;
+        --line: rgba(168, 183, 200, 0.2);
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 50% -20%, #293b50 0%, transparent 55%),
+          linear-gradient(135deg, #080d14, #101a26 55%, #080d14);
+        color: var(--white);
+        font-family: "Noto Sans Mongolian", sans-serif;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.17;
+        background-image:
+          linear-gradient(rgba(168, 183, 200, 0.035) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(168, 183, 200, 0.035) 1px,
+            transparent 1px
+          );
+        background-size: 55px 55px;
+        mask-image: linear-gradient(to bottom, black, transparent 85%);
+      }
+
+      .ambient {
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: #718ba7;
+        filter: blur(180px);
+        opacity: 0.09;
+        pointer-events: none;
+        animation: ambientMove 12s ease-in-out infinite alternate;
+      }
+
+      .ambient.one {
+        top: -250px;
+        left: -150px;
+      }
+
+      .ambient.two {
+        bottom: -300px;
+        right: -150px;
+        animation-delay: -5s;
+      }
+
+      @keyframes ambientMove {
+        to {
+          transform: translate(100px, 80px) scale(1.2);
+        }
+      }
+
+      header {
+        height: 82px;
+        padding: 0 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        background: rgba(8, 14, 22, 0.78);
+        backdrop-filter: blur(18px);
+        position: relative;
+        z-index: 10;
+      }
+
+      .brand {
+        color: var(--white);
+        text-decoration: none;
+        font-family: "Cinzel", serif;
+        font-size: 19px;
+        letter-spacing: 3px;
+        font-weight: 700;
+      }
+
+      .brand span {
+        color: var(--silver);
+      }
+
+      nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      nav a {
+        color: #a8b4c2;
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 1px;
+        transition: 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: var(--white);
+      }
+
+      nav a.active::after {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 1px;
+        background: var(--silver);
+        margin-top: 6px;
+      }
+
+      #menuBtn {
+        display: none;
+        background: none;
+        border: 1px solid var(--line);
+        color: white;
+        padding: 8px 12px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      .hero {
+        max-width: 1100px;
+        margin: auto;
+        padding: 95px 25px 55px;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero-symbol {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 28px;
+        border: 1px solid rgba(168, 183, 200, 0.45);
+        transform: rotate(45deg);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 40px rgba(168, 183, 200, 0.08);
+      }
+
+      .hero-symbol span {
+        transform: rotate(-45deg);
+        font-size: 32px;
+        color: var(--silver);
+      }
+
+      .eyebrow {
+        font-family: "Cinzel", serif;
+        font-size: 11px;
+        letter-spacing: 5px;
+        color: var(--silver);
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-family: "Cinzel", serif;
+        font-size: clamp(32px, 6vw, 66px);
+        letter-spacing: 5px;
+        font-weight: 500;
+        background: linear-gradient(110deg, #718397, #f1f4f7, #9aabbd, #e5eaf0);
+        background-size: 250% auto;
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        animation: shine 7s linear infinite;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 250% center;
+        }
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 2;
+        margin-top: 20px;
+        letter-spacing: 1px;
+      }
+
+      .hero-line {
+        width: 110px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--silver),
+          transparent
+        );
+        margin: 30px auto 0;
+      }
+
+      .section-label {
+        max-width: 1050px;
+        margin: 10px auto 25px;
+        padding: 0 25px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--silver);
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .law-list {
+        max-width: 1050px;
+        padding: 0 25px 100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .law-card {
+        min-height: 150px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        padding: 27px 28px;
+        text-decoration: none;
+        color: var(--white);
+        background: linear-gradient(
+          125deg,
+          rgba(34, 49, 65, 0.75),
+          rgba(14, 23, 33, 0.92)
+        );
+        border: 1px solid var(--line);
+        overflow: hidden;
+        transition: 0.4s ease;
+      }
+
+      .law-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          transparent,
+          rgba(205, 218, 231, 0.08),
+          transparent
+        );
+        transform: translateX(-120%);
+        transition: 0.7s;
+      }
+
+      .law-card:hover::before {
+        transform: translateX(120%);
+      }
+
+      .law-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(196, 211, 226, 0.55);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .law-number {
+        flex-shrink: 0;
+        font-family: "Cinzel", serif;
+        font-size: 32px;
+        color: #8799ad;
+        font-weight: 500;
+      }
+
+      .law-info {
+        flex: 1;
+        position: relative;
+        z-index: 1;
+      }
+
+      .law-info small {
+        display: block;
+        color: #8292a4;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+      }
+
+      .law-info h2 {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.8;
+      }
+
+      .law-info p {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+
+      .law-arrow {
+        font-size: 22px;
+        color: var(--silver);
+        transition: 0.3s;
+        position: relative;
+        z-index: 1;
+      }
+
+      .law-card:hover .law-arrow {
+        transform: translateX(7px);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 20px;
+        text-align: center;
+        color: #78889a;
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      footer strong {
+        display: block;
+        font-family: "Cinzel", serif;
+        color: var(--silver);
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      @media (max-width: 700px) {
+        header {
+          padding: 0 20px;
+        }
+
+        .brand {
+          font-size: 14px;
+        }
+
+        #menuBtn {
+          display: block;
+        }
+
+        nav {
+          display: none;
+          position: absolute;
+          top: 82px;
+          left: 0;
+          width: 100%;
+          padding: 25px;
+          background: #0d1621;
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          gap: 22px;
+          align-items: flex-start;
+        }
+
+        nav.open {
+          display: flex;
+        }
+
+        .hero {
+          padding-top: 75px;
+        }
+
+        .law-list {
+          grid-template-columns: 1fr;
+        }
+
+        .law-card {
+          min-height: 125px;
+          padding: 20px;
+          gap: 18px;
+        }
+
+        .law-number {
+          font-size: 25px;
+        }
+      }
+    </style>
   </head>
 
-  <body class="laws-page">
-    <header>
-      <a href="index.html" class="brand">
-        <div class="brand-icon"><span>♛</span></div>
-        <div>
-          <div class="brand-name">EVERELLIS DE VALMONT</div>
-          <div class="brand-sub">ХААНТ УЛСЫН АЛБАН ЁСНЫ ЦАХИМ ХУУДАС</div>
-        </div>
-      </a>
+  <body>
+    <div class="ambient one"></div>
+    <div class="ambient two"></div>
 
-      <button
-        type="button"
-        class="menu-btn"
-        id="menuBtn"
-        aria-label="Цэс нээх"
-        aria-expanded="false"
-        onclick="toggleMenu()"
-      >
-        ☰
-      </button>
+    <header>
+      <a href="index.html" class="brand">EVERELLIS <span>DE VALMONT</span></a>
+
+      <button id="menuBtn" onclick="toggleMenu()">☰</button>
 
       <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
@@ -38,97 +427,93 @@
       </nav>
     </header>
 
-    <main class="laws-main">
-      <div class="container">
-        <div class="eyebrow">IV — ХААНЫ ЗАРЛИГ, ХУУЛЬ ТОГТООМЖ</div>
-
-        <h1 class="title">ХААНТ УЛСЫН ХУУЛЬ</h1>
-
-        <p class="description">
-          Хаант улсын дотоод журам, иргэдийн эрх, үүрэг болон төрийн байгууллын
-          үндсэн зарчмууд.
+    <main>
+      <section class="hero">
+        <div class="hero-symbol"><span>♜</span></div>
+        <div class="eyebrow">THE IMPERIAL ARCHIVE</div>
+        <h1>ROYAL CODEX</h1>
+        <p>
+          ТИТЭМТ ХААНТ УЛСЫН ХУУЛЬ ЦААЗЫН АЛБАН ЁСНЫ АРХИВ
+          <br />
+          Нэг титэм. Нэг хууль. Нэг ирээдүй.
         </p>
+        <div class="hero-line"></div>
+      </section>
 
-        <div class="law-list">
-          <a href="undsen.html" class="card law-card">
-            <div class="law-number">I</div>
-            <div class="law-content">
-              <h3>ҮНДСЭН ХУУЛЬ</h3>
-              <p>
-                Хаант улсын төрийн байгуулал, засаглалын бүтэц болон төрийн эрх
-                мэдлийн үндсэн зарчмыг тодорхойлно.
-              </p>
-              <span class="law-link">ДЭЛГЭРЭНГҮЙ УНШИХ →</span>
-            </div>
-          </a>
+      <div class="section-label">THE LAWS OF EVERELLIS</div>
 
-          <a href="irgenii.html" class="card law-card">
-            <div class="law-number">II</div>
-            <div class="law-content">
-              <h3>ИРГЭНИЙ ТУХАЙ ХУУЛЬ</h3>
-              <p>
-                Иргэдийн хоорондын харилцаа, нэр болон дүрийн давхардал,
-                харьяалал, хувийн эрх, үүрэгтэй холбоотой асуудлыг зохицуулна.
-              </p>
-              <span class="law-link">ДЭЛГЭРЭНГҮЙ УНШИХ →</span>
-            </div>
-          </a>
+      <section class="law-list">
+        <a href="undsen.html" class="law-card">
+          <div class="law-number">I</div>
+          <div class="law-info">
+            <small>CODEX · 001</small>
+            <h2>Үндсэн хууль</h2>
+            <p>Хаант улсын үндсэн зарчим, засаглал</p>
+          </div>
+          <div class="law-arrow">→</div>
+        </a>
 
-          <a href="hurungiin.html" class="card law-card">
-            <div class="law-number">III</div>
-            <div class="law-content">
-              <h3>ХӨРӨНГИЙН ТУХАЙ ХУУЛЬ</h3>
-              <p>
-                Зоос, харш, эд хөрөнгө, өмчлөл, худалдаа болон санхүүгийн
-                харилцааг зохицуулна.
-              </p>
-              <span class="law-link">ДЭЛГЭРЭНГҮЙ УНШИХ →</span>
-            </div>
-          </a>
+        <a href="irgenii.html" class="law-card">
+          <div class="law-number">II</div>
+          <div class="law-info">
+            <small>CODEX · 002</small>
+            <h2>Иргэний тухай хууль</h2>
+            <p>Иргэний эрх, үүрэг, эрх зүйн байдал</p>
+          </div>
+          <div class="law-arrow">→</div>
+        </a>
 
-          <a href="shuuntaslah.html" class="card law-card">
-            <div class="law-number">IV</div>
-            <div class="law-content">
-              <h3>ШҮҮН ТАСЛАХ ТУХАЙ ХУУЛЬ</h3>
-              <p>
-                Шүүхийн бүтэц, шүүн таслах ажиллагааны дараалал, маргаан
-                шийдвэрлэх болон шүүхийн шийдвэр гаргах журмыг тогтооно.
-              </p>
-              <span class="law-link">ДЭЛГЭРЭНГҮЙ УНШИХ →</span>
-            </div>
-          </a>
+        <a href="hurungiin.html" class="law-card">
+          <div class="law-number">III</div>
+          <div class="law-info">
+            <small>CODEX · 003</small>
+            <h2>Хөрөнгийн тухай хууль</h2>
+            <p>Өмч хөрөнгө, эдийн засгийн зохицуулалт</p>
+          </div>
+          <div class="law-arrow">→</div>
+        </a>
 
-          <a href="zurchliin.html" class="card law-card">
-            <div class="law-number">V</div>
-            <div class="law-content">
-              <h3>ДЭГ ЖУРМЫН ТУХАЙ ХУУЛЬ</h3>
-              <p>
-                Хаант улсын дэг журам, тогтоосон хэм хэмжээг зөрчсөн үйлдэлд
-                хүлээлгэх хариуцлага, шийтгэлийн төрлийг тодорхойлно.
-              </p>
-              <span class="law-link">ДЭЛГЭРЭНГҮЙ УНШИХ →</span>
-            </div>
-          </a>
+        <a href="shuuntaslah.html" class="law-card">
+          <div class="law-number">IV</div>
+          <div class="law-info">
+            <small>CODEX · 004</small>
+            <h2>Шүүн таслах тухай хууль</h2>
+            <p>Шүүхийн тогтолцоо, шударга ёс</p>
+          </div>
+          <div class="law-arrow">→</div>
+        </a>
 
-          <a href="titem.html" class="card law-card">
-            <div class="law-number">VI</div>
-            <div class="law-content">
-              <h3>ТИТМИЙН ТУХАЙ ХУУЛЬ</h3>
-              <p>
-                Хаан ширээ залгамжлах дараалал, хаан ширээ өвлүүлэх нөхцөл,
-                угсаа залгамжлал болон улсын дээд байгууллагуудын эрх зүйн
-                байдлыг зохицуулна.
-              </p>
-              <span class="law-link">ДЭЛГЭРЭНГҮЙ УНШИХ →</span>
-            </div>
-          </a>
-        </div>
-      </div>
+        <a href="zurchliin.html" class="law-card">
+          <div class="law-number">V</div>
+          <div class="law-info">
+            <small>CODEX · 005</small>
+            <h2>Зөрчлийн тухай хууль</h2>
+            <p>Зөрчил, хариуцлага, шийдвэрлэлт</p>
+          </div>
+          <div class="law-arrow">→</div>
+        </a>
+
+        <a href="titem.html" class="law-card">
+          <div class="law-number">VI</div>
+          <div class="law-info">
+            <small>CODEX · 006</small>
+            <h2>Титмийн тухай хууль</h2>
+            <p>Титэм, залгамжлал, хааны эрх мэдэл</p>
+          </div>
+          <div class="law-arrow">→</div>
+        </a>
+      </section>
     </main>
 
     <footer>
-      <div>© 2026 <span>EVERELLIS DE VALMONT</span></div>
-      <div>ХААНЫ ХУУЛЬ ТОГТООМЖ</div>
+      <strong>EVERELLIS DE VALMONT</strong>
+      THE IMPERIAL ARCHIVE · EST. 2026
     </footer>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("navMenu").classList.toggle("open");
+      }
+    </script>
   </body>
 </html>

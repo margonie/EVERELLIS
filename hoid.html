@@ -1,155 +1,803 @@
 <!doctype html>
 <html lang="mn">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AUREVAYNE | Regnum Everellis</title>
+    <title>ELDORIA | Regnum Everellis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+Mongolian:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
       * {
         box-sizing: border-box;
-      }
-      body {
         margin: 0;
-        background: #23171d;
-        color: #834467;
-        font-family: Georgia, serif;
+        padding: 0;
       }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --green: #9fbd91;
+        --light: #d8e8c9;
+        --deep: #0b110d;
+        --panel: #151e17;
+        --border: #526b4c;
+        --muted: #aebba7;
+      }
+
+      body {
+        background: var(--deep);
+        color: #e0e8dc;
+        font-family: "Noto Sans Mongolian", sans-serif;
+        overflow-x: hidden;
+      }
+
       header {
-        padding: 25px 8%;
-        border-bottom: 1px solid #536a80;
+        position: relative;
+        z-index: 10;
+        padding: 22px 7%;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        border-bottom: 1px solid var(--border);
+        background: #0b110d;
       }
+
       .logo {
-        color: #d0e5f6;
+        color: var(--green);
+        font-family: "Cinzel", serif;
         letter-spacing: 4px;
       }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
       nav a {
-        color: #d0e5f6;
+        color: #bdcbb6;
         text-decoration: none;
-        margin-left: 20px;
-        font-size: 12px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        transition: 0.3s;
       }
+
+      nav a:hover {
+        color: #e4f2d5;
+      }
+
+      /* HERO */
+
       .hero {
+        min-height: 650px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
-        padding: 110px 20px;
-        background: radial-gradient(#711515, #23171d 50%);
+        padding: 100px 20px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at center,
+          #34513a 0%,
+          #1c3022 40%,
+          #0b110d 78%
+        );
       }
-      .hero small {
+
+      .hero:before,
+      .hero:after {
+        content: "";
+        position: absolute;
+        width: 450px;
+        height: 450px;
+        border: 1px solid #b6d09b22;
+        border-radius: 50%;
+      }
+
+      .hero:after {
+        width: 570px;
+        height: 570px;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-label {
+        color: #b6d09b;
+        font-family: "Cinzel", serif;
         letter-spacing: 6px;
-        color: #d0e5f6;
+        font-size: 11px;
       }
+
+      .hero-symbol {
+        font-size: 65px;
+        color: #b6d09b;
+        margin: 25px;
+        text-shadow: 0 0 35px #b6d09b88;
+      }
+
       h1 {
-        font-size: clamp(40px, 7vw, 75px);
-        letter-spacing: 8px;
-        color: #d0e5f6;
-        margin: 25px 0;
+        font-family: "Cinzel", serif;
+        font-size: clamp(48px, 9vw, 100px);
+        letter-spacing: 10px;
+        background: linear-gradient(
+          110deg,
+          #799b6d,
+          #e0f0ca,
+          #9fbd91,
+          #f0f7df,
+          #799b6d
+        );
+        background-size: 250% auto;
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        animation: shine 7s linear infinite;
       }
-      .subtitle {
-        letter-spacing: 4px;
-        color: #d0e5f6;
+
+      @keyframes shine {
+        to {
+          background-position: 250% center;
+        }
       }
+
+      .hero-subtitle {
+        color: #b6d09b;
+        letter-spacing: 5px;
+        font-size: 12px;
+        margin-top: 18px;
+      }
+
       .line {
-        width: 100px;
+        width: 90px;
         height: 1px;
-        background: #d0e5f6;
+        background: #b6d09b;
         margin: 30px auto;
       }
-      .intro {
-        max-width: 700px;
+
+      .hero-description {
+        max-width: 680px;
         margin: auto;
-        line-height: 2;
-        color: #d0e5f6;
+        color: #c6d5c0;
+        font-size: 14px;
+        line-height: 2.1;
       }
+
+      /* CONTENT */
+
       .content {
-        max-width: 1000px;
+        max-width: 1150px;
         margin: auto;
-        padding: 60px 25px;
+        padding: 65px 28px;
       }
+
       section {
-        padding: 35px 0;
-        border-bottom: 1px solid #311525;
+        padding: 65px 0;
+        border-bottom: 1px solid #354b38;
       }
+
+      .heading small {
+        font-family: "Cinzel", serif;
+        color: #9fbd91;
+        letter-spacing: 4px;
+        font-size: 10px;
+      }
+
       h2 {
-        color: #d0e5f6;
+        font-family: "Cinzel", serif;
+        color: #c7e0a8;
+        font-size: clamp(22px, 4vw, 32px);
+        letter-spacing: 2px;
+        margin-top: 12px;
+      }
+
+      .section-line {
+        width: 65px;
+        height: 2px;
+        background: #9fbd91;
+        margin: 20px 0 30px;
+      }
+
+      p {
+        color: #bdc9b8;
+        font-size: 14px;
+        line-height: 2.1;
+      }
+
+      /* INTRO */
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .quote {
+        margin-top: 25px;
+        border-left: 2px solid #9fbd91;
+        padding: 18px 22px;
+        color: #d5e6c6;
+        font-family: "Cinzel", serif;
+        line-height: 1.8;
+        background: linear-gradient(90deg, #9fbd9112, transparent);
+      }
+
+      .intro-card {
+        text-align: center;
+        padding: 45px 20px;
+        border: 1px solid var(--border);
+        background: radial-gradient(circle, #2d4732, #151e17);
+      }
+
+      .intro-card span {
+        display: block;
+        font-size: 70px;
+        color: #b6d09b;
+        margin-bottom: 15px;
+      }
+
+      .intro-card strong {
+        color: #d8e8c9;
+        font-family: "Cinzel", serif;
+        letter-spacing: 2px;
+        font-size: 13px;
+      }
+
+      /* HISTORY */
+
+      .history-box {
+        background: #151e17;
+        border: 1px solid var(--border);
+        padding: 35px;
+      }
+
+      /* GOVERNMENT */
+
+      .government-banner {
+        padding: 40px;
+        border: 1px solid #829b70;
+        background:
+          radial-gradient(ellipse at top right, #55764b55, transparent 60%),
+          linear-gradient(135deg, #203326, #111a13);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .government-banner:after {
+        content: "E";
+        position: absolute;
+        right: 20px;
+        top: -65px;
+        font-family: "Cinzel", serif;
+        font-size: 280px;
+        color: #c7e0a808;
+      }
+
+      .government-banner > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .government-label {
+        color: #b6d09b;
+        font-family: "Cinzel", serif;
+        letter-spacing: 4px;
+        font-size: 10px;
+      }
+
+      .government-banner h3 {
+        color: #d8e8c9;
+        font-family: "Cinzel", serif;
+        font-size: clamp(23px, 4vw, 36px);
+        margin: 20px 0;
+      }
+
+      .government-banner p {
+        max-width: 800px;
+      }
+
+      .government-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      .gov-card {
+        background: #17231a;
+        border: 1px solid #526b4c;
+        padding: 30px;
+        transition: 0.3s;
+      }
+
+      .gov-card:hover {
+        transform: translateY(-5px);
+        border-color: #c7e0a8;
+      }
+
+      .gov-card .number {
+        font-family: "Cinzel", serif;
+        color: #819d72;
+        font-size: 12px;
         letter-spacing: 3px;
       }
-      p {
-        line-height: 2;
-        color: #d0e5f6;
+
+      .gov-card h3 {
+        color: #c7e0a8;
+        font-family: "Cinzel", serif;
+        font-size: 17px;
+        margin: 15px 0;
       }
+
+      .gov-card p {
+        font-size: 13px;
+      }
+
+      .gov-note {
+        margin-top: 20px;
+        padding: 20px;
+        background: #9fbd9110;
+        border-left: 2px solid #9fbd91;
+        color: #c9d9c0;
+        font-size: 13px;
+        line-height: 2;
+      }
+
+      /* CIVIC RIGHTS */
+
+      .rights-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .right-card {
+        padding: 25px;
+        background: #151e17;
+        border-bottom: 2px solid #829b70;
+      }
+
+      .right-card span {
+        display: block;
+        font-size: 28px;
+        color: #a9c995;
+        margin-bottom: 15px;
+      }
+
+      .right-card h3 {
+        color: #d0e3c1;
+        font-family: "Cinzel", serif;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .right-card p {
+        font-size: 12px;
+      }
+
+      /* ECONOMY */
+
       .grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
+        gap: 18px;
         margin-top: 25px;
       }
+
       .card {
-        background: #642741;
-        border: 1px solid #23171d;
-        padding: 25px;
+        padding: 28px;
+        min-height: 170px;
+        border: 1px solid #526b4c;
+        background: linear-gradient(135deg, #1c2b20, #131b15);
         transition: 0.3s;
       }
+
       .card:hover {
-        transform: translateY(-7px);
-        border-color: #481c35;
+        transform: translateY(-6px);
+        border-color: #c7e0a8;
       }
+
+      .card .icon {
+        font-size: 28px;
+        color: #a9c995;
+        margin-bottom: 14px;
+      }
+
       .card h3 {
-        color: #d0e5f6;
+        color: #c7e0a8;
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        margin-bottom: 10px;
       }
+
+      .card p {
+        font-size: 13px;
+      }
+
+      /* MAP */
+
+      .map-intro {
+        max-width: 750px;
+        margin-bottom: 30px;
+      }
+
+      .map-frame {
+        padding: 15px;
+        border: 1px solid #829b70;
+        background: #131b15;
+        box-shadow: 0 15px 50px #0008;
+      }
+
+      .map-title {
+        text-align: center;
+        padding: 15px;
+        color: #b6d09b;
+        font-family: "Cinzel", serif;
+        letter-spacing: 4px;
+        font-size: 12px;
+      }
+
+      .city-map {
+        min-height: 650px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #718568;
+        background: radial-gradient(
+          ellipse at 50% 50%,
+          #536b4c 0%,
+          #304735 48%,
+          #1c3023 100%
+        );
+      }
+
+      .city-map:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.16;
+        background-image:
+          linear-gradient(#dce9c9 1px, transparent 1px),
+          linear-gradient(90deg, #dce9c9 1px, transparent 1px);
+        background-size: 35px 35px;
+      }
+
+      /* PARKS */
+
+      .park {
+        position: absolute;
+        background: #9dbb7b35;
+        border: 1px solid #b5d49a44;
+        border-radius: 48%;
+      }
+
+      .park-one {
+        width: 25%;
+        height: 23%;
+        left: 3%;
+        top: 8%;
+        transform: rotate(-25deg);
+      }
+      .park-two {
+        width: 25%;
+        height: 22%;
+        right: 2%;
+        bottom: 8%;
+        transform: rotate(25deg);
+      }
+      .park-three {
+        width: 18%;
+        height: 18%;
+        left: 7%;
+        bottom: 12%;
+      }
+      .park-four {
+        width: 16%;
+        height: 15%;
+        right: 12%;
+        top: 10%;
+      }
+
+      /* ROADS */
+
+      .road {
+        position: absolute;
+        background: #d2d0a9;
+        opacity: 0.55;
+        box-shadow: 0 0 0 5px #d2d0a918;
+      }
+
+      .road-main {
+        width: 78%;
+        height: 7px;
+        left: 11%;
+        top: 49%;
+        transform: rotate(-12deg);
+      }
+
+      .road-cross {
+        width: 7px;
+        height: 80%;
+        left: 50%;
+        top: 10%;
+        transform: rotate(18deg);
+      }
+
+      .road-diagonal {
+        width: 70%;
+        height: 5px;
+        left: 15%;
+        top: 52%;
+        transform: rotate(31deg);
+        opacity: 0.3;
+      }
+
+      .river {
+        position: absolute;
+        width: 130%;
+        height: 55px;
+        left: -15%;
+        top: 75%;
+        transform: rotate(-9deg);
+        background: #719c8b88;
+        border-top: 2px solid #a8cdb0;
+        border-bottom: 2px solid #a8cdb0;
+      }
+
+      .map-compass {
+        position: absolute;
+        right: 22px;
+        top: 20px;
+        z-index: 2;
+        text-align: center;
+        color: #e0ebd2;
+        font-family: "Cinzel", serif;
+      }
+
+      .map-compass b {
+        font-size: 24px;
+        display: block;
+      }
+
+      /* MAP PLACES */
+
+      .place {
+        position: absolute;
+        z-index: 3;
+        transform: translate(-50%, -50%);
+        border: 1px solid #a9c995;
+        background: #142019ed;
+        color: #e1ebd7;
+        min-width: 120px;
+        padding: 12px 10px;
+        text-align: center;
+        box-shadow: 0 5px 18px #0008;
+        transition: 0.3s;
+      }
+
+      .place:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+        background: #304a34;
+        z-index: 5;
+      }
+
+      .place .place-icon {
+        display: block;
+        color: #c1dba9;
+        font-size: 25px;
+        margin-bottom: 5px;
+      }
+
+      .place strong {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .place small {
+        display: block;
+        color: #b9c8ad;
+        font-size: 8px;
+        margin-top: 4px;
+      }
+
+      .place.main {
+        min-width: 160px;
+        padding: 18px 12px;
+        border: 2px solid #d6e8bc;
+        background: #354b34;
+        box-shadow: 0 0 28px #c7e0a855;
+      }
+
+      .main .place-icon {
+        font-size: 35px;
+      }
+      .main strong {
+        font-size: 11px;
+      }
+
+      .assembly {
+        left: 50%;
+        top: 48%;
+      }
+      .council {
+        left: 50%;
+        top: 17%;
+      }
+      .market {
+        left: 22%;
+        top: 28%;
+      }
+      .court {
+        left: 78%;
+        top: 28%;
+      }
+      .archive {
+        left: 21%;
+        top: 70%;
+      }
+      .garden {
+        left: 78%;
+        top: 70%;
+      }
+      .residence {
+        left: 50%;
+        top: 86%;
+      }
+
+      .map-legend {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 20px 5px 8px;
+        color: #c9d5c1;
+        font-size: 11px;
+      }
+
+      .map-legend span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .map-legend i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .green-dot {
+        background: #b6d09b;
+      }
+      .white-dot {
+        background: #e8e8d4;
+      }
+      .blue-dot {
+        background: #83b8a6;
+      }
+
+      .map-note {
+        text-align: center;
+        color: #9eae96;
+        font-size: 10px;
+        margin-top: 15px;
+        letter-spacing: 1px;
+      }
+
+      .location-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 25px;
+      }
+
+      .location-item {
+        padding: 17px;
+        border-left: 2px solid #9fbd91;
+        background: #151e17;
+      }
+
+      .location-item strong {
+        display: block;
+        color: #d5e6c6;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .location-item span {
+        color: #aebba7;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      /* SYMBOL */
+
+      .symbol-box {
+        text-align: center;
+        padding: 50px 20px;
+        border: 1px solid #526b4c;
+        background: radial-gradient(circle, #304632, #151e17 70%);
+      }
+
+      .symbol-box .tree {
+        font-size: 75px;
+        color: #b6d09b;
+        margin-bottom: 20px;
+      }
+
+      .symbol-box h3 {
+        color: #d8e8c9;
+        font-family: "Cinzel", serif;
+        letter-spacing: 4px;
+        margin-bottom: 15px;
+      }
+
+      .motto {
+        color: #c6dfa9;
+        font-family: "Cinzel", serif;
+        letter-spacing: 2px;
+        margin-top: 20px;
+      }
+
       .back {
         display: inline-block;
+        margin-top: 40px;
         padding: 15px 25px;
-        border: 1px solid #d0e5f6;
-        color: #d0e5f6;
+        border: 1px solid #9fbd91;
+        color: #c7e0a8;
         text-decoration: none;
-        margin-top: 30px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        transition: 0.3s;
       }
+
       .back:hover {
-        background: #d0e5f6;
-        color: #0b1016;
+        background: #9fbd91;
+        color: #0c110e;
       }
+
       footer {
         text-align: center;
-        padding: 35px;
-        border-top: 1px solid #d0e5f6;
-        color: #d0e5f6;
+        padding: 35px 15px;
+        border-top: 1px solid #354b38;
+        color: #9fbd91;
+        font-family: "Cinzel", serif;
         letter-spacing: 3px;
+        font-size: 11px;
       }
-      @media (max-width: 600px) {
-        header {
-          flex-direction: column;
-          gap: 20px;
-        }
-        nav a {
-          margin: 0 7px;
-        }
-        .grid {
-          grid-template-columns: 1fr;
-        }
-        h1 {
-          letter-spacing: 3px;
-        }
-      }
+
+      /* FALLING LEAVES */
+
       .floating-stars {
         position: fixed;
         inset: 0;
         pointer-events: none;
         overflow: hidden;
-        z-index: 1;
+        z-index: 5;
       }
+
       .star {
         position: absolute;
-        top: -20px;
-        color: #f5d98b;
-        font-size: 14px;
+        top: -30px;
+        color: #b6d09b;
         opacity: 0;
-        animation: starFloat linear infinite;
-        text-shadow: 0 0 10px #f5d98b;
+        text-shadow: 0 0 10px #b6d09b88;
+        animation: leafFall linear infinite;
       }
-      @keyframes starFloat {
+
+      @keyframes leafFall {
         0% {
           transform: translateY(-10px) rotate(0deg);
           opacity: 0;
@@ -165,8 +813,71 @@
           opacity: 0;
         }
       }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 750px) {
+        header {
+          flex-direction: column;
+          gap: 18px;
+        }
+        nav {
+          justify-content: center;
+          gap: 12px;
+        }
+        nav a {
+          font-size: 9px;
+        }
+        .intro-grid {
+          grid-template-columns: 1fr;
+        }
+        .government-grid,
+        .grid,
+        .location-list {
+          grid-template-columns: 1fr;
+        }
+        .rights-grid {
+          grid-template-columns: 1fr;
+        }
+        .content {
+          padding: 45px 18px;
+        }
+        .city-map {
+          min-height: 570px;
+        }
+        .place {
+          min-width: 88px;
+          padding: 9px 5px;
+        }
+        .place strong {
+          font-size: 7px;
+        }
+        .place small {
+          font-size: 7px;
+        }
+        .place .place-icon {
+          font-size: 20px;
+        }
+        .place.main {
+          min-width: 125px;
+        }
+        .main strong {
+          font-size: 9px;
+        }
+        .map-legend {
+          font-size: 9px;
+          gap: 10px;
+        }
+        .government-banner {
+          padding: 28px 20px;
+        }
+        .hero {
+          min-height: 560px;
+        }
+      }
     </style>
   </head>
+
   <body>
     <header>
       <div class="logo">REGNUM EVERELLIS</div>
@@ -175,90 +886,436 @@
         <a href="map.html">ГАЗРЫН ЗУРАГ</a>
         <a href="niislel.html">НИЙСЛЭЛ</a>
         <a href="baruun.html">БАРУУН</a>
-        <a href="zuun.html">ЗҮҮН</a>
+        <a href="hoid.html">ХОЙД</a>
         <a href="urd.html">ӨМНӨД</a>
       </nav>
     </header>
 
+    <!-- HERO -->
+
     <div class="hero">
-      <small>REGNUM EVERELLIS DE VALMONT</small>
-      <div class="line"></div>
-      <h1>AUREVAYNE</h1>
-      <div class="subtitle">АУРЕВЭЙН · Эхийн эрхт нутаг</div>
-      <div class="line"></div>
-      <p class="intro">
-        Everellis улсын цор ганц эхийн эрх төвлөрсөн газар бөгөөд энэ хотын
-        бүсгүйчүүд House тэргүүлж цаашлаад хуулийн дагуу 2 нөхөр авах боломжтой
-        байна.
-      </p>
+      <div class="hero-content">
+        <div class="hero-label">REGNUM EVERELLIS DE VALMONT</div>
+        <div class="hero-symbol">♧</div>
+        <h1>ELDORIA</h1>
+        <div class="hero-subtitle">ЭЛДОРИА · ЗҮҮН БҮС</div>
+        <div class="line"></div>
+        <p class="hero-description">
+          Эрх мэдэл нэг хүнд бус, иргэн бүрийн дуу хоолойд оршдог. Өөрөө удирдах
+          ёс, хамтын шийдвэр, иргэний оролцооны хот.
+        </p>
+      </div>
     </div>
 
     <main class="content">
-      <section>
-        <h2>I. ХОТЫН ТҮҮХ</h2>
-        <p>
-          Ауревэйн нь хойд нутгийн уулсын дунд байгуулагдсан эртний хот юм.
-          Түүхэндээ уулчид, дархчууд, хамгаалагчдын нутаг байсаар ирсэн.
-        </p>
-      </section>
+      <!-- INTRO -->
 
       <section>
-        <h2>II. ГАЗАРЗҮЙН ОНЦЛОГ</h2>
-        <p>
-          Өндөр цаст уулс, мөсөн гол, хад асга бүхий байгалийн өвөрмөц
-          тогтоцтой. Хотын чулуун барилга, өндөр цамхгууд нь хойд нутгийн сүр
-          жавхланг илэрхийлдэг.
-        </p>
-      </section>
+        <div class="intro-grid">
+          <div>
+            <div class="heading">
+              <small>THE CITY OF SELF-GOVERNANCE</small>
+              <h2>ИРГЭДИЙН ЭРХ МЭДЛИЙН ХОТ</h2>
+              <div class="section-line"></div>
+            </div>
 
-      <section>
-        <h2>III. ЭДИЙН ЗАСАГ</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>УУЛ УУРХАЙ</h3>
-            <p>Ашигт малтмал, үнэт чулуу, металл.</p>
+            <p>
+              Элдориа бол Эвереллисийн зүүн бүсэд орших, иргэдийн өөрөө удирдах
+              ёсыг төрийн зохион байгуулалтынхаа үндэс болгосон онцгой хот юм.
+              <br /><br />
+              Хотын хувь заяаг ганц захирагч эсвэл язгууртан шийддэггүй. Иргэд
+              өөрсдөө хотын дүрэм, төсөв, хөгжил, нийтийн асуудлаар хэлэлцэж,
+              хамтын шийдвэр гаргадаг.
+              <br /><br />
+              Элдориагийн нэр хүндийг эрх мэдэл, хөрөнгө чинээ бус, иргэдийн
+              оролцоо, хариуцлага, хамтын бүтээн байгуулалт тодорхойлно.
+            </p>
+
+            <div class="quote">
+              “Хотын хүч нь ордонд бус, иргэдийн нэгдэлд оршино.”
+            </div>
           </div>
-          <div class="card">
-            <h3>ДАРХАН УРЛАЛ</h3>
-            <p>Металл боловсруулалт, уламжлалт дархан.</p>
-          </div>
-          <div class="card">
-            <h3>МАЛ АЖ АХУЙ</h3>
-            <p>Хойд нутгийн уламжлалт мал аж ахуй.</p>
-          </div>
-          <div class="card">
-            <h3>ЭРЧИМ ХҮЧ</h3>
-            <p>Усан болон уулын эрчим хүчний нөөц.</p>
+
+          <div class="intro-card">
+            <span>♧</span>
+            <strong>VOICE · UNITY · FREEDOM</strong>
+            <p>Иргэн бүрийн дуу хоолой үнэ цэнтэй.</p>
           </div>
         </div>
       </section>
 
+      <!-- HISTORY -->
+
       <section>
-        <h2>IV. ХОТЫН БЭЛГЭДЭЛ</h2>
-        <p><b>Тэмдэг:</b> Мөнгөн чоно ба цаст уул.</p>
-        <p><b>Уриа:</b> “Argentum Lupus, Aeternus Mons”</p>
+        <div class="heading">
+          <small>THE HISTORY OF ELDORIA</small>
+          <h2>I. ХОТЫН ТҮҮХ</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="history-box">
+          <p>
+            Элдориа нь эрт цагт ой мод, гол мөрний дунд орших жижиг суурингуудын
+            нэгдлээс үүссэн гэдэг. Тухайн үед суурин бүрийн оршин суугчид
+            өөрсдийн асуудлыг хамтран хэлэлцэж, нийтийн хэрэгцээний ажлыг хамтын
+            хүчээр шийдвэрлэдэг байжээ.
+            <br /><br />
+            Суурингууд өргөжин нэгдсэн ч иргэдийн оролцоонд тулгуурласан
+            уламжлалаа хадгалж үлдсэнээр Элдориа өөрөө удирдах тогтолцоогоо
+            бүрдүүлсэн юм.
+            <br /><br />
+            Өнөөдөр энэ хот нь Эвереллисийн бусад бүсээс ялгарах өвөрмөц
+            засаглал, иргэний оролцооны соёлоороо алдартай.
+          </p>
+        </div>
       </section>
 
-      <a href="map.html" class="back">← ГАЗРЫН ЗУРАГ РУУ БУЦАХ</a>
+      <!-- GEOGRAPHY -->
+
+      <section>
+        <div class="heading">
+          <small>GEOGRAPHICAL FEATURES</small>
+          <h2>II. ГАЗАРЗҮЙН ОНЦЛОГ</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <p>
+          Элдориа нь Эвереллисийн зүүн хэсэгт орших, өтгөн ногоон ой, цэнгэг гол
+          мөрөн, байгалийн үзэсгэлэнт хөндийгөөр хүрээлэгдсэн нутаг юм.
+          <br /><br />
+          Хотын төв хэсэгт Иргэдийн Их Хурал, нийтийн талбай, захиргааны
+          байгууллагууд байрладаг. Харин гаднах бүсүүдэд худалдааны гудамж, гар
+          урлалын зах, орон сууцны хороолол, ногоон байгууламжууд байрлана.
+          <br /><br />
+          Хотын архитектур нь байгальтай зохицсон, нийтийн талбай, явган хүний
+          зам, нээлттэй цэцэрлэгт хүрээлэнгээрээ онцлог.
+        </p>
+      </section>
+
+      <!-- GOVERNMENT -->
+
+      <section>
+        <div class="heading">
+          <small>THE CIVIC GOVERNMENT</small>
+          <h2>III. ӨӨРӨӨ УДИРДАХ ТОГТОЛЦОО</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="government-banner">
+          <div class="government-label">THE PEOPLE'S AUTHORITY</div>
+          <h3>ЭРХ МЭДЭЛ ИРГЭДЭД ОРШИНО</h3>
+          <p>
+            Элдориа нь нэг удирдагчийн захиргаанд байдаггүй. Хотын дээд эрх
+            мэдэл иргэдэд хадгалагдаж, нийтийн асуудлыг хэлэлцүүлэг, төлөөлөл,
+            санал хураалтаар шийдвэрлэдэг.
+            <br /><br />
+            Хотын удирдлагын аливаа байгууллага иргэдийн өмнө хариуцлага хүлээх
+            бөгөөд гаргасан шийдвэр, төсөв, үйл ажиллагаагаа нээлттэй
+            тайлагнана.
+          </p>
+        </div>
+
+        <div class="government-grid">
+          <div class="gov-card">
+            <div class="number">01 · HIGHEST AUTHORITY</div>
+            <h3>ИРГЭДИЙН ИХ ХУРАЛ</h3>
+            <p>
+              Хотын хамгийн дээд шийдвэр гаргах байгууллага. Хотын дүрэм,
+              хөгжлийн бодлого, төсөв болон чухал асуудлыг иргэдийн хэлэлцүүлэг,
+              санал хураалтаар батална.
+            </p>
+          </div>
+
+          <div class="gov-card">
+            <div class="number">02 · REPRESENTATIVE BODY</div>
+            <h3>ИРГЭДИЙН ЗӨВЛӨЛ</h3>
+            <p>
+              Иргэдээс сонгогдсон төлөөлөгчдөөс бүрдэнэ. Их хурлаас баталсан
+              шийдвэрийг хэрэгжүүлэх, нийтийн асуудлыг зохицуулах үүрэгтэй.
+            </p>
+          </div>
+
+          <div class="gov-card">
+            <div class="number">03 · PUBLIC PARTICIPATION</div>
+            <h3>НИЙТИЙН ХЭЛЭЛЦҮҮЛЭГ</h3>
+            <p>
+              Иргэд хотын асуудлаар байр сууриа илэрхийлж, шинэ санал, төсөл
+              дэвшүүлэн бусадтайгаа нээлттэй хэлэлцэх боломжтой.
+            </p>
+          </div>
+
+          <div class="gov-card">
+            <div class="number">04 · PUBLIC OVERSIGHT</div>
+            <h3>ИРГЭДИЙН ХЯНАЛТЫН ХОРОО</h3>
+            <p>
+              Хотын төсөв, нийтийн хөрөнгө, зөвлөлийн үйл ажиллагаанд хяналт
+              тавьж, ил тод байдлыг хамгаална.
+            </p>
+          </div>
+        </div>
+
+        <div class="gov-note">
+          ЭЛДОРИА ХОТЫН ҮНДСЭН ЗАРЧИМ: Иргэн бүр санал гаргах, хэлэлцүүлэгт
+          оролцох, сонгох болон сонгогдох, хотын шийдвэрт хяналт тавих эрхтэй.
+        </div>
+      </section>
+
+      <!-- RIGHTS -->
+
+      <section>
+        <div class="heading">
+          <small>THE RIGHTS OF CITIZENS</small>
+          <h2>IV. ИРГЭДИЙН ЭРХ, ОРОЛЦОО</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="rights-grid">
+          <div class="right-card">
+            <span>⚖</span>
+            <h3>ТЭГШ ЭРХ</h3>
+            <p>Иргэн бүр хотын асуудалд тэгш эрхтэйгээр оролцоно.</p>
+          </div>
+
+          <div class="right-card">
+            <span>✎</span>
+            <h3>САНАЛ САНААЧИЛГА</h3>
+            <p>Хотын дүрэм, төсөл, шинэчлэлийн талаар санал дэвшүүлнэ.</p>
+          </div>
+
+          <div class="right-card">
+            <span>◇</span>
+            <h3>СОНГОХ ЭРХ</h3>
+            <p>Иргэд өөрсдийн төлөөлөгчдийг сонгох боломжтой.</p>
+          </div>
+
+          <div class="right-card">
+            <span>▤</span>
+            <h3>МЭДЭЭЛЭЛ АВАХ</h3>
+            <p>Хотын шийдвэр, төсөв, үйл ажиллагааны мэдээлэлтэй танилцана.</p>
+          </div>
+
+          <div class="right-card">
+            <span>♧</span>
+            <h3>ХАМТЫН БҮТЭЭН БАЙГУУЛАЛТ</h3>
+            <p>Нийтийн ажил, сайн дурын төсөл, хотын хөгжилд оролцоно.</p>
+          </div>
+
+          <div class="right-card">
+            <span>✧</span>
+            <h3>ХАРИУЦЛАГА</h3>
+            <p>Хотын иргэн бүр нийтийн өмч, орчин, бусдын эрхийг хүндэтгэнэ.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ECONOMY -->
+
+      <section>
+        <div class="heading">
+          <small>THE ECONOMY OF ELDORIA</small>
+          <h2>V. ХОТЫН ЭДИЙН ЗАСАГ</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="icon">♧</div>
+            <h3>ГАР УРЛАЛ</h3>
+            <p>
+              Уран дархан, модон эдлэл, гар хийцийн бүтээгдэхүүн үйлдвэрлэл.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">◇</div>
+            <h3>ХУДАЛДАА</h3>
+            <p>Иргэдийн эзэмшлийн дэлгүүр, зах, жижиг бизнесүүд.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">⌂</div>
+            <h3>НИЙТИЙН ҮЙЛЧИЛГЭЭ</h3>
+            <p>Хотын иргэдийн хэрэгцээнд чиглэсэн үйлчилгээ, хамтын төсөл.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">♜</div>
+            <h3>ОЙН АЖ АХУЙ</h3>
+            <p>Байгальд ээлтэй үйлдвэрлэл, мод боловсруулах аж ахуй.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">✧</div>
+            <h3>УРЛАГ, СОЁЛ</h3>
+            <p>Уран зураг, хөгжим, урлагийн үзэсгэлэн, соёлын арга хэмжээ.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">♧</div>
+            <h3>ХАМТЫН ҮЙЛДВЭРЛЭЛ</h3>
+            <p>Иргэдийн хоршоо, хамтарсан бизнес, орон нутгийн үйлдвэрлэл.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAP -->
+
+      <section id="eldoria-map">
+        <div class="heading">
+          <small>THE MAP OF ELDORIA</small>
+          <h2>VI. ЭЛДОРИА ХОТЫН ГАЗРЫН ЗУРАГ</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <p class="map-intro">
+          Хотын төвд Иргэдийн Их Хурал болон Нийтийн талбай байрлана. Түүнийг
+          тойрон худалдаа, соёл, иргэдийн үйлчилгээ, орон сууцны бүсүүд хөгжсөн.
+        </p>
+
+        <div class="map-frame">
+          <div class="map-title">✦ ELDORIA · CIVIC CITY PLAN ✦</div>
+
+          <div class="city-map">
+            <div class="park park-one"></div>
+            <div class="park park-two"></div>
+            <div class="park park-three"></div>
+            <div class="park park-four"></div>
+
+            <div class="road road-main"></div>
+            <div class="road road-cross"></div>
+            <div class="road road-diagonal"></div>
+            <div class="river"></div>
+
+            <div class="map-compass"><b>✧</b>N</div>
+
+            <div class="place council">
+              <span class="place-icon">◇</span>
+              <strong>CITIZENS' COUNCIL</strong>
+              <small>ИРГЭДИЙН ЗӨВЛӨЛ</small>
+            </div>
+
+            <div class="place market">
+              <span class="place-icon">♧</span>
+              <strong>MERCHANT DISTRICT</strong>
+              <small>ХУДАЛДААНЫ БҮС</small>
+            </div>
+
+            <div class="place court">
+              <span class="place-icon">⚖</span>
+              <strong>PUBLIC COURT</strong>
+              <small>НИЙТИЙН ШҮҮХ</small>
+            </div>
+
+            <div class="place main assembly">
+              <span class="place-icon">♧</span>
+              <strong>PEOPLE'S ASSEMBLY</strong>
+              <small>ИРГЭДИЙН ИХ ХУРАЛ</small>
+            </div>
+
+            <div class="place archive">
+              <span class="place-icon">▤</span>
+              <strong>CIVIC ARCHIVE</strong>
+              <small>ИРГЭНИЙ АРХИВ</small>
+            </div>
+
+            <div class="place garden">
+              <span class="place-icon">♧</span>
+              <strong>PUBLIC GARDEN</strong>
+              <small>НИЙТИЙН ЦЭЦЭРЛЭГ</small>
+            </div>
+
+            <div class="place residence">
+              <span class="place-icon">⌂</span>
+              <strong>RESIDENTIAL AREA</strong>
+              <small>ОРОН СУУЦНЫ БҮС</small>
+            </div>
+          </div>
+
+          <div class="map-legend">
+            <span><i class="green-dot"></i> Иргэний байгууллага</span>
+            <span><i class="white-dot"></i> Нийтийн байгууламж</span>
+            <span><i class="blue-dot"></i> Байгаль, ногоон бүс</span>
+          </div>
+
+          <div class="map-note">SCHEMATIC CITY MAP · ELDORIA</div>
+        </div>
+
+        <div class="location-list">
+          <div class="location-item">
+            <strong>01 · ИРГЭДИЙН ИХ ХУРАЛ</strong>
+            <span>Хотын дээд шийдвэр гаргах байгууллага.</span>
+          </div>
+
+          <div class="location-item">
+            <strong>02 · ИРГЭДИЙН ЗӨВЛӨЛ</strong>
+            <span>Иргэдийн сонгосон төлөөлөгчдийн байгууллага.</span>
+          </div>
+
+          <div class="location-item">
+            <strong>03 · ХУДАЛДААНЫ БҮС</strong>
+            <span>Дэлгүүр, зах, жижиг бизнесүүд төвлөрсөн хэсэг.</span>
+          </div>
+
+          <div class="location-item">
+            <strong>04 · НИЙТИЙН ШҮҮХ</strong>
+            <span>Хотын дүрэм, иргэдийн маргаантай холбоотой байгууллага.</span>
+          </div>
+
+          <div class="location-item">
+            <strong>05 · ИРГЭНИЙ АРХИВ</strong>
+            <span>Хотын түүх, шийдвэр, нийтийн баримт бичгийн сан.</span>
+          </div>
+
+          <div class="location-item">
+            <strong>06 · НИЙТИЙН ЦЭЦЭРЛЭГ</strong>
+            <span
+              >Иргэдийн амралт, уулзалт, олон нийтийн арга хэмжээний
+              талбай.</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- SYMBOL -->
+
+      <section>
+        <div class="heading">
+          <small>THE SYMBOL OF ELDORIA</small>
+          <h2>VII. ХОТЫН БЭЛГЭДЭЛ</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="symbol-box">
+          <div class="tree">♧</div>
+          <h3>THE TREE OF UNITY</h3>
+          <p>
+            Элдориагийн бэлгэдэл нь ногоон мод юм. Модны үндэс нь иргэдийн
+            нэгдлийг, мөчир бүр нь өөр өөрийн дуу хоолойтой иргэдийг, харин навч
+            бүр хотын хөгжилд оруулах хувь нэмрийг илэрхийлнэ.
+          </p>
+          <div class="motto">“ОЛОН ДУУ ХООЛОЙ · НЭГ ИРЭЭДҮЙ.”</div>
+        </div>
+      </section>
+
+      <a href="map.html" class="back">← ХААНТ УЛСЫН ГАЗРЫН ЗУРАГ РУУ БУЦАХ</a>
     </main>
 
-    <footer>REGNUM EVERELLIS DE VALMONT · AUREVAYNE</footer>
+    <footer>REGNUM EVERELLIS DE VALMONT · ELDORIA</footer>
+
     <div class="floating-stars"></div>
+
     <script>
-      const starContainer = document.querySelector(".floating-stars");
+      const starsContainer = document.querySelector(".floating-stars");
 
-      for (let i = 0; i < 45; i++) {
+      for (let i = 0; i < 30; i++) {
         const star = document.createElement("span");
-
         star.className = "star";
-        star.innerHTML = "✦";
-
+        star.textContent = "❧";
         star.style.left = Math.random() * 100 + "%";
-        star.style.animationDuration = 8 + Math.random() * 12 + "s";
-        star.style.animationDelay = Math.random() * 15 + "s";
-        star.style.fontSize = 6 + Math.random() * 12 + "px";
-
-        starContainer.appendChild(star);
+        star.style.animationDuration = 9 + Math.random() * 12 + "s";
+        star.style.animationDelay = Math.random() * 12 + "s";
+        star.style.fontSize = 10 + Math.random() * 14 + "px";
+        starsContainer.appendChild(star);
       }
     </script>
   </body>
