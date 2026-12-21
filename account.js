@@ -847,6 +847,8 @@ async function renderAdmin() {
         `,
             )
             .join("");
+    // 9. Хотын даргын удирдлагыг ачаалах
+    await renderCityMayorManagement(approved);
   } catch (error) {
     console.error("Admin render error:", error);
     showNotification("Админ мэдээлэл татахад алдаа гарлаа.", "error");
@@ -2516,5 +2518,190 @@ async function deleteLawChapter() {
   } catch (error) {
     console.error("Chapter delete error:", error);
     alert("Бүлэг устгахад алдаа гарлаа: " + error.message);
+  }
+}
+
+// =====================================
+// EVERELLIS CITY MAYOR MANAGEMENT
+// =====================================
+
+const EVERELLIS_CITIES = [
+  "Arcelia",
+  "Solmeria",
+  "Aurevayne",
+  "Eldoria",
+  "Vaelthera",
+];
+
+let cityMayorApprovedCitizens = [];
+
+async function renderCityMayorManagement(approvedCitizens = []) {
+  const citySelect = document.getElementById("cityMayorCitySelect");
+  const citizenSelect = document.getElementById("cityMayorCitizenSelect");
+  const currentList = document.getElementById("cityMayorCurrentList");
+
+  if (!citySelect || !citizenSelect || !currentList) return;
+
+  cityMayorApprovedCitizens = approvedCitizens;
+
+  const selectedCity = citySelect.value;
+
+  citizenSelect.innerHTML = '<option value="">Иргэн сонгоно уу</option>';
+
+  const eligibleCitizens = approvedCitizens.filter(
+    (citizen) => citizen.city === selectedCity,
+  );
+
+  eligibleCitizens.forEach((citizen) => {
+    const option = document.createElement("option");
+    option.value = citizen.id;
+    option.textContent =
+      `${citizen.surname || ""} ${citizen.name || ""} — ` +
+      `${citizen.character_name || "Дүргүй"}`;
+
+    citizenSelect.appendChild(option);
+  });
+
+  const { data: mayors, error } = await supabaseClient
+    .from("city_mayors")
+    .select("city, user_id, assigned_at")
+    .order("city");
+
+  if (error) {
+    console.error("City mayor loading error:", error);
+    currentList.innerHTML = "<p>Хотын даргын мэдээлэл ачаалж чадсангүй.</p>";
+    return;
+  }
+
+  currentList.innerHTML = EVERELLIS_CITIES.map((city) => {
+    const mayor = (mayors || []).find((item) => item.city === city);
+
+    const citizen = mayor
+      ? approvedCitizens.find((item) => item.id === mayor.user_id)
+      : null;
+
+    const mayorName = citizen
+      ? `${citizen.surname || ""} ${citizen.name || ""}`
+      : "Иргэний мэдээлэл олдсонгүй";
+
+    const characterName = citizen?.character_name || "";
+
+    return `
+      <div class="admin-card city-mayor-card">
+        <h3>${escapeHTML(city)}</h3>
+
+        ${
+          mayor
+            ? `
+              <p><strong>Хотын дарга:</strong> ${escapeHTML(mayorName)}</p>
+              <p><strong>Дүр:</strong> ${escapeHTML(characterName)}</p>
+              <p><strong>Имэйл:</strong> ${escapeHTML(citizen?.email || "-")}</p>
+              <button
+                type="button"
+                class="danger-button"
+                onclick="removeCityMayor('${city}')">
+                ДАРГЫН ЭРХ ЦУЦЛАХ
+              </button>
+            `
+            : `
+              <p class="description">Одоогоор хотын дарга томилоогүй.</p>
+            `
+        }
+      </div>
+    `;
+  }).join("");
+
+  citySelect.onchange = () => {
+    renderCityMayorManagement(cityMayorApprovedCitizens);
+  };
+}
+
+// =====================================
+// APPOINT MAYOR
+// =====================================
+
+async function appointSelectedCityMayor() {
+  const city = document.getElementById("cityMayorCitySelect")?.value;
+  const userId = document.getElementById("cityMayorCitizenSelect")?.value;
+
+  if (!city || !userId) {
+    showNotification("Хот болон иргэнээ сонгоно уу.", "error");
+    return;
+  }
+
+  const citizen = cityMayorApprovedCitizens.find((item) => item.id === userId);
+
+  if (!citizen || citizen.city !== city || citizen.status !== "approved") {
+    showNotification(
+      "Зөвхөн сонгосон хотын баталгаажсан иргэнийг томилно.",
+      "error",
+    );
+    return;
+  }
+
+  const confirmed = confirm(
+    `${citizen.surname} ${citizen.name}-ийг ${city} хотын даргаар томилох уу?`,
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || authData.user?.app_metadata?.role !== "admin") {
+      showNotification("Ерөнхий админы эрх шаардлагатай.", "error");
+      return;
+    }
+
+    const { error } = await supabaseClient.rpc("appoint_city_mayor", {
+      p_city: city,
+      p_user_id: userId,
+    });
+
+    if (error) throw error;
+
+    showNotification(`${city} хотын даргыг амжилттай томиллоо.`, "success");
+
+    await renderCityMayorManagement(cityMayorApprovedCitizens);
+  } catch (error) {
+    console.error("Appoint mayor error:", error);
+    showNotification(error.message || "Хотын дарга томилж чадсангүй.", "error");
+  }
+}
+
+// =====================================
+// REMOVE MAYOR
+// =====================================
+
+async function removeCityMayor(city) {
+  if (!EVERELLIS_CITIES.includes(city)) {
+    showNotification("Хотын нэр буруу байна.", "error");
+    return;
+  }
+
+  if (!confirm(`${city} хотын даргын эрхийг цуцлах уу?`)) return;
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || authData.user?.app_metadata?.role !== "admin") {
+      showNotification("Ерөнхий админы эрх шаардлагатай.", "error");
+      return;
+    }
+
+    const { error } = await supabaseClient.rpc("remove_city_mayor", {
+      p_city: city,
+    });
+
+    if (error) throw error;
+
+    showNotification(`${city} хотын даргын эрх цуцлагдлаа.`, "success");
+
+    await renderCityMayorManagement(cityMayorApprovedCitizens);
+  } catch (error) {
+    console.error("Remove mayor error:", error);
+    showNotification(error.message || "Даргын эрх цуцалж чадсангүй.", "error");
   }
 }

@@ -337,6 +337,48 @@
             </div>
             <hr />
 
+            <!-- =================================
+     CITY MAYOR MANAGEMENT
+================================== -->
+
+            <div class="admin-panel city-mayor-panel">
+              <h2 class="gold-text">ХОТЫН ДАРГЫН УДИРДЛАГА</h2>
+              <p class="description">
+                Таван хотын даргыг томилох, солих болон эрхийг цуцлах.
+              </p>
+
+              <div class="form-group">
+                <label for="cityMayorCitySelect">Хот сонгох</label>
+                <select id="cityMayorCitySelect">
+                  <option value="Arcelia">Arcelia</option>
+                  <option value="Solmeria">Solmeria</option>
+                  <option value="Aurevayne">Aurevayne</option>
+                  <option value="Eldoria">Eldoria</option>
+                  <option value="Vaelthera">Vaelthera</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cityMayorCitizenSelect"
+                  >Тухайн хотын баталгаажсан иргэн</label
+                >
+                <select id="cityMayorCitizenSelect">
+                  <option value="">Иргэн сонгоно уу</option>
+                </select>
+              </div>
+
+              <button type="button" onclick="appointSelectedCityMayor()">
+                ХОТЫН ДАРГААР ТОМИЛОХ
+              </button>
+
+              <div class="city-mayor-current">
+                <h3>ОДООГИЙН ХОТЫН ДАРГА НАР</h3>
+                <div id="cityMayorCurrentList">
+                  <p>Мэдээлэл ачаалж байна...</p>
+                </div>
+              </div>
+            </div>
+
             <h3 class="gold-text">НИЙТЛЭЛҮҮД</h3>
             <div id="adminPublicationList">
               <p>Мэдээлэл ачаалж байна...</p>
