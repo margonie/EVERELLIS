@@ -798,6 +798,21 @@ async function renderAdmin() {
             <p>Хот: ${escapeHTML(c.city)}</p>
             <p>Өргөө: ${escapeHTML(c.house)}</p>
             <p>
+  Бүртгүүлсэн огноо:
+  ${
+    c.created_at
+      ? new Date(c.created_at).toLocaleString("mn-MN", {
+          timeZone: "Asia/Ulaanbaatar",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : "Огноо бүртгэгдээгүй"
+  }
+</p>
+            <p>
   Бүртгүүлсэн:
   ${
     c.created_at
