@@ -797,6 +797,21 @@ async function renderAdmin() {
 </p>
             <p>Хот: ${escapeHTML(c.city)}</p>
             <p>Өргөө: ${escapeHTML(c.house)}</p>
+            <p>
+  Бүртгүүлсэн:
+  ${
+    c.created_at
+      ? new Date(c.created_at).toLocaleString("mn-MN", {
+          timeZone: "Asia/Ulaanbaatar",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : "Мэдээлэл байхгүй"
+  }
+</p>
             <p>Цол: ${escapeHTML(c.tsol)}</p>
             <p>Албан тушаал: ${escapeHTML(c.albantushaal)}</p>
             <p>Данс: ${escapeHTML(c.account_number)}</p>
