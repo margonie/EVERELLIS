@@ -13,19 +13,25 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+Mongolian:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      body.auth-checking {
+        visibility: hidden;
+      }
+    </style>
   </head>
 
-  <body class="court-page">
+  <body class="court-page auth-checking">
     <header class="header">
       <div class="logo">
         <a href="index.html">REGNUM EVERELLIS</a>
       </div>
 
-      <nav>
+      <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
-        <a href="about.html">ХААНТ УЛС</a>
-        <a href="terguun.html">ТЭРГҮҮН ЗӨВЛӨЛ</a>
-        <a href="titmiin.html">ТИТМИЙН ЗӨВЛӨЛ</a>
+        <a href="about.html" class="protected-link">ХААНТ УЛС</a>
+        <a href="terguun.html" class="protected-link">ТЭРГҮҮН ЗӨВЛӨЛ</a>
+        <a href="titmiin.html" class="protected-link">ТИТМИЙН ЗӨВЛӨЛ</a>
+        <a href="deed-shuuh.html" class="active protected-link">ДЭЭД ШҮҮХ</a>
       </nav>
     </header>
 
@@ -410,5 +416,47 @@
       <p>REGNUM EVERELLIS DE VALMONT</p>
       <small>ХААНТ УЛСЫН АЛБАН ЁСНЫ ЦАХИМ ХУУДАС</small>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth-guard.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const protectedLinks = document.querySelectorAll(".protected-link");
+
+        try {
+          const {
+            data: { session },
+          } = await supabaseClient.auth.getSession();
+
+          let isAuthenticated = false;
+
+          if (session) {
+            const user = session.user;
+
+            if (user.app_metadata?.role === "admin") {
+              isAuthenticated = true;
+            } else {
+              const { data: citizen } = await supabaseClient
+                .from("citizens")
+                .select("status")
+                .eq("id", user.id)
+                .maybeSingle();
+
+              isAuthenticated = citizen?.status === "approved";
+            }
+          }
+
+          protectedLinks.forEach((link) => {
+            link.style.display = isAuthenticated ? "" : "none";
+          });
+        } catch (error) {
+          console.error("Navigation error:", error);
+          protectedLinks.forEach((link) => {
+            link.style.display = "none";
+          });
+        }
+      });
+    </script>
   </body>
 </html>

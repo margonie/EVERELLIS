@@ -808,9 +808,11 @@
         }
       }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
   </head>
 
-  <body>
+  <body class="auth-checking">
     <div class="floating-stars" aria-hidden="true"></div>
     <div class="background-glow glow-one"></div>
     <div class="background-glow glow-two"></div>
@@ -826,11 +828,11 @@
 
         <div class="nav-links" id="navMenu">
           <a href="index.html">НҮҮР</a>
-          <a href="about.html">ХААНТ УЛС</a>
-          <a href="map.html">ГАЗРЫН ЗУРАГ</a>
-          <a href="arcelia.html">НИЙСЛЭЛ</a>
-          <a href="eldoria.html">ELDORIA</a>
-          <a href="solmeria.html">SOLMERIA</a>
+          <a href="about.html" class="protected-link">ХААНТ УЛС</a>
+          <a href="map.html" class="protected-link">ГАЗРЫН ЗУРАГ</a>
+          <a href="arcelia.html" class="protected-link">НИЙСЛЭЛ</a>
+          <a href="eldoria.html" class="protected-link">ELDORIA</a>
+          <a href="solmeria.html" class="protected-link">SOLMERIA</a>
         </div>
       </nav>
     </header>
@@ -842,13 +844,17 @@
         <div class="hero-decoration decoration-left">✧</div>
         <div class="hero-decoration decoration-right">◇</div>
 
-        <div class="hero-label">WESTERN REGION · EVERELLIS</div>
+        <div class="hero-label" id="cityHeroLabel">
+          WESTERN REGION · EVERELLIS
+        </div>
 
-        <h1>VAELTHERA</h1>
+        <h1 id="cityName">VAELTHERA</h1>
 
-        <div class="hero-subtitle">ХУДАЛДАА · БАЯЛАГ · БОЛОМЖ</div>
+        <div class="hero-subtitle" id="cityHeroSubtitle">
+          ХУДАЛДАА · БАЯЛАГ · БОЛОМЖ
+        </div>
 
-        <p class="hero-description">
+        <p class="hero-description" id="cityHeroDescription">
           Эвереллисийн худалдаа, эдийн засгийн гол төв. Энд худалдаачид хөрөнгөө
           өсгөж, бизнес эрхлэгчид шинэ боломж нээж, зах зээлд өөрийн байр сууриа
           бий болгодог.
@@ -862,8 +868,8 @@
       <section id="about">
         <div class="section-heading">
           <span>THE CITY OF OPPORTUNITY</span>
-          <h2>ВАЕЛТЕРА ХОТ</h2>
-          <p>Худалдаа бол хотын амин судас.</p>
+          <h2 id="cityIntroHeading">ВАЕЛТЕРА ХОТ</h2>
+          <p id="cityIntroSubtitle">Худалдаа бол хотын амин судас.</p>
         </div>
 
         <div class="intro">
@@ -872,19 +878,19 @@
           </div>
 
           <div class="intro-text">
-            <h2>БАЯЛГИЙН ХОТ</h2>
+            <h2 id="cityIntroTitle">БАЯЛГИЙН ХОТ</h2>
 
-            <p>
+            <p class="city-intro-paragraph">
               Ваелтера бол Эвереллисийн баруун бүсэд орших, худалдаа наймаа,
               бизнесийн үйл ажиллагаагаараа алдартай хот юм.
             </p>
 
-            <p>
+            <p class="city-intro-paragraph">
               Хотын хөгжил нь худалдаачид, бизнес эрхлэгчид, урчууд болон
               хөрөнгө оруулагчдын идэвхтэй оролцоонд тулгуурладаг.
             </p>
 
-            <p>
+            <p class="city-intro-paragraph">
               Ваелтерад иргэн бүр өөрийн худалдааны үйл ажиллагааг эхлүүлэх,
               бараа бүтээгдэхүүн солилцох, дуудлага худалдаанд оролцох
               боломжтой.
@@ -902,7 +908,7 @@
           <p>Хотын эдийн засгийг хөдөлгөдөг гол байгууллагууд.</p>
         </div>
 
-        <div class="trade-grid">
+        <div class="trade-grid" id="cityFeatures">
           <article class="trade-card">
             <div class="trade-icon">♙</div>
             <h3>ИХ ЗАХ</h3>
@@ -964,11 +970,12 @@
       <section>
         <div class="section-heading">
           <span>ECONOMIC LIFE</span>
-          <h2>ХОТЫН ЭДИЙН ЗАСАГ</h2>
-          <p>Ваелтерагийн хөгжил иргэдийн бүтээсэн баялгаас хамаарна.</p>
+          <h2 id="cityEconomyHeading">ХОТЫН ЭДИЙН ЗАСАГ</h2>
+          <p id="cityEconomySubtitle">
+            Ваелтерагийн хөгжил иргэдийн бүтээсэн баялгаас хамаарна.
+          </p>
         </div>
-
-        <div class="economy-content">
+        <div class="economy-content" id="cityEconomyItems">
           <div class="economy-item">
             <h3>ХУВИЙН БИЗНЕС</h3>
             <p>
@@ -1058,15 +1065,15 @@
 
       <section>
         <div class="benefit-box">
-          <h2>WHY VAELTHERA?</h2>
+          <h2 id="cityBenefitsHeading">WHY VAELTHERA?</h2>
 
-          <p>
+          <p id="cityBenefitsDescription">
             Ваелтера бол зөвхөн худалдаа хийх газар биш. Энэ бол өөрийн санаагаа
             бодит ажил болгох, бизнесээ хөгжүүлэх, шинэ түншлэл бий болгох
             боломж юм.
           </p>
 
-          <div class="benefit-list">
+          <div class="benefit-list" id="cityBenefits">
             <div>Хувийн бизнес эрхлэх боломж</div>
             <div>Дуудлага худалдаанд оролцох</div>
             <div>Худалдааны арга хэмжээнд оролцох</div>
@@ -1129,6 +1136,180 @@
         link.addEventListener("click", () => {
           navMenu.classList.remove("open");
         });
+      });
+
+      // CITY PAGE CONTENT FROM SUPABASE
+
+      async function loadCityPageContent() {
+        try {
+          const { data, error } = await supabaseClient
+            .from("city_page_content")
+            .select("content")
+            .eq("city", "Vaelthera")
+            .maybeSingle();
+
+          if (error) throw error;
+
+          if (!data || !data.content) {
+            console.log("Хотын мэдээлэл хараахан хадгалагдаагүй байна.");
+            return;
+          }
+
+          const content = data.content;
+
+          const setText = (id, value) => {
+            const element = document.getElementById(id);
+            if (element && value !== undefined && value !== null) {
+              element.textContent = value;
+            }
+          };
+
+          setText("cityHeroLabel", content.hero_label);
+          setText("cityName", content.city_name);
+          setText("cityHeroSubtitle", content.hero_subtitle);
+          setText("cityHeroDescription", content.hero_description);
+
+          setText("cityIntroHeading", content.intro_heading);
+          setText("cityIntroSubtitle", content.intro_subtitle);
+          setText("cityIntroTitle", content.intro_title);
+
+          setText("cityEconomyHeading", content.economy_heading);
+          setText("cityEconomySubtitle", content.economy_subtitle);
+
+          setText("cityBenefitsHeading", content.benefits_heading);
+          setText("cityBenefitsDescription", content.benefits_description);
+
+          // INTRO PARAGRAPHS
+
+          if (Array.isArray(content.intro_paragraphs)) {
+            const paragraphs = document.querySelectorAll(
+              ".city-intro-paragraph",
+            );
+
+            paragraphs.forEach((paragraph, index) => {
+              if (content.intro_paragraphs[index] !== undefined) {
+                paragraph.textContent = content.intro_paragraphs[index];
+              }
+            });
+          }
+
+          // FEATURES
+
+          if (Array.isArray(content.features)) {
+            const container = document.getElementById("cityFeatures");
+
+            container.innerHTML = content.features
+              .map(
+                (item) => `
+        <article class="trade-card">
+          <div class="trade-icon">${escapeCityHTML(item.icon || "✦")}</div>
+          <h3>${escapeCityHTML(item.title || "")}</h3>
+          <p>${escapeCityHTML(item.description || "")}</p>
+        </article>
+      `,
+              )
+              .join("");
+          }
+
+          // ECONOMY ITEMS
+
+          if (Array.isArray(content.economy_items)) {
+            const container = document.getElementById("cityEconomyItems");
+
+            container.innerHTML = content.economy_items
+              .map(
+                (item) => `
+        <div class="economy-item">
+          <h3>${escapeCityHTML(item.title || "")}</h3>
+          <p>${escapeCityHTML(item.description || "")}</p>
+        </div>
+      `,
+              )
+              .join("");
+          }
+
+          // BENEFITS
+
+          if (Array.isArray(content.benefits)) {
+            const container = document.getElementById("cityBenefits");
+
+            container.innerHTML = content.benefits
+              .map(
+                (item) => `
+        <div>${escapeCityHTML(item)}</div>
+      `,
+              )
+              .join("");
+          }
+        } catch (error) {
+          console.error("City page content error:", error);
+        }
+      }
+
+      function escapeCityHTML(value) {
+        return String(value).replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[character],
+        );
+      }
+
+      loadCityPageContent();
+      // Хотын мэдээллийг Supabase-ээс ачаалах
+      const supabaseClient = window.supabaseClient;
+
+      if (supabaseClient) {
+        loadCityPageContent();
+      } else {
+        console.error("Supabase client олдсонгүй.");
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth-guard.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const protectedLinks = document.querySelectorAll(".protected-link");
+
+        try {
+          const {
+            data: { session },
+          } = await supabaseClient.auth.getSession();
+
+          let isAuthenticated = false;
+
+          if (session) {
+            const user = session.user;
+
+            if (user.app_metadata?.role === "admin") {
+              isAuthenticated = true;
+            } else {
+              const { data: citizen } = await supabaseClient
+                .from("citizens")
+                .select("status")
+                .eq("id", user.id)
+                .maybeSingle();
+
+              isAuthenticated = citizen?.status === "approved";
+            }
+          }
+
+          protectedLinks.forEach((link) => {
+            link.style.display = isAuthenticated ? "" : "none";
+          });
+        } catch (error) {
+          console.error("Navigation error:", error);
+          protectedLinks.forEach((link) => {
+            link.style.display = "none";
+          });
+        }
       });
     </script>
   </body>

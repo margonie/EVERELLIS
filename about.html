@@ -13,10 +13,26 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body.auth-checking {
+        visibility: hidden;
+      }
+    </style>
   </head>
 
-  <body class="about-page">
+  <body class="about-page auth-checking">
     <header>
+      <!-- PROFILE -->
+      <a
+        href="account.html"
+        class="profile-link"
+        id="profileNavLink"
+        style="display: none"
+      >
+        <span class="profile-icon">♙</span>
+        <span id="profileDisplayName">МИНИЙ ПРОФАЙЛ</span>
+      </a>
+
       <a href="index.html" class="brand">
         <div class="brand-icon"><span>♛</span></div>
         <div>
@@ -37,11 +53,11 @@
 
       <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
-        <a href="about.html" class="active">ХААНТ УЛС</a>
-        <a href="map.html">ГАЗРЫН ЗУРАГ</a>
-        <a href="laws.html">ХУУЛЬ</a>
-        <a href="events.html">ЭВЕНТ</a>
-        <a href="account.html">ИРГЭНИЙ БҮРТГЭЛ</a>
+        <a href="about.html" class="active protected-link">ХААНТ УЛС</a>
+        <a href="map.html" class="protected-link">ГАЗРЫН ЗУРАГ</a>
+        <a href="laws.html" class="protected-link">ХУУЛЬ</a>
+        <a href="events.html" class="protected-link">ЭВЕНТ</a>
+        <a href="account.html" id="accountNavLink">МИНИЙ БҮРТГЭЛ</a>
       </nav>
     </header>
 
@@ -288,7 +304,86 @@
       <div>© 2026 <span>EVERELLIS DE VALMONT</span></div>
       <div>ХААНТ УЛСЫН ТАНИЛЦУУЛГА</div>
     </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/auth-guard.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const protectedLinks = document.querySelectorAll(".protected-link");
+        const accountLink = document.getElementById("accountNavLink");
+        const profileLink = document.getElementById("profileNavLink");
+        const profileName = document.getElementById("profileDisplayName");
+
+        try {
+          const {
+            data: { session },
+            error,
+          } = await supabaseClient.auth.getSession();
+
+          if (error) throw error;
+
+          let isAuthenticated = false;
+          let displayName = "МИНИЙ ПРОФАЙЛ";
+
+          if (session) {
+            const user = session.user;
+
+            if (user.app_metadata?.role === "admin") {
+              isAuthenticated = true;
+              displayName = "АДМИН";
+            } else {
+              const { data: citizen, error: citizenError } =
+                await supabaseClient
+                  .from("citizens")
+                  .select("status, surname, name")
+                  .eq("id", user.id)
+                  .maybeSingle();
+
+              if (citizenError) throw citizenError;
+
+              if (citizen?.status === "approved") {
+                isAuthenticated = true;
+                displayName =
+                  `${citizen.surname || ""} ${citizen.name || ""}`.trim();
+              }
+            }
+          }
+
+          protectedLinks.forEach((link) => {
+            link.style.display = isAuthenticated ? "" : "none";
+          });
+
+          if (accountLink) {
+            accountLink.textContent = isAuthenticated
+              ? "МИНИЙ БҮРТГЭЛ"
+              : "НЭВТРЭХ";
+          }
+
+          if (profileLink) {
+            profileLink.style.display = isAuthenticated ? "flex" : "none";
+
+            if (session?.user?.app_metadata?.role === "admin") {
+              profileLink.href = "account.html";
+            } else {
+              profileLink.href = "account.html#profile";
+            }
+          }
+
+          if (profileName && isAuthenticated) {
+            profileName.textContent = displayName;
+          }
+        } catch (error) {
+          console.error("Navigation error:", error);
+
+          protectedLinks.forEach((link) => {
+            link.style.display = "none";
+          });
+
+          if (profileLink) profileLink.style.display = "none";
+        }
+      });
+    </script>
   </body>
 </html>

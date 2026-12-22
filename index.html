@@ -33,14 +33,15 @@
 
       <nav id="navMenu">
         <a href="index.html" class="active">НҮҮР</a>
-        <a href="about.html">ХААНТ УЛС</a>
-        <a href="map.html">ГАЗРЫН ЗУРАГ</a>
-        <a href="laws.html">ХУУЛЬ</a>
-        <a href="events.html">ЭВЕНТ</a>
-        <a href="account.html">ИРГЭНИЙ БҮРТГЭЛ</a>
+
+        <a href="about.html" class="protected-link">ХААНТ УЛС</a>
+        <a href="map.html" class="protected-link">ГАЗРЫН ЗУРАГ</a>
+        <a href="laws.html" class="protected-link">ХУУЛЬ</a>
+        <a href="events.html" class="protected-link">ЭВЕНТ</a>
+
+        <a href="account.html" id="accountNavLink">НЭВТРЭХ</a>
       </nav>
     </header>
-
     <!-- HERO -->
 
     <main class="masterpiece">
@@ -88,7 +89,7 @@
             гэсэн ертөнц.
           </p>
 
-          <a href="account.html" class="enter-button">
+          <a href="account.html#register" class="enter-button">
             <span>ИРГЭНШИЛ АВАХ</span>
           </a>
         </div>
@@ -104,6 +105,54 @@
       </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/main.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const protectedLinks = document.querySelectorAll(".protected-link");
+        const accountLink = document.getElementById("accountNavLink");
+
+        try {
+          const {
+            data: { session },
+          } = await supabaseClient.auth.getSession();
+
+          let isAuthenticated = false;
+
+          if (session) {
+            const user = session.user;
+
+            if (user.app_metadata?.role === "admin") {
+              isAuthenticated = true;
+            } else {
+              const { data: citizen } = await supabaseClient
+                .from("citizens")
+                .select("status")
+                .eq("id", user.id)
+                .maybeSingle();
+
+              isAuthenticated = citizen?.status === "approved";
+            }
+          }
+
+          protectedLinks.forEach((link) => {
+            link.style.display = isAuthenticated ? "" : "none";
+          });
+
+          if (accountLink) {
+            accountLink.textContent = isAuthenticated
+              ? "МИНИЙ БҮРТГЭЛ"
+              : "НЭВТРЭХ";
+          }
+        } catch (error) {
+          console.error("Navigation error:", error);
+          protectedLinks.forEach((link) => {
+            link.style.display = "none";
+          });
+        }
+      });
+    </script>
   </body>
 </html>

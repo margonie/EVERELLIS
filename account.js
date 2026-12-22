@@ -83,8 +83,58 @@ let currentUser = null;
 // SECTION SWITCH
 // ===================================
 
-function showSection(sectionId) {
+async function showSection(sectionId) {
   const sections = document.querySelectorAll("main section");
+
+  const publicSections = [
+    "loginSection",
+    "registerSection",
+    "adminLoginSection",
+    "archiveSection",
+  ];
+
+  // Нийтийн хэсэг бол шууд нээнэ
+  if (!publicSections.includes(sectionId)) {
+    try {
+      const {
+        data: { user },
+        error,
+      } = await supabaseClient.auth.getUser();
+
+      if (error || !user) {
+        showNotification("Энэ хэсгийг үзэхийн тулд нэвтэрнэ үү.", "error");
+        sectionId = "loginSection";
+      } else if (user.app_metadata?.role === "admin") {
+        // Админ зөвхөн админы хэсэгт эрхтэй
+        if (sectionId !== "adminSection") {
+          // Админ бусад үндсэн хэсгийг үзэж болно
+        }
+      } else {
+        // Иргэний эрх шалгах
+        const { data: citizen, error: citizenError } = await supabaseClient
+          .from("citizens")
+          .select("status")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (citizenError || !citizen || citizen.status !== "approved") {
+          showNotification(
+            "Таны иргэний бүртгэл баталгаажаагүй байна.",
+            "error",
+          );
+          sectionId = "loginSection";
+        }
+
+        if (sectionId === "adminSection") {
+          showNotification("Танд админы эрх байхгүй байна.", "error");
+          sectionId = "dashboardSection";
+        }
+      }
+    } catch (error) {
+      console.error("Section access error:", error);
+      sectionId = "loginSection";
+    }
+  }
 
   sections.forEach((section) => {
     section.classList.add("hidden");
@@ -100,15 +150,15 @@ function showSection(sectionId) {
   selectedSection.classList.remove("hidden");
 
   if (sectionId === "archiveSection") {
-    renderArchive();
+    await renderArchive();
   }
 
   if (sectionId === "adminSection") {
-    renderAdmin();
+    await renderAdmin();
   }
 
   if (sectionId === "dashboardSection") {
-    renderDashboard();
+    await renderDashboard();
   }
 
   window.scrollTo({
@@ -367,11 +417,8 @@ async function login() {
     sessionStorage.setItem("everellisUser", citizen.id);
 
     showNotification("Тавтай морил!", "success");
-    showSection("dashboardSection");
 
-    if (typeof renderDashboard === "function") {
-      await renderDashboard();
-    }
+    window.location.replace("about.html");
   } catch (error) {
     console.error("Citizen login error:", error);
 
@@ -384,9 +431,35 @@ async function login() {
 // ===================================
 
 async function renderDashboard() {
-  if (!currentUser) return;
-
   try {
+    if (!currentUser) {
+      const {
+        data: { session },
+        error: sessionError,
+      } = await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!session) {
+        await showSection("loginSection");
+        return;
+      }
+
+      const { data: citizen, error } = await supabaseClient
+        .from("citizens")
+        .select("*")
+        .eq("id", session.user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!citizen || citizen.status !== "approved") {
+        await logout();
+        return;
+      }
+
+      currentUser = citizen;
+    }
     const { data: citizen, error } = await supabaseClient
       .from("citizens")
       .select("*")
@@ -492,8 +565,8 @@ async function renderCityMayorDashboard(city) {
   await renderMayorEvents();
   await renderMayorRequests();
   await renderMayorMap();
+  await renderMayorPageEditor();
 }
-
 // TAB SWITCH
 function showMayorTab(tab) {
   document.querySelectorAll(".mayor-tab").forEach((section) => {
@@ -989,6 +1062,193 @@ async function renderMayorMap() {
   `;
 }
 
+async function renderMayorPageEditor() {
+  const container = document.getElementById("mayorPageEditor");
+
+  const { data, error } = await supabaseClient
+    .from("city_page_content")
+    .select("content")
+    .eq("city", currentMayorCity)
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    container.textContent = "Хотын мэдээлэл авахад алдаа гарлаа.";
+    return;
+  }
+
+  const content = data?.content || {};
+
+  const fields = [
+    ["hero_label", "Үндсэн гарчгийн дээд текст"],
+    ["hero_subtitle", "Хотын уриа"],
+    ["hero_description", "Нүүр хэсгийн тайлбар"],
+    ["intro_title", "Танилцуулгын гарчиг"],
+    ["intro_paragraphs", "Танилцуулгын текстүүд"],
+    ["feature_heading", "Онцлог хэсгийн гарчиг"],
+    ["feature_subtitle", "Онцлог хэсгийн тайлбар"],
+    ["features", "Онцлог картууд"],
+    ["economy_heading", "Эдийн засгийн гарчиг"],
+    ["economy_subtitle", "Эдийн засгийн тайлбар"],
+    ["economy_items", "Эдийн засгийн мэдээллүүд"],
+    ["benefits_heading", "Давуу талын гарчиг"],
+    ["benefits_description", "Давуу талын тайлбар"],
+    ["benefits", "Давуу талууд"],
+  ];
+
+  const values = {
+    ...content,
+    intro_paragraphs: Array.isArray(content.intro_paragraphs)
+      ? content.intro_paragraphs.join("\n")
+      : content.intro_paragraphs || "",
+    features: Array.isArray(content.features)
+      ? content.features
+          .map(
+            (item) =>
+              `${item.icon || "✦"}|${item.title || ""}|${item.description || ""}`,
+          )
+          .join("\n")
+      : content.features || "",
+    economy_items: Array.isArray(content.economy_items)
+      ? content.economy_items
+          .map((item) => `${item.title || ""}|${item.description || ""}`)
+          .join("\n")
+      : content.economy_items || "",
+    benefits: Array.isArray(content.benefits)
+      ? content.benefits.join("\n")
+      : content.benefits || "",
+  };
+
+  container.innerHTML = `
+    <div class="mayor-form">
+      <h4>Хотын үндсэн мэдээлэл</h4>
+      <p>Өөрийн хотын веб хуудсанд харагдах текстүүдийг энд засна.</p>
+
+      ${fields
+        .filter(
+          ([key]) =>
+            ![
+              "features",
+              "economy_items",
+              "benefits",
+              "intro_paragraphs",
+            ].includes(key),
+        )
+        .map(
+          ([key, label]) => `
+        <label>${label}</label>
+        <textarea
+          id="page_${key}"
+          rows="3"
+          placeholder="${label}"
+        >${escapeHTML(values[key] || "")}</textarea>
+      `,
+        )
+        .join("")}
+
+      <label>Танилцуулгын текстүүд</label>
+      <textarea id="page_intro_paragraphs" rows="6"
+        placeholder="Мөр бүрт нэг догол мөр бичнэ үү."
+      >${escapeHTML(values.intro_paragraphs)}</textarea>
+
+      <hr>
+
+      <h4>Онцлог картууд</h4>
+      <p>Мөр бүрийг icon|гарчиг|тайлбар гэсэн дарааллаар бичнэ.</p>
+      <textarea id="page_features" rows="8"
+        placeholder="♜|ИХ ЗАХ|Худалдааны төв&#10;⚖|ДУУДЛАГА ХУДАЛДАА|Арилжааны талбар"
+      >${escapeHTML(values.features)}</textarea>
+
+      <hr>
+
+      <h4>Эдийн засгийн мэдээлэл</h4>
+      <p>Мөр бүрийг гарчиг|тайлбар гэсэн дарааллаар бичнэ.</p>
+      <textarea id="page_economy_items" rows="7"
+        placeholder="ХУВИЙН БИЗНЕС|Иргэд бизнес эрхлэх боломжтой.&#10;ХУДАЛДАА|Бараа бүтээгдэхүүн солилцоно."
+      >${escapeHTML(values.economy_items)}</textarea>
+
+      <hr>
+
+      <h4>Хотын давуу талууд</h4>
+      <p>Мөр бүрт нэг давуу тал бичнэ.</p>
+      <textarea id="page_benefits" rows="6"
+        placeholder="Хувийн бизнес эрхлэх боломж&#10;Хотын арга хэмжээнд оролцох"
+      >${escapeHTML(values.benefits)}</textarea>
+
+      <button type="button" onclick="saveMayorPageContent()">
+        ӨӨРЧЛӨЛТ ХАДГАЛАХ
+      </button>
+    </div>
+  `;
+}
+
+async function saveMayorPageContent() {
+  const getValue = (id) => document.getElementById("page_" + id).value.trim();
+
+  const parseLines = (value) =>
+    value
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+
+  const features = parseLines(getValue("features")).map((line) => {
+    const parts = line.split("|");
+
+    return {
+      icon: parts[0]?.trim() || "✦",
+      title: parts[1]?.trim() || "",
+      description: parts.slice(2).join("|").trim(),
+    };
+  });
+
+  const economyItems = parseLines(getValue("economy_items")).map((line) => {
+    const parts = line.split("|");
+
+    return {
+      title: parts[0]?.trim() || "",
+      description: parts.slice(1).join("|").trim(),
+    };
+  });
+
+  const content = {
+    hero_label: getValue("hero_label"),
+    hero_subtitle: getValue("hero_subtitle"),
+    hero_description: getValue("hero_description"),
+    intro_title: getValue("intro_title"),
+    intro_paragraphs: parseLines(getValue("intro_paragraphs")),
+    feature_heading: getValue("feature_heading"),
+    feature_subtitle: getValue("feature_subtitle"),
+    features,
+    economy_heading: getValue("economy_heading"),
+    economy_subtitle: getValue("economy_subtitle"),
+    economy_items: economyItems,
+    benefits_heading: getValue("benefits_heading"),
+    benefits_description: getValue("benefits_description"),
+    benefits: parseLines(getValue("benefits")),
+  };
+
+  const { error } = await supabaseClient.from("city_page_content").upsert(
+    {
+      city: currentMayorCity,
+      content,
+      updated_by: currentUser.id,
+      updated_at: new Date().toISOString(),
+    },
+    {
+      onConflict: "city",
+    },
+  );
+
+  if (error) {
+    console.error(error);
+    showNotification("Хотын мэдээлэл хадгалахад алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Хотын мэдээлэл амжилттай хадгалагдлаа.", "success");
+  await renderMayorPageEditor();
+}
+
 // ГАЗРЫН ЗУРАГ ХАДГАЛАХ
 async function saveMayorMap() {
   const mapImage = document.getElementById("mayorMapImage").value.trim();
@@ -1291,15 +1551,11 @@ async function adminLogin() {
       showNotification("Танд админы эрх байхгүй байна.", "error");
       return;
     }
-
     sessionStorage.setItem("everellisAdmin", "true");
 
     showNotification("Админ эрхээр амжилттай нэвтэрлээ.", "success");
-    showSection("adminSection");
 
-    if (typeof renderAdmin === "function") {
-      await renderAdmin();
-    }
+    window.location.replace("about.html");
   } catch (error) {
     console.error("Admin login error:", error);
     showNotification("Алдаа гарлаа. Дахин оролдоно уу.", "error");
@@ -1829,16 +2085,22 @@ function adminViewStatement(id) {
 // LOGOUT
 // ===================================
 
-function logout() {
-  currentUser = null;
+async function logout() {
+  try {
+    const { error } = await supabaseClient.auth.signOut();
 
-  sessionStorage.removeItem("everellisUser");
-  sessionStorage.removeItem("everellisAdmin");
+    if (error) throw error;
 
-  document.getElementById("loginUsername").value = "";
-  document.getElementById("loginPassword").value = "";
+    currentUser = null;
 
-  showSection("loginSection");
+    sessionStorage.removeItem("everellisUser");
+    sessionStorage.removeItem("everellisAdmin");
+
+    window.location.replace("index.html");
+  } catch (error) {
+    console.error("Logout error:", error);
+    showNotification("Системээс гарахад алдаа гарлаа.", "error");
+  }
 }
 // ===================================
 // EVERELLIS CUSTOM NOTIFICATION
@@ -1933,9 +2195,74 @@ function escapeHTML(value) {
 // INITIALIZATION
 // ===================================
 
-document.addEventListener("DOMContentLoaded", function () {
-  if (location.hash === "#archive") {
-    showSection("archiveSection");
+// =====================================
+// ACCOUNT PAGE INITIALIZATION
+// =====================================
+
+document.addEventListener("DOMContentLoaded", async function () {
+  try {
+    // Нийтийн архивыг нээх
+    if (location.hash === "#archive") {
+      await showSection("archiveSection");
+      return;
+    }
+
+    // Supabase session шалгах
+    const {
+      data: { session },
+      error,
+    } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    // Нэвтрээгүй хэрэглэгч
+    if (!session) {
+      currentUser = null;
+
+      if (location.hash === "#register") {
+        await showSection("registerSection");
+      } else {
+        await showSection("loginSection");
+      }
+
+      return;
+    }
+
+    const user = session.user;
+
+    // Админ хэрэглэгч
+    if (user.app_metadata?.role === "admin") {
+      currentUser = user;
+      await showSection("adminSection");
+      return;
+    }
+
+    // Иргэний мэдээлэл шалгах
+    const { data: citizen, error: citizenError } = await supabaseClient
+      .from("citizens")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (citizenError) throw citizenError;
+
+    // Баталгаажаагүй хэрэглэгч
+    if (!citizen || citizen.status !== "approved") {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      await showSection("loginSection");
+      return;
+    }
+
+    // Баталгаажсан иргэн профайл хэсэгтээ үлдэнэ
+    currentUser = citizen;
+    sessionStorage.setItem("everellisUser", citizen.id);
+
+    await showSection("dashboardSection");
+  } catch (error) {
+    console.error("Account initialization error:", error);
+    currentUser = null;
+    await showSection("loginSection");
   }
 });
 
@@ -2032,6 +2359,11 @@ function isEventAdmin() {
 }
 
 // EVENT FORM
+
+// =====================================
+// EVENT FORM INITIALIZATION
+// =====================================
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("eventForm");
 
@@ -3416,3 +3748,51 @@ async function removeCityMayor(city) {
     showNotification(error.message || "Даргын эрх цуцалж чадсангүй.", "error");
   }
 }
+// =====================================
+// DYNAMIC NAVIGATION
+// =====================================
+
+async function updateNavigation() {
+  const protectedLinks = document.querySelectorAll(".protected-link");
+  const accountLink = document.getElementById("accountNavLink");
+
+  try {
+    const {
+      data: { session },
+    } = await supabaseClient.auth.getSession();
+
+    let isAuthenticated = false;
+
+    if (session) {
+      const user = session.user;
+
+      if (user.app_metadata?.role === "admin") {
+        isAuthenticated = true;
+      } else {
+        const { data: citizen } = await supabaseClient
+          .from("citizens")
+          .select("status")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        isAuthenticated = citizen?.status === "approved";
+      }
+    }
+
+    protectedLinks.forEach((link) => {
+      link.style.display = isAuthenticated ? "" : "none";
+    });
+
+    if (accountLink) {
+      accountLink.textContent = isAuthenticated ? "МИНИЙ БҮРТГЭЛ" : "НЭВТРЭХ";
+    }
+  } catch (error) {
+    console.error("Navigation update error:", error);
+
+    protectedLinks.forEach((link) => {
+      link.style.display = "none";
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", updateNavigation);

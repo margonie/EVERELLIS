@@ -20,11 +20,13 @@
       <button class="menu-btn" id="menuBtn">☰</button>
 
       <nav id="navMenu">
-        <a href="index.html" class="active">НҮҮР</a>
-        <a href="about.html">ХААНТ УЛС</a>
-        <a href="map.html">ГАЗРЫН ЗУРАГ</a>
-        <a href="laws.html">ХУУЛЬ</a>
-        <a href="events.html">ЭВЕНТ</a>
+        <a href="index.html">НҮҮР</a>
+
+        <a href="about.html" class="protected-link">ХААНТ УЛС</a>
+        <a href="map.html" class="protected-link">ГАЗРЫН ЗУРАГ</a>
+        <a href="laws.html" class="protected-link">ХУУЛЬ</a>
+        <a href="events.html" class="protected-link">ЭВЕНТ</a>
+
         <a
           href="#archive"
           onclick="
@@ -34,7 +36,8 @@
         >
           АРХИВ
         </a>
-        <a href="account.html" class="active">ИРГЭНИЙ БҮРТГЭЛ</a>
+
+        <a href="account.html" id="accountNavLink">НЭВТРЭХ</a>
       </nav>
     </header>
 
@@ -290,6 +293,7 @@
               <button onclick="showMayorTab('requests')">Хүсэлт</button>
 
               <button onclick="showMayorTab('map')">Газрын зураг</button>
+              <button onclick="showMayorTab('page')">Хотын веб хуудас</button>
             </div>
 
             <div id="mayorCitizensTab" class="mayor-tab">
@@ -315,6 +319,16 @@
             <div id="mayorMapTab" class="mayor-tab hidden">
               <h3>Газрын зургийн тохиргоо</h3>
               <div id="mayorMapEditor"></div>
+            </div>
+            <!-- CITY PAGE EDITOR -->
+            <div id="mayorPageTab" class="mayor-tab hidden">
+              <h3>Хотын веб хуудасны мэдээлэл</h3>
+              <p>
+                Энд өөрийн хотын танилцуулга болон веб хуудсанд харагдах
+                мэдээллийг удирдана.
+              </p>
+
+              <div id="mayorPageEditor"></div>
             </div>
           </div>
           <button class="outline-button" onclick="logout()">ГАРАХ</button>

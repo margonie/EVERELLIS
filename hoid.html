@@ -876,21 +876,26 @@
         }
       }
     </style>
+    <style>
+      body.auth-checking {
+        visibility: hidden;
+      }
+    </style>
   </head>
 
-  <body>
+  <body class="auth-checking">
     <header>
       <div class="logo">REGNUM EVERELLIS</div>
-      <nav>
+
+      <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
-        <a href="map.html">ГАЗРЫН ЗУРАГ</a>
-        <a href="niislel.html">НИЙСЛЭЛ</a>
-        <a href="baruun.html">БАРУУН</a>
-        <a href="hoid.html">ХОЙД</a>
-        <a href="urd.html">ӨМНӨД</a>
+        <a href="map.html" class="protected-link">ГАЗРЫН ЗУРАГ</a>
+        <a href="niislel.html" class="protected-link">НИЙСЛЭЛ</a>
+        <a href="baruun.html" class="protected-link">БАРУУН</a>
+        <a href="hoid.html" class="active protected-link">ХОЙД</a>
+        <a href="urd.html" class="protected-link">ӨМНӨД</a>
       </nav>
     </header>
-
     <!-- HERO -->
 
     <div class="hero">
@@ -1304,19 +1309,65 @@
 
     <div class="floating-stars"></div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
     <script>
       const starsContainer = document.querySelector(".floating-stars");
 
-      for (let i = 0; i < 30; i++) {
-        const star = document.createElement("span");
-        star.className = "star";
-        star.textContent = "❧";
-        star.style.left = Math.random() * 100 + "%";
-        star.style.animationDuration = 9 + Math.random() * 12 + "s";
-        star.style.animationDelay = Math.random() * 12 + "s";
-        star.style.fontSize = 10 + Math.random() * 14 + "px";
-        starsContainer.appendChild(star);
+      if (starsContainer) {
+        for (let i = 0; i < 30; i++) {
+          const star = document.createElement("span");
+          star.className = "star";
+          star.textContent = "❧";
+          star.style.left = Math.random() * 100 + "%";
+          star.style.animationDuration = 9 + Math.random() * 12 + "s";
+          star.style.animationDelay = Math.random() * 12 + "s";
+          star.style.fontSize = 10 + Math.random() * 14 + "px";
+          starsContainer.appendChild(star);
+        }
       }
+    </script>
+
+    <script src="js/auth-guard.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const protectedLinks = document.querySelectorAll(".protected-link");
+
+        try {
+          const {
+            data: { session },
+          } = await supabaseClient.auth.getSession();
+
+          let isAuthenticated = false;
+
+          if (session) {
+            const user = session.user;
+
+            if (user.app_metadata?.role === "admin") {
+              isAuthenticated = true;
+            } else {
+              const { data: citizen } = await supabaseClient
+                .from("citizens")
+                .select("status")
+                .eq("id", user.id)
+                .maybeSingle();
+
+              isAuthenticated = citizen?.status === "approved";
+            }
+          }
+
+          protectedLinks.forEach((link) => {
+            link.style.display = isAuthenticated ? "" : "none";
+          });
+        } catch (error) {
+          console.error("Navigation error:", error);
+          protectedLinks.forEach((link) => {
+            link.style.display = "none";
+          });
+        }
+      });
     </script>
   </body>
 </html>

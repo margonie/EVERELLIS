@@ -112,19 +112,25 @@ async function renderPublicEvents() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", renderPublicEvents);
-const starContainer = document.querySelector(".floating-stars");
+document.addEventListener("DOMContentLoaded", () => {
+  renderPublicEvents();
 
-for (let i = 0; i < 45; i++) {
-  const star = document.createElement("span");
+  const starContainer = document.querySelector(".floating-stars");
 
-  star.className = "star";
-  star.innerHTML = "✦";
+  // Оддын контейнер байхгүй бол алгасна
+  if (!starContainer) return;
 
-  star.style.left = Math.random() * 100 + "%";
-  star.style.animationDuration = 8 + Math.random() * 12 + "s";
-  star.style.animationDelay = Math.random() * 15 + "s";
-  star.style.fontSize = 6 + Math.random() * 12 + "px";
+  for (let i = 0; i < 45; i++) {
+    const star = document.createElement("span");
 
-  starContainer.appendChild(star);
-}
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDuration = 8 + Math.random() * 12 + "s";
+    star.style.animationDelay = Math.random() * 15 + "s";
+    star.style.fontSize = 6 + Math.random() * 12 + "px";
+
+    starContainer.appendChild(star);
+  }
+});
