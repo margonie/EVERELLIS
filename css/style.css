@@ -9508,3 +9508,20 @@ body.crown-page footer {
     font-size: 15px;
   }
 }
+/* PROFILE AVATAR */
+.profile-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #c9a45e;
+  background: #111722;
+  box-shadow: 0 0 10px rgba(201, 164, 94, 0.2);
+}

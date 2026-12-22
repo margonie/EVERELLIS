@@ -579,6 +579,17 @@ async function renderDashboard() {
     }
 
     currentUser = citizen;
+    const avatarUrl = citizen.avatar_url || "images/default-avatar.png";
+
+    const accountAvatar = document.getElementById("accountAvatarPreview");
+    if (accountAvatar) {
+      accountAvatar.src = avatarUrl;
+    }
+
+    const headerAvatar = document.getElementById("profileAvatar");
+    if (headerAvatar) {
+      headerAvatar.src = avatarUrl;
+    }
     await loadTransferCards();
 
     document.getElementById("welcomeText").textContent =
@@ -1527,6 +1538,87 @@ async function deleteMayorMapLocation(id) {
 // =====================================
 
 async function editCitizen() {
+  // ===================================
+  // PROFILE AVATAR UPLOAD
+  // ===================================
+
+  async function uploadProfileAvatar() {
+    const input = document.getElementById("avatarInput");
+    const file = input?.files?.[0];
+
+    if (!file) {
+      showNotification("Эхлээд зураг сонгоно уу.", "error");
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      showNotification("JPG, PNG эсвэл WEBP зураг сонгоно уу.", "error");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      showNotification("Зургийн хэмжээ 5MB-аас хэтэрч болохгүй.", "error");
+      return;
+    }
+
+    try {
+      const {
+        data: { user },
+        error: authError,
+      } = await supabaseClient.auth.getUser();
+
+      if (authError || !user) {
+        throw new Error("Та эхлээд нэвтэрнэ үү.");
+      }
+
+      const extension = file.name.split(".").pop().toLowerCase();
+      const filePath = `${user.id}/${Date.now()}.${extension}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("citizen-avatars")
+        .upload(filePath, file, {
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicData } = supabaseClient.storage
+        .from("citizen-avatars")
+        .getPublicUrl(filePath);
+
+      const avatarUrl = publicData.publicUrl;
+
+      const { data: updatedCitizen, error: updateError } = await supabaseClient
+        .from("citizens")
+        .update({ avatar_url: avatarUrl })
+        .eq("id", user.id)
+        .select()
+        .single();
+
+      if (updateError) throw updateError;
+
+      currentUser = updatedCitizen;
+
+      const preview = document.getElementById("accountAvatarPreview");
+      if (preview) preview.src = avatarUrl;
+
+      const headerAvatar = document.getElementById("profileAvatar");
+      if (headerAvatar) headerAvatar.src = avatarUrl;
+
+      input.value = "";
+
+      showNotification("Профайл зураг амжилттай хадгалагдлаа.", "success");
+    } catch (error) {
+      console.error("Avatar upload error:", error);
+      showNotification(
+        "Зураг хадгалахад алдаа гарлаа: " + error.message,
+        "error",
+      );
+    }
+  }
   const { data: authData, error: authError } =
     await supabaseClient.auth.getUser();
 

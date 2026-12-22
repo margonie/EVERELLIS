@@ -200,6 +200,34 @@
         <!-- CITIZEN DASHBOARD -->
         <section id="dashboardSection" class="hidden">
           <div class="account-heading">
+            <div class="panel profile-photo-panel">
+              <h2 class="gold-text">ПРОФАЙЛ ЗУРАГ</h2>
+
+              <div class="profile-photo-editor">
+                <img
+                  id="accountAvatarPreview"
+                  src="images/default-avatar.png"
+                  alt="Профайл зураг"
+                />
+
+                <div class="profile-photo-controls">
+                  <label for="avatarInput">Зураг сонгох</label>
+                  <input
+                    type="file"
+                    id="avatarInput"
+                    accept="image/png,image/jpeg,image/webp"
+                  />
+
+                  <button
+                    type="button"
+                    class="gold-button"
+                    onclick="uploadProfileAvatar()"
+                  >
+                    ЗУРАГ ХАДГАЛАХ
+                  </button>
+                </div>
+              </div>
+            </div>
             <p class="eyebrow">CITIZEN PERSONAL SPACE</p>
             <h1 class="title">МИНИЙ БУЛАН</h1>
             <p class="description" id="welcomeText"></p>

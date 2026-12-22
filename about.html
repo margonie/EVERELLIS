@@ -24,12 +24,18 @@
     <header>
       <!-- PROFILE -->
       <a
-        href="account.html"
+        href="account.html#profile"
         class="profile-link"
         id="profileNavLink"
         style="display: none"
       >
-        <span class="profile-icon">♙</span>
+        <img
+          id="profileAvatar"
+          class="profile-avatar"
+          src="images/default-avatar.png"
+          alt="Профайл зураг"
+        />
+
         <span id="profileDisplayName">МИНИЙ ПРОФАЙЛ</span>
       </a>
 
@@ -316,6 +322,7 @@
         const accountLink = document.getElementById("accountNavLink");
         const profileLink = document.getElementById("profileNavLink");
         const profileName = document.getElementById("profileDisplayName");
+        const profileAvatar = document.getElementById("profileAvatar");
 
         try {
           const {
@@ -335,10 +342,10 @@
               isAuthenticated = true;
               displayName = "АДМИН";
             } else {
-              const { data: citizen, error: citizenError } =
+              const { data: citizenData, error: citizenError } =
                 await supabaseClient
                   .from("citizens")
-                  .select("status, surname, name")
+                  .select("status, surname, name, avatar_url")
                   .eq("id", user.id)
                   .maybeSingle();
 
@@ -374,6 +381,15 @@
 
           if (profileName && isAuthenticated) {
             profileName.textContent = displayName;
+          }
+
+          if (
+            profileAvatar &&
+            isAuthenticated &&
+            session?.user?.app_metadata?.role !== "admin"
+          ) {
+            profileAvatar.src =
+              citizen?.avatar_url || "images/default-avatar.png";
           }
         } catch (error) {
           console.error("Navigation error:", error);
