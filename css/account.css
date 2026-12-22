@@ -984,3 +984,94 @@ footer span {
   object-fit: cover;
   border-radius: 9px;
 }
+.corounne-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #17130d, #42331b, #111);
+  color: #e8c879;
+  letter-spacing: 3px;
+  border-radius: 9px;
+}
+
+.corounne-placeholder strong {
+  font-family: Cinzel, serif;
+  font-size: 22px;
+}
+
+.corounne-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 20px;
+}
+
+.corounne-modal.hidden {
+  display: none;
+}
+
+.corounne-modal-content {
+  width: 100%;
+  max-width: 480px;
+  padding: 25px;
+  background: #111722;
+  border: 1px solid #c9a45e;
+  border-radius: 14px;
+  color: white;
+}
+
+.corounne-modal-content input {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.corounne-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #17130d, #574522);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #c9a45e;
+}
+
+.corounne-owner {
+  position: absolute;
+  left: 7%;
+  bottom: 9%;
+  color: #e8c879;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.corounne-owner .owner-name {
+  display: flex;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.corounne-owner strong {
+  font-size: 15px;
+}
+
+.corounne-owner small {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.corounne-price {
+  color: #e8c879;
+  font-weight: bold;
+  margin: 15px 0;
+}

@@ -3882,6 +3882,10 @@ async function loadMyCards() {
         name: "D'Orleane",
         image: "/images/cards/dorleane.webp.jpg",
       },
+      "corounne-everellis": {
+        name: "Corounne Everellis",
+        customImage: true,
+      },
     };
 
     container.innerHTML = cards
@@ -3953,5 +3957,132 @@ async function purchaseCard(cardType) {
       error.message || "Карт худалдан авахад алдаа гарлаа.",
       "error",
     );
+  }
+}
+let corounneImageFile = null;
+let corounnePreviewUrl = null;
+
+function openCorounneDesigner() {
+  const modal = document.getElementById("corounneDesigner");
+
+  document.getElementById("corounneImage").value = "";
+  corounneImageFile = null;
+
+  if (corounnePreviewUrl) {
+    URL.revokeObjectURL(corounnePreviewUrl);
+    corounnePreviewUrl = null;
+  }
+
+  document.getElementById("corounnePreview").style.backgroundImage = "";
+
+  document.getElementById("corounneSurname").textContent =
+    currentUser.surname || "";
+
+  document.getElementById("corounneName").textContent = currentUser.name || "";
+
+  document.getElementById("corounneAccount").textContent =
+    currentUser.account_number || "";
+
+  modal.classList.remove("hidden");
+}
+
+function closeCorounneDesigner() {
+  document.getElementById("corounneDesigner").classList.add("hidden");
+
+  if (corounnePreviewUrl) {
+    URL.revokeObjectURL(corounnePreviewUrl);
+    corounnePreviewUrl = null;
+  }
+
+  corounneImageFile = null;
+}
+
+function previewCorounneCard(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    showNotification("JPG, PNG эсвэл WEBP зураг сонгоно уу.", "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    showNotification("Зургийн хэмжээ 5MB-аас бага байх ёстой.", "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (corounnePreviewUrl) {
+    URL.revokeObjectURL(corounnePreviewUrl);
+  }
+
+  corounneImageFile = file;
+  corounnePreviewUrl = URL.createObjectURL(file);
+
+  document.getElementById("corounnePreview").style.backgroundImage =
+    `url("${corounnePreviewUrl}")`;
+}
+
+async function confirmCorounnePurchase() {
+  if (!currentUser || !corounneImageFile) {
+    showNotification("Эхлээд картын зургаа сонгоно уу.", "error");
+    return;
+  }
+
+  if (Number(currentUser.balance) < 100) {
+    showNotification("Таны үлдэгдэл хүрэлцэхгүй байна.", "error");
+    return;
+  }
+
+  if (!confirm("Corounne Everellis картыг 100 VD-ээр захиалах уу?")) {
+    return;
+  }
+
+  try {
+    const extension = corounneImageFile.name.split(".").pop().toLowerCase();
+    const filePath = `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("citizen-card-designs")
+      .upload(filePath, corounneImageFile, {
+        contentType: corounneImageFile.type,
+        upsert: false,
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data, error } = await supabaseClient.rpc("purchase_corounne_card", {
+      p_image_path: filePath,
+    });
+
+    if (error) {
+      await supabaseClient.storage
+        .from("citizen-card-designs")
+        .remove([filePath]);
+
+      throw error;
+    }
+
+    currentUser.balance = data.new_balance;
+
+    document.getElementById("myBalance").textContent =
+      Number(data.new_balance).toLocaleString("en-US") + " VD";
+
+    closeCorounneDesigner();
+
+    showNotification(
+      "Corounne Everellis карт амжилттай захиалагдлаа!",
+      "success",
+    );
+
+    await loadMyCards();
+    await renderMyStatement(currentUser);
+  } catch (error) {
+    console.error("Corounne purchase error:", error);
+    showNotification(error.message || "Карт захиалахад алдаа гарлаа.", "error");
   }
 }

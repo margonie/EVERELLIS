@@ -287,6 +287,54 @@
                   <button onclick="purchaseCard('dorleane')">Захиалах</button>
                 </div>
               </div>
+              <div class="card-option">
+                <div class="card-preview">
+                  <div class="corounne-placeholder">
+                    <span>COROUNNE</span>
+                    <strong>EVERELLIS</strong>
+                    <small>YOUR PERSONAL ROYAL CARD</small>
+                  </div>
+                </div>
+
+                <h4>Corounne Everellis</h4>
+                <p>100 VD</p>
+
+                <button onclick="openCorounneDesigner()">Загвар үүсгэх</button>
+              </div>
+            </div>
+            <div id="corounneDesigner" class="corounne-modal hidden">
+              <div class="corounne-modal-content">
+                <h3 class="gold-text">COROUNNE EVERELLIS</h3>
+                <p>Өөрийн хүссэн зургаар картаа загварчлаарай.</p>
+
+                <label for="corounneImage">Картын зураг сонгох</label>
+                <input
+                  type="file"
+                  id="corounneImage"
+                  accept="image/jpeg,image/png,image/webp"
+                  onchange="previewCorounneCard(event)"
+                />
+
+                <div id="corounnePreview" class="corounne-preview">
+                  <div class="corounne-owner">
+                    <div class="owner-name">
+                      <strong id="corounneSurname"></strong>
+                      <strong id="corounneName"></strong>
+                    </div>
+                    <small id="corounneAccount"></small>
+                  </div>
+                </div>
+
+                <p class="corounne-price">Үнэ: 100 VD</p>
+
+                <button onclick="confirmCorounnePurchase()">
+                  100 VD төлж захиалах
+                </button>
+
+                <button class="cancel-btn" onclick="closeCorounneDesigner()">
+                  Болих
+                </button>
+              </div>
             </div>
           </div>
 
