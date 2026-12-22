@@ -292,9 +292,10 @@ function forgotPassword() {
 // REGISTER
 // ===================================
 
-document
-  .getElementById("registerForm")
-  .addEventListener("submit", async function (e) {
+const registerForm = document.getElementById("registerForm");
+
+if (registerForm) {
+  registerForm.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     const email = document.getElementById("regEmail").value.trim();
@@ -421,7 +422,7 @@ document
       }
     }
   });
-
+}
 // ===================================
 // CITIZEN LOGIN
 // ===================================

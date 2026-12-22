@@ -315,6 +315,7 @@
     <script src="js/main.js"></script>
     <script src="js/auth-guard.js"></script>
     <script src="js/navigation.js"></script>
+    <script src="account.js"></script>
 
     <script>
       document.addEventListener("DOMContentLoaded", async () => {
@@ -342,7 +343,7 @@
               isAuthenticated = true;
               displayName = "АДМИН";
             } else {
-              const { data: citizenData, error: citizenError } =
+              const { data: citizen, error: citizenError } =
                 await supabaseClient
                   .from("citizens")
                   .select("status, surname, name, avatar_url")
@@ -389,7 +390,7 @@
             session?.user?.app_metadata?.role !== "admin"
           ) {
             profileAvatar.src =
-              citizen?.avatar_url || "images/default-avatar.png";
+              citizen?.avatar_url || "images/default-avatar.svg";
           }
         } catch (error) {
           console.error("Navigation error:", error);
