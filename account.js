@@ -242,7 +242,6 @@ document
             albantushaal,
             character_name: character,
             second_character_name: secondcharacter,
-            account_number: account,
           },
         },
       });
@@ -274,7 +273,7 @@ document
         house,
         tsol,
         albantushaal,
-        account_number: account,
+
         balance: 0,
         status: "pending",
       };
@@ -1430,7 +1429,6 @@ async function editCitizen() {
     return;
   }
 
-  // Зөвхөн өөрийн бүртгэлийг татна
   const { data: citizen, error } = await supabaseClient
     .from("citizens")
     .select("*")
@@ -1449,13 +1447,42 @@ async function editCitizen() {
   const name = prompt("Нэр:", citizen.name || "");
   if (name === null) return;
 
-  const city = prompt("Хот:", citizen.city || "");
-  if (city === null) return;
+  // Зөвшөөрөгдсөн 5 хот
+  const cities = ["Arcelia", "Solmeria", "Aurevayne", "Eldoria", "Vaelthera"];
+
+  const cityMessage =
+    "Хот сонгоно уу:\n\n" +
+    cities.map((city, i) => `${i + 1}. ${city}`).join("\n") +
+    "\n\nОдоогийн хот: " +
+    (citizen.city || "");
+
+  const cityChoice = prompt(cityMessage);
+
+  if (cityChoice === null) return;
+
+  const cityIndex = Number(cityChoice);
+
+  let city;
+
+  if (cities.includes(cityChoice.trim())) {
+    city = cityChoice.trim();
+  } else if (
+    Number.isInteger(cityIndex) &&
+    cityIndex >= 1 &&
+    cityIndex <= cities.length
+  ) {
+    city = cities[cityIndex - 1];
+  } else {
+    alert("Зөвхөн жагсаалтад байгаа 5 хотоос сонгоно уу.");
+    return;
+  }
 
   const house = prompt("Өргөө:", citizen.house || "");
   if (house === null) return;
+
   const tsol = prompt("Цол:", citizen.tsol || "");
   if (tsol === null) return;
+
   const albantushaal = prompt("Албан тушаал:", citizen.albantushaal || "");
   if (albantushaal === null) return;
 
@@ -1473,7 +1500,7 @@ async function editCitizen() {
   const updateData = {
     surname: surname.trim(),
     name: name.trim(),
-    city: city.trim(),
+    city: city,
     house: house.trim(),
     tsol: tsol.trim(),
     albantushaal: albantushaal.trim(),
@@ -1503,9 +1530,7 @@ async function editCitizen() {
   }
 
   if (!updatedCitizen) {
-    alert(
-      "Мэдээлэл шинэчлэгдсэнгүй. Supabase RLS UPDATE policy-г шалгах шаардлагатай.",
-    );
+    alert("Мэдээлэл шинэчлэгдсэнгүй. Supabase RLS UPDATE policy-г шалгана уу.");
     return;
   }
 
