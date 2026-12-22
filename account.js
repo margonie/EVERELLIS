@@ -387,7 +387,6 @@ async function renderDashboard() {
   if (!currentUser) return;
 
   try {
-    // Supabase-ээс иргэний мэдээлэл авах
     const { data: citizen, error } = await supabaseClient
       .from("citizens")
       .select("*")
@@ -403,12 +402,9 @@ async function renderDashboard() {
 
     currentUser = citizen;
 
-    // Мэндчилгээ
     document.getElementById("welcomeText").textContent =
       "Тавтай морил, " + citizen.name + "!";
 
-    // Иргэний мэдээлэл
-    // Иргэний мэдээлэл
     const fields = [
       ["Овог", citizen.surname],
       ["Нэр", citizen.name],
@@ -422,48 +418,739 @@ async function renderDashboard() {
       fields
         .map(
           ([label, value]) => `
-    <div class="info-item">
-      <small>${escapeHTML(label)}</small>
-      <strong>${escapeHTML(value ?? "-")}</strong>
-    </div>
-  `,
+        <div class="info-item">
+          <small>${escapeHTML(label)}</small>
+          <strong>${escapeHTML(value ?? "-")}</strong>
+        </div>
+      `,
         )
         .join("") +
       `
-    <div class="info-item">
-      <small>Анхдагч дүр</small>
-      <strong>${escapeHTML(citizen.character_name ?? "-")}</strong>
-      <span class="character-update-date">
-        Сүүлд шинэчилсэн: ${formatCharacterUpdateDate(citizen.primary_character_updated_at)}
-      </span>
-    </div>
+        <div class="info-item">
+          <small>Анхдагч дүр</small>
+          <strong>${escapeHTML(citizen.character_name ?? "-")}</strong>
+          <span class="character-update-date">
+            Сүүлд шинэчилсэн: ${formatCharacterUpdateDate(citizen.primary_character_updated_at)}
+          </span>
+        </div>
+        <div class="info-item">
+          <small>Хоёрдогч дүр</small>
+          <strong>${escapeHTML(citizen.second_character_name ?? "-")}</strong>
+          <span class="character-update-date">
+            Сүүлд шинэчилсэн: ${formatCharacterUpdateDate(citizen.secondary_character_updated_at)}
+          </span>
+        </div>
+      `;
 
-    <div class="info-item">
-      <small>Хоёрдогч дүр</small>
-      <strong>${escapeHTML(citizen.second_character_name ?? "-")}</strong>
-      <span class="character-update-date">
-        Сүүлд шинэчилсэн: ${formatCharacterUpdateDate(citizen.secondary_character_updated_at)}
-      </span>
-    </div>
-  `;
-
-    // Дансны дугаар
     document.getElementById("myAccount").textContent =
       citizen.account_number || "-";
 
-    // Дансны үлдэгдэл
     document.getElementById("myBalance").textContent =
       Number(citizen.balance || 0).toLocaleString("en-US") + " VD";
 
-    // Гүйлгээний түүх
     await renderMyStatement(citizen);
+
+    // Хотын дарга эсэхийг шалгах
+    const { data: mayor, error: mayorError } = await supabaseClient
+      .from("city_mayors")
+      .select("city")
+      .eq("user_id", citizen.id)
+      .maybeSingle();
+
+    if (mayorError) throw mayorError;
+
+    const mayorDashboard = document.getElementById("cityMayorDashboard");
+
+    if (mayorDashboard) {
+      if (mayor) {
+        mayorDashboard.classList.remove("hidden");
+        await renderCityMayorDashboard(mayor.city);
+      } else {
+        mayorDashboard.classList.add("hidden");
+        mayorDashboard.innerHTML = "";
+      }
+    }
   } catch (error) {
     console.error("Dashboard error:", error);
-
     showNotification("Иргэний мэдээлэл авахад алдаа гарлаа.", "error");
   }
 }
 
+// =====================================
+// CITY MAYOR DASHBOARD
+// =====================================
+
+let currentMayorCity = null;
+
+async function renderCityMayorDashboard(city) {
+  currentMayorCity = city;
+
+  document.getElementById("mayorCityName").textContent = city.toUpperCase();
+
+  await renderMayorCitizens();
+  await renderMayorNews();
+  await renderMayorEvents();
+  await renderMayorRequests();
+  await renderMayorMap();
+}
+
+// TAB SWITCH
+function showMayorTab(tab) {
+  document.querySelectorAll(".mayor-tab").forEach((section) => {
+    section.classList.add("hidden");
+  });
+
+  const selectedTab = document.getElementById(
+    "mayor" + tab.charAt(0).toUpperCase() + tab.slice(1) + "Tab",
+  );
+
+  if (selectedTab) selectedTab.classList.remove("hidden");
+}
+
+// 1. CITIZENS
+async function renderMayorCitizens() {
+  const container = document.getElementById("mayorCitizensList");
+
+  const { data, error } = await supabaseClient
+    .from("citizens")
+    .select(
+      "id, surname, name, city, house, tsol, albantushaal, character_name, second_character_name, status",
+    )
+    .eq("city", currentMayorCity)
+    .eq("status", "approved")
+    .order("surname");
+
+  if (error) {
+    container.textContent = "Иргэдийн мэдээлэл авахад алдаа гарлаа.";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.textContent = "Одоогоор бүртгэлтэй иргэн алга.";
+    return;
+  }
+
+  container.innerHTML = data
+    .map(
+      (citizen) => `
+    <div class="mayor-citizen-card">
+      <strong>${escapeHTML(citizen.surname)} ${escapeHTML(citizen.name)}</strong>
+      <span>${escapeHTML(citizen.character_name || "-")}</span>
+      <button onclick="viewMayorCitizen('${citizen.id}')">
+        Дэлгэрэнгүй
+      </button>
+    </div>
+  `,
+    )
+    .join("");
+}
+
+// CITIZEN DETAILS
+async function viewMayorCitizen(id) {
+  const { data, error } = await supabaseClient
+    .from("citizens")
+    .select(
+      "surname, name, city, house, tsol, albantushaal, character_name, second_character_name",
+    )
+    .eq("id", id)
+    .eq("city", currentMayorCity)
+    .single();
+
+  if (error || !data) {
+    showNotification("Иргэний мэдээлэл олдсонгүй.", "error");
+    return;
+  }
+
+  showNotification(
+    `${data.surname} ${data.name} | ${data.city} | ${data.house || "-"}`,
+    "success",
+  );
+}
+
+async function renderMayorNews() {
+  const container = document.getElementById("mayorNewsList");
+
+  const { data, error } = await supabaseClient
+    .from("city_news")
+    .select("*")
+    .eq("city", currentMayorCity)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Мэдээ авахад алдаа гарлаа.";
+    console.error(error);
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="mayor-form">
+      <h4>Шинэ мэдээ нийтлэх</h4>
+
+      <input id="mayorNewsTitle" placeholder="Мэдээний гарчиг">
+
+      <textarea id="mayorNewsContent" placeholder="Мэдээний агуулга"></textarea>
+
+      <button onclick="publishMayorNews()">Нийтлэх</button>
+    </div>
+
+    <div class="mayor-news-list">
+      ${
+        (data || [])
+          .map(
+            (item) => `
+        <div class="mayor-item">
+          <h4>${escapeHTML(item.title)}</h4>
+          <p>${escapeHTML(item.content)}</p>
+          <small>${new Date(item.created_at).toLocaleString("mn-MN")}</small>
+          <button onclick="deleteMayorNews(${item.id})">Устгах</button>
+        </div>
+      `,
+          )
+          .join("") || "<p>Мэдээ одоогоор алга.</p>"
+      }
+    </div>
+  `;
+}
+
+// МЭДЭЭ НИЙТЛЭХ
+async function publishMayorNews() {
+  const title = document.getElementById("mayorNewsTitle").value.trim();
+  const content = document.getElementById("mayorNewsContent").value.trim();
+
+  if (!title || !content) {
+    showNotification("Гарчиг болон агуулгыг бөглөнө үү.", "error");
+    return;
+  }
+
+  const { error } = await supabaseClient.from("city_news").insert({
+    city: currentMayorCity,
+    title,
+    content,
+    created_by: currentUser.id,
+  });
+
+  if (error) {
+    console.error(error);
+    showNotification("Мэдээ нийтлэхэд алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Мэдээ амжилттай нийтлэгдлээ.", "success");
+  await renderMayorNews();
+}
+
+// МЭДЭЭ УСТГАХ
+async function deleteMayorNews(id) {
+  if (!confirm("Энэ мэдээг устгах уу?")) return;
+
+  const { error } = await supabaseClient
+    .from("city_news")
+    .delete()
+    .eq("id", id)
+    .eq("city", currentMayorCity);
+
+  if (error) {
+    console.error(error);
+    showNotification("Мэдээ устгахад алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Мэдээ устгагдлаа.", "success");
+  await renderMayorNews();
+}
+// 3. EVENTS
+// =====================================
+// CITY MAYOR EVENTS
+// =====================================
+
+async function renderMayorEvents() {
+  const container = document.getElementById("mayorEventsList");
+
+  const { data, error } = await supabaseClient
+    .from("city_events")
+    .select("*")
+    .eq("city", currentMayorCity)
+    .order("event_date", { ascending: true });
+
+  if (error) {
+    container.textContent = "Эвент авахад алдаа гарлаа.";
+    console.error(error);
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="mayor-form">
+      <h4>Шинэ эвент зохион байгуулах</h4>
+
+      <input
+        id="mayorEventTitle"
+        type="text"
+        placeholder="Эвентийн нэр"
+      >
+
+      <textarea
+        id="mayorEventDescription"
+        placeholder="Эвентийн тайлбар"
+      ></textarea>
+
+      <label>Эвент болох огноо, цаг</label>
+      <input id="mayorEventDate" type="datetime-local">
+
+      <input
+        id="mayorEventLocation"
+        type="text"
+        placeholder="Байршил"
+      >
+
+      <button onclick="publishMayorEvent()">Эвент үүсгэх</button>
+    </div>
+
+    <div class="mayor-events-list">
+      ${
+        (data || [])
+          .map(
+            (item) => `
+        <div class="mayor-item">
+          <h4>${escapeHTML(item.title)}</h4>
+
+          <p>${escapeHTML(item.description || "")}</p>
+
+          <small>
+            Огноо:
+            ${
+              item.event_date
+                ? new Date(item.event_date).toLocaleString("mn-MN")
+                : "Тодорхойгүй"
+            }
+          </small>
+
+          <p>Байршил: ${escapeHTML(item.location || "-")}</p>
+
+          <button onclick="deleteMayorEvent(${item.id})">
+            Устгах
+          </button>
+        </div>
+      `,
+          )
+          .join("") || "<p>Одоогоор эвент байхгүй.</p>"
+      }
+    </div>
+  `;
+}
+
+// ЭВЕНТ ҮҮСГЭХ
+async function publishMayorEvent() {
+  const title = document.getElementById("mayorEventTitle").value.trim();
+
+  const description = document
+    .getElementById("mayorEventDescription")
+    .value.trim();
+
+  const date = document.getElementById("mayorEventDate").value;
+
+  const location = document.getElementById("mayorEventLocation").value.trim();
+
+  if (!title || !description || !date || !location) {
+    showNotification("Бүх талбарыг бөглөнө үү.", "error");
+    return;
+  }
+
+  const { error } = await supabaseClient.from("city_events").insert({
+    city: currentMayorCity,
+    title,
+    description,
+    event_date: new Date(date).toISOString(),
+    location,
+    created_by: currentUser.id,
+  });
+
+  if (error) {
+    console.error(error);
+    showNotification("Эвент үүсгэхэд алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Эвент амжилттай үүсгэлээ.", "success");
+
+  await renderMayorEvents();
+}
+
+// ЭВЕНТ УСТГАХ
+async function deleteMayorEvent(id) {
+  if (!confirm("Энэ эвентийн мэдээллийг устгах уу?")) return;
+
+  const { error } = await supabaseClient
+    .from("city_events")
+    .delete()
+    .eq("id", id)
+    .eq("city", currentMayorCity);
+
+  if (error) {
+    console.error(error);
+    showNotification("Эвент устгахад алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Эвент устгагдлаа.", "success");
+
+  await renderMayorEvents();
+}
+
+async function renderMayorRequests() {
+  const container = document.getElementById("mayorRequestsList");
+
+  const { data, error } = await supabaseClient
+    .from("city_requests")
+    .select("*")
+    .eq("city", currentMayorCity)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Хүсэлт авахад алдаа гарлаа.";
+    console.error(error);
+    return;
+  }
+
+  container.innerHTML =
+    (data || [])
+      .map(
+        (item) => `
+    <div class="mayor-item">
+      <h4>${escapeHTML(item.title)}</h4>
+
+      <p>${escapeHTML(item.content)}</p>
+
+      <small>
+        Огноо: ${new Date(item.created_at).toLocaleString("mn-MN")}
+      </small>
+
+      <p>
+        Төлөв:
+        <strong>${escapeHTML(item.status)}</strong>
+      </p>
+
+      <div class="request-actions">
+        <button onclick="updateMayorRequest(${item.id}, 'approved')">
+          Хүлээн авах
+        </button>
+
+        <button onclick="updateMayorRequest(${item.id}, 'rejected')">
+          Татгалзах
+        </button>
+
+        <button onclick="updateMayorRequest(${item.id}, 'completed')">
+          Шийдвэрлэсэн
+        </button>
+      </div>
+    </div>
+  `,
+      )
+      .join("") || "<p>Одоогоор хүсэлт байхгүй.</p>";
+}
+async function updateMayorRequest(id, status) {
+  const statusNames = {
+    approved: "Хүлээн авсан",
+    rejected: "Татгалзсан",
+    completed: "Шийдвэрлэсэн",
+  };
+
+  if (!confirm(`Хүсэлтийн төлөвийг "${statusNames[status]}" болгох уу?`)) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("city_requests")
+    .update({ status })
+    .eq("id", id)
+    .eq("city", currentMayorCity);
+
+  if (error) {
+    console.error(error);
+    showNotification("Хүсэлтийн төлөв өөрчлөхөд алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Хүсэлтийн төлөв шинэчлэгдлээ.", "success");
+
+  await renderMayorRequests();
+}
+// 5. MAP
+// =====================================
+// CITY MAP MANAGEMENT
+// =====================================
+
+async function renderMayorMap() {
+  const container = document.getElementById("mayorMapEditor");
+
+  const { data: map, error: mapError } = await supabaseClient
+    .from("city_maps")
+    .select("*")
+    .eq("city", currentMayorCity)
+    .maybeSingle();
+
+  if (mapError) {
+    container.textContent = "Газрын зургийн мэдээлэл авахад алдаа гарлаа.";
+    console.error(mapError);
+    return;
+  }
+
+  const { data: locations, error } = await supabaseClient
+    .from("city_map_locations")
+    .select("*")
+    .eq("city", currentMayorCity)
+    .order("id");
+
+  if (error) {
+    container.textContent = "Байршлын мэдээлэл авахад алдаа гарлаа.";
+    console.error(error);
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="mayor-form">
+      <h4>Газрын зургийн тохиргоо</h4>
+
+      <label>Газрын зургийн зураг URL</label>
+      <input
+        id="mayorMapImage"
+        value="${escapeHTML(map?.map_image_url || "")}"
+        placeholder="https://example.com/map.png"
+      >
+
+      <label>Газрын зургийн үндсэн хуудасны URL</label>
+      <input
+        id="mayorMapPage"
+        value="${escapeHTML(map?.map_page_url || "")}"
+        placeholder="https://example.com/map.html"
+      >
+
+      <button onclick="saveMayorMap()">Газрын зураг хадгалах</button>
+    </div>
+
+    <hr>
+
+    <div class="mayor-form">
+      <h4>Шинэ байршил нэмэх</h4>
+
+      <input id="mayorLocationTitle" placeholder="Байршлын нэр">
+
+      <textarea
+        id="mayorLocationDescription"
+        placeholder="Байршлын тайлбар"
+      ></textarea>
+
+      <label>X координат (0–100)</label>
+      <input id="mayorLocationX" type="number" min="0" max="100" value="50">
+
+      <label>Y координат (0–100)</label>
+      <input id="mayorLocationY" type="number" min="0" max="100" value="50">
+
+      <label>Дарахад нээгдэх хуудасны URL</label>
+      <input
+        id="mayorLocationUrl"
+        placeholder="https://example.com/page.html"
+      >
+
+      <button onclick="addMayorMapLocation()">Байршил нэмэх</button>
+    </div>
+
+    <hr>
+
+    <h4>Бүртгэлтэй байршлууд</h4>
+
+    <div class="mayor-location-list">
+      ${
+        (locations || [])
+          .map(
+            (item) => `
+        <div class="mayor-item">
+          <strong>${escapeHTML(item.title)}</strong>
+          <p>${escapeHTML(item.description || "")}</p>
+          <small>
+            X: ${item.position_x}% |
+            Y: ${item.position_y}%
+          </small>
+          <p>Хуудас: ${escapeHTML(item.target_url || "-")}</p>
+
+          <button onclick="editMayorMapLocation(${item.id})">
+            Засах
+          </button>
+
+          <button onclick="deleteMayorMapLocation(${item.id})">
+            Устгах
+          </button>
+        </div>
+      `,
+          )
+          .join("") || "<p>Одоогоор байршил нэмээгүй байна.</p>"
+      }
+    </div>
+  `;
+}
+
+// ГАЗРЫН ЗУРАГ ХАДГАЛАХ
+async function saveMayorMap() {
+  const mapImage = document.getElementById("mayorMapImage").value.trim();
+  const mapPage = document.getElementById("mayorMapPage").value.trim();
+
+  const { error } = await supabaseClient.from("city_maps").upsert(
+    {
+      city: currentMayorCity,
+      map_image_url: mapImage,
+      map_page_url: mapPage,
+      updated_by: currentUser.id,
+      updated_at: new Date().toISOString(),
+    },
+    {
+      onConflict: "city",
+    },
+  );
+
+  if (error) {
+    console.error(error);
+    showNotification("Газрын зураг хадгалахад алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Газрын зургийн тохиргоо хадгалагдлаа.", "success");
+}
+
+// БАЙРШИЛ НЭМЭХ
+async function addMayorMapLocation() {
+  const title = document.getElementById("mayorLocationTitle").value.trim();
+  const description = document
+    .getElementById("mayorLocationDescription")
+    .value.trim();
+  const x = Number(document.getElementById("mayorLocationX").value);
+  const y = Number(document.getElementById("mayorLocationY").value);
+  const url = document.getElementById("mayorLocationUrl").value.trim();
+
+  if (
+    !title ||
+    !Number.isFinite(x) ||
+    !Number.isFinite(y) ||
+    x < 0 ||
+    x > 100 ||
+    y < 0 ||
+    y > 100
+  ) {
+    showNotification("Нэр болон зөв координат оруулна уу.", "error");
+    return;
+  }
+
+  if (url && !/^https?:\/\//i.test(url)) {
+    showNotification(
+      "Хуудасны URL http:// эсвэл https://-ээр эхлэх ёстой.",
+      "error",
+    );
+    return;
+  }
+
+  const { error } = await supabaseClient.from("city_map_locations").insert({
+    city: currentMayorCity,
+    title,
+    description,
+    position_x: x,
+    position_y: y,
+    target_url: url || null,
+    created_by: currentUser.id,
+  });
+
+  if (error) {
+    console.error(error);
+    showNotification("Байршил нэмэхэд алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Байршил нэмэгдлээ.", "success");
+  await renderMayorMap();
+}
+
+// БАЙРШИЛ ЗАСАХ
+async function editMayorMapLocation(id) {
+  const { data: item, error } = await supabaseClient
+    .from("city_map_locations")
+    .select("*")
+    .eq("id", id)
+    .eq("city", currentMayorCity)
+    .single();
+
+  if (error || !item) {
+    showNotification("Байршил олдсонгүй.", "error");
+    return;
+  }
+
+  const title = prompt("Байршлын нэр:", item.title);
+  if (title === null) return;
+
+  const description = prompt("Тайлбар:", item.description || "");
+  if (description === null) return;
+
+  const x = Number(prompt("X координат (0–100):", item.position_x));
+  const y = Number(prompt("Y координат (0–100):", item.position_y));
+  const url = prompt("Шилжих хуудасны URL:", item.target_url || "");
+
+  if (
+    !title.trim() ||
+    !Number.isFinite(x) ||
+    !Number.isFinite(y) ||
+    x < 0 ||
+    x > 100 ||
+    y < 0 ||
+    y > 100
+  ) {
+    showNotification("Мэдээллээ зөв оруулна уу.", "error");
+    return;
+  }
+
+  if (url && !/^https?:\/\//i.test(url)) {
+    showNotification("URL буруу байна.", "error");
+    return;
+  }
+
+  const { error: updateError } = await supabaseClient
+    .from("city_map_locations")
+    .update({
+      title: title.trim(),
+      description: description.trim(),
+      position_x: x,
+      position_y: y,
+      target_url: url.trim() || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .eq("city", currentMayorCity);
+
+  if (updateError) {
+    console.error(updateError);
+    showNotification("Байршил засахад алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Байршил шинэчлэгдлээ.", "success");
+  await renderMayorMap();
+}
+
+// БАЙРШИЛ УСТГАХ
+async function deleteMayorMapLocation(id) {
+  if (!confirm("Энэ байршлыг устгах уу?")) return;
+
+  const { error } = await supabaseClient
+    .from("city_map_locations")
+    .delete()
+    .eq("id", id)
+    .eq("city", currentMayorCity);
+
+  if (error) {
+    console.error(error);
+    showNotification("Байршил устгахад алдаа гарлаа.", "error");
+    return;
+  }
+
+  showNotification("Байршил устгагдлаа.", "success");
+  await renderMayorMap();
+}
 // ===================================
 // CITIZEN EDIT
 // ===================================
@@ -848,7 +1535,7 @@ async function renderAdmin() {
             )
             .join("");
     // 9. Хотын даргын удирдлагыг ачаалах
-    await renderCityMayorManagement(approved);
+    await renderCityMayorManagement();
   } catch (error) {
     console.error("Admin render error:", error);
     showNotification("Админ мэдээлэл татахад алдаа гарлаа.", "error");
@@ -2535,25 +3222,47 @@ const EVERELLIS_CITIES = [
 
 let cityMayorApprovedCitizens = [];
 
-async function renderCityMayorManagement(approvedCitizens = []) {
+async function renderCityMayorManagement() {
   const citySelect = document.getElementById("cityMayorCitySelect");
   const citizenSelect = document.getElementById("cityMayorCitizenSelect");
   const currentList = document.getElementById("cityMayorCurrentList");
 
   if (!citySelect || !citizenSelect || !currentList) return;
 
-  cityMayorApprovedCitizens = approvedCitizens;
-
   const selectedCity = citySelect.value;
+
+  // Иргэдийн мэдээллийг Supabase-ээс шинээр татна
+  const { data: citizens, error: citizensError } = await supabaseClient
+    .from("citizens")
+    .select(
+      "id, surname, name, city, character_name, second_character_name, email, status",
+    )
+    .eq("status", "approved")
+    .order("surname");
+
+  if (citizensError) {
+    console.error("Citizens loading error:", citizensError);
+    citizenSelect.innerHTML =
+      '<option value="">Иргэдийн мэдээлэл ачаалж чадсангүй</option>';
+    return;
+  }
+
+  cityMayorApprovedCitizens = citizens || [];
 
   citizenSelect.innerHTML = '<option value="">Иргэн сонгоно уу</option>';
 
-  const eligibleCitizens = approvedCitizens.filter(
-    (citizen) => citizen.city === selectedCity,
+  const normalizeCity = (value) =>
+    String(value || "")
+      .trim()
+      .toLowerCase();
+
+  const eligibleCitizens = cityMayorApprovedCitizens.filter(
+    (citizen) => normalizeCity(citizen.city) === normalizeCity(selectedCity),
   );
 
   eligibleCitizens.forEach((citizen) => {
     const option = document.createElement("option");
+
     option.value = citizen.id;
     option.textContent =
       `${citizen.surname || ""} ${citizen.name || ""} — ` +
@@ -2574,10 +3283,12 @@ async function renderCityMayorManagement(approvedCitizens = []) {
   }
 
   currentList.innerHTML = EVERELLIS_CITIES.map((city) => {
-    const mayor = (mayors || []).find((item) => item.city === city);
+    const mayor = (mayors || []).find(
+      (item) => normalizeCity(item.city) === normalizeCity(city),
+    );
 
     const citizen = mayor
-      ? approvedCitizens.find((item) => item.id === mayor.user_id)
+      ? cityMayorApprovedCitizens.find((item) => item.id === mayor.user_id)
       : null;
 
     const mayorName = citizen
@@ -2612,7 +3323,7 @@ async function renderCityMayorManagement(approvedCitizens = []) {
   }).join("");
 
   citySelect.onchange = () => {
-    renderCityMayorManagement(cityMayorApprovedCitizens);
+    renderCityMayorManagement();
   };
 }
 
@@ -2663,7 +3374,7 @@ async function appointSelectedCityMayor() {
 
     showNotification(`${city} хотын даргыг амжилттай томиллоо.`, "success");
 
-    await renderCityMayorManagement(cityMayorApprovedCitizens);
+    await renderCityMayorManagement();
   } catch (error) {
     console.error("Appoint mayor error:", error);
     showNotification(error.message || "Хотын дарга томилж чадсангүй.", "error");
@@ -2699,7 +3410,7 @@ async function removeCityMayor(city) {
 
     showNotification(`${city} хотын даргын эрх цуцлагдлаа.`, "success");
 
-    await renderCityMayorManagement(cityMayorApprovedCitizens);
+    await renderCityMayorManagement();
   } catch (error) {
     console.error("Remove mayor error:", error);
     showNotification(error.message || "Даргын эрх цуцалж чадсангүй.", "error");

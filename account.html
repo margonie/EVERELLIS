@@ -272,7 +272,51 @@
           <div class="panel">
             <div id="myStatement"></div>
           </div>
+          <!-- CITY MAYOR DASHBOARD -->
+          <div id="cityMayorDashboard" class="hidden">
+            <div class="mayor-header">
+              <span class="mayor-eyebrow">CITY ADMINISTRATION</span>
+              <h2>ХОТЫН ДАРГЫН УДИРДЛАГЫН ТӨВ</h2>
+              <p id="mayorCityName">Хотын нэр</p>
+            </div>
 
+            <div class="mayor-navigation">
+              <button onclick="showMayorTab('citizens')">Иргэд</button>
+
+              <button onclick="showMayorTab('news')">Мэдээ, зарлал</button>
+
+              <button onclick="showMayorTab('events')">Эвент</button>
+
+              <button onclick="showMayorTab('requests')">Хүсэлт</button>
+
+              <button onclick="showMayorTab('map')">Газрын зураг</button>
+            </div>
+
+            <div id="mayorCitizensTab" class="mayor-tab">
+              <h3>Хотын иргэд</h3>
+              <div id="mayorCitizensList"></div>
+            </div>
+
+            <div id="mayorNewsTab" class="mayor-tab hidden">
+              <h3>Мэдээ, зарлал</h3>
+              <div id="mayorNewsList"></div>
+            </div>
+
+            <div id="mayorEventsTab" class="mayor-tab hidden">
+              <h3>Хотын эвент</h3>
+              <div id="mayorEventsList"></div>
+            </div>
+
+            <div id="mayorRequestsTab" class="mayor-tab hidden">
+              <h3>Иргэдийн хүсэлт</h3>
+              <div id="mayorRequestsList"></div>
+            </div>
+
+            <div id="mayorMapTab" class="mayor-tab hidden">
+              <h3>Газрын зургийн тохиргоо</h3>
+              <div id="mayorMapEditor"></div>
+            </div>
+          </div>
           <button class="outline-button" onclick="logout()">ГАРАХ</button>
         </section>
 
