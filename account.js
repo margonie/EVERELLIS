@@ -3872,15 +3872,15 @@ async function loadMyCards() {
     const cardDetails = {
       "mansion-dor": {
         name: "Mansion d'Or",
-        image: "/images/cards/mansion-dor.png",
+        image: "/images/cards/mansion-dor.webp.jpg",
       },
       "atelier-royal": {
         name: "L'ATELIER ROYAL",
-        image: "/images/cards/atelier-royal.png",
+        image: "/images/cards/atelier-royal.webp.jpg",
       },
       dorleane: {
         name: "D'Orleane",
-        image: "/images/cards/dorleane.png",
+        image: "/images/cards/dorleane.webp.jpg",
       },
     };
 
