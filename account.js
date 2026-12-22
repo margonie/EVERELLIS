@@ -15,64 +15,163 @@ async function renderArchive() {
 
   list.innerHTML = "<p>Иргэдийн мэдээлэл ачаалж байна...</p>";
 
-  const { data: citizens, error } = await supabaseClient
-    .from("citizen_archive")
-    .select("*")
-    .order("surname", { ascending: true });
+  try {
+    const { data: citizens, error } = await supabaseClient
+      .from("citizen_archive")
+      .select("*")
+      .order("surname", { ascending: true });
 
-  if (error) {
+    if (error) throw error;
+
+    const filtered = (citizens || []).filter((c) => {
+      const searchableText = [
+        c.surname,
+        c.name,
+        c.character_name,
+        c.second_character_name,
+        c.city,
+        c.house,
+        c.tsol,
+        c.albantushaal,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return searchableText.includes(search);
+    });
+
+    if (count) {
+      count.textContent = `Нийт ${filtered.length} иргэн олдлоо.`;
+    }
+
+    if (filtered.length === 0) {
+      list.innerHTML = "<p class='description'>Иргэн олдсонгүй.</p>";
+      return;
+    }
+
+    // Архивт харагдаж буй иргэдийн ID
+    const citizenIds = filtered.map((c) => c.id);
+
+    // Эдгээр иргэдийн бүх картыг татах
+    const { data: cards, error: cardError } = await supabaseClient
+      .from("citizen_cards")
+      .select("*")
+      .in("citizen_id", citizenIds)
+      .order("created_at", { ascending: false });
+
+    if (cardError) {
+      console.error("Archive cards loading error:", cardError);
+    }
+
+    const cardDetails = {
+      "mansion-dor": {
+        name: "Mansion d'Or",
+        image: "/images/cards/mansion-dor.webp.jpg",
+      },
+
+      "atelier-royal": {
+        name: "L'ATELIER ROYAL",
+        image: "/images/cards/atelier-royal.webp.jpg",
+      },
+
+      dorleane: {
+        name: "D'Orleane",
+        image: "/images/cards/dorleane.webp.jpg",
+      },
+
+      "corounne-everellis": {
+        name: "Corounne Everellis",
+        customImage: true,
+      },
+    };
+
+    // Иргэн бүрийн картыг бүлэглэх
+    const cardsByCitizen = {};
+
+    for (const card of cards || []) {
+      if (!cardsByCitizen[card.citizen_id]) {
+        cardsByCitizen[card.citizen_id] = [];
+      }
+
+      const details = cardDetails[card.card_type];
+
+      if (!details) continue;
+
+      let imageUrl = details.image || "";
+
+      // Corounne Everellis-ийн хувийн зургийг татах
+      if (details.customImage && card.image_path) {
+        const { data, error } = await supabaseClient.storage
+          .from("citizen-card-designs")
+          .createSignedUrl(card.image_path, 3600);
+
+        if (error) {
+          console.error("Archive card image error:", error);
+        } else {
+          imageUrl = data.signedUrl;
+        }
+      }
+
+      cardsByCitizen[card.citizen_id].push({
+        name: details.name,
+        image: imageUrl,
+      });
+    }
+
+    // Архивын иргэдийг харуулах
+    list.innerHTML = filtered
+      .map((c) => {
+        const citizenCards = cardsByCitizen[c.id] || [];
+
+        const cardsHTML =
+          citizenCards.length > 0
+            ? citizenCards
+                .map(
+                  (card) => `
+                    <div class="archive-owned-card">
+                      ${
+                        card.image
+                          ? `<img src="${escapeHTML(card.image)}" alt="${escapeHTML(card.name)}">`
+                          : `<div class="archive-card-no-image">Зураг ачаалсангүй</div>`
+                      }
+                      <h5>${escapeHTML(card.name)}</h5>
+                    </div>
+                  `,
+                )
+                .join("")
+            : `<p class="description">Одоогоор эзэмшдэг карт байхгүй.</p>`;
+
+        return `
+          <div class="archive-card">
+            <h3>${escapeHTML(c.character_name || "Дүрийн нэргүй")}</h3>
+            <h4>Хоёрдогч дүр: ${escapeHTML(c.second_character_name || "Байхгүй")}</h4>
+
+            <p>Овог: ${escapeHTML(c.surname || "")}</p>
+            <p>Нэр: ${escapeHTML(c.name || "")}</p>
+            <p>Хот: ${escapeHTML(c.city || "")}</p>
+            <p>House: ${escapeHTML(c.house || "")}</p>
+            <p>Цол: ${escapeHTML(c.tsol || "")}</p>
+            <p>Албан тушаал: ${escapeHTML(c.albantushaal || "")}</p>
+
+            <div class="archive-citizen-cards">
+              <h4>ЭЗЭМШДЭГ КАРТУУД</h4>
+              <div class="archive-cards-grid">
+                ${cardsHTML}
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  } catch (error) {
     console.error("Archive loading error:", error);
+
     list.innerHTML = "<p class='description'>Архив ачаалахад алдаа гарлаа.</p>";
+
     if (count) count.textContent = "";
-    return;
   }
-
-  const filtered = (citizens || []).filter((c) => {
-    const searchableText = [
-      c.surname,
-      c.name,
-      c.character_name,
-      c.second_character_name,
-      c.city,
-      c.house,
-      c.tsol,
-      c.albantushaal,
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase();
-
-    return searchableText.includes(search);
-  });
-
-  if (count) {
-    count.textContent = `Нийт ${filtered.length} иргэн олдлоо.`;
-  }
-
-  if (filtered.length === 0) {
-    list.innerHTML = "<p class='description'>Иргэн олдсонгүй.</p>";
-    return;
-  }
-
-  list.innerHTML = filtered
-    .map(
-      (c) => `
-    <div class="archive-card">
-      <h3>${escapeHTML(c.character_name || "Дүрийн нэргүй")}</h3>
-      <h4>Хоёрдогч дүр: ${escapeHTML(c.second_character_name || "Байхгүй")}</h4>
-      <p>Овог: ${escapeHTML(c.surname || "")}</p>
-      <p>Нэр: ${escapeHTML(c.name || "")}</p>
-      <p>Хот: ${escapeHTML(c.city || "")}</p>
-      <p>House: ${escapeHTML(c.house || "")}</p>
-      <p>Цол: ${escapeHTML(c.tsol || "")}</p>
-      <p>Албан тушаал: ${escapeHTML(c.albantushaal || "")}</p>
-
-    </div>
-  `,
-    )
-    .join("");
 }
-
 function saveCitizens(data) {
   localStorage.setItem("everellisCitizens", JSON.stringify(data));
 }

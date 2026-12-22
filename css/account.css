@@ -1113,3 +1113,55 @@ footer span {
   background: #a84d4d;
   color: white;
 }
+.archive-citizen-cards {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 164, 94, 0.3);
+}
+
+.archive-citizen-cards > h4 {
+  color: #c9a45e;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.archive-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.archive-owned-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.archive-owned-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.archive-owned-card h5 {
+  color: #e8c879;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.archive-card-no-image {
+  aspect-ratio: 1.586 / 1;
+  display: grid;
+  place-items: center;
+  color: #d97777;
+  background: #171b24;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .archive-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
