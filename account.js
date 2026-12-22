@@ -129,14 +129,26 @@ async function renderArchive() {
             ? citizenCards
                 .map(
                   (card) => `
-                    <div class="archive-owned-card">
-                      ${
-                        card.image
-                          ? `<img src="${escapeHTML(card.image)}" alt="${escapeHTML(card.name)}">`
-                          : `<div class="archive-card-no-image">Зураг ачаалсангүй</div>`
-                      }
-                      <h5>${escapeHTML(card.name)}</h5>
-                    </div>
+                   <div class="archive-owned-card">
+  <div class="archive-card-image">
+    ${
+      card.image
+        ? `<img src="${escapeHTML(card.image)}" alt="${escapeHTML(card.name)}">`
+        : `<div class="archive-card-no-image">Зураг ачаалсангүй</div>`
+    }
+
+    <div class="archive-card-owner">
+      <div class="owner-name">
+        <strong>${escapeHTML(c.surname || "")}</strong>
+        <strong>${escapeHTML(c.name || "")}</strong>
+      </div>
+
+      <small>${escapeHTML(c.account_number || "")}</small>
+    </div>
+  </div>
+
+  <h5>${escapeHTML(card.name)}</h5>
+</div>
                   `,
                 )
                 .join("")

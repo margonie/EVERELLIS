@@ -1165,3 +1165,57 @@ footer span {
     gap: 10px;
   }
 }
+.archive-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.archive-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.archive-card-owner {
+  position: absolute;
+  left: 7%;
+  bottom: 9%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 86%;
+  white-space: nowrap;
+  color: #e8c879;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.archive-card-owner .owner-name {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+.archive-card-owner strong {
+  font-size: clamp(9px, 1.2vw, 15px);
+  font-weight: 800;
+}
+
+.archive-card-owner small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .archive-card-owner strong {
+    font-size: 10px;
+  }
+
+  .archive-card-owner small {
+    font-size: 8px;
+  }
+}
