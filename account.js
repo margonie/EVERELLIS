@@ -564,8 +564,6 @@ async function renderDashboard() {
         await logout();
         return;
       }
-
-      currentUser = citizen;
     }
     const { data: citizen, error } = await supabaseClient
       .from("citizens")
@@ -581,6 +579,7 @@ async function renderDashboard() {
     }
 
     currentUser = citizen;
+    await loadTransferCards();
 
     document.getElementById("welcomeText").textContent =
       "Тавтай морил, " + citizen.name + "!";
@@ -4139,55 +4138,63 @@ async function loadMyCards() {
 
 async function loadTransferCards() {
   const select = document.getElementById("transferCard");
-  const preview = document.getElementById("transferCardPreview");
 
-  if (!select || !currentUser) return;
-
-  const { data: cards, error } = await supabaseClient
-    .from("citizen_cards")
-    .select("*")
-    .eq("citizen_id", currentUser.id)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Transfer cards error:", error);
+  if (!select) {
+    console.error("transferCard элемент олдсонгүй.");
     return;
   }
 
-  const cardNames = {
-    "mansion-dor": "Mansion d'Or",
-    "atelier-royal": "L'ATELIER ROYAL",
-    dorleane: "D'Orleane",
-    "corounne-everellis": "Corounne Everellis",
-  };
+  if (!currentUser) {
+    console.error("currentUser тодорхойгүй байна.");
+    return;
+  }
 
-  select.innerHTML = '<option value="">Карт сонгоно уу</option>';
+  select.innerHTML = `<option value="">Карт ачаалж байна...</option>`;
 
-  cards.forEach((card) => {
-    const name = cardNames[card.card_type];
+  try {
+    const { data: cards, error } = await supabaseClient
+      .from("citizen_cards")
+      .select("id, card_type, image_path")
+      .eq("citizen_id", currentUser.id)
+      .order("created_at", { ascending: false });
 
-    if (!name) return;
+    if (error) throw error;
 
-    const option = document.createElement("option");
-    option.value = card.id;
-    option.textContent = name;
-    select.appendChild(option);
-  });
+    console.log("Миний картууд:", cards);
 
-  select.onchange = async () => {
-    const card = cards.find((c) => c.id === select.value);
-
-    if (!card) {
-      preview.innerHTML = "";
+    if (!cards || cards.length === 0) {
+      select.innerHTML = `
+        <option value="">Танд бүртгэлтэй карт алга</option>
+      `;
       return;
     }
 
-    const imageUrl = await getTransferCardImage(card);
+    const cardNames = {
+      "mansion-dor": "Mansion d'Or",
+      "atelier-royal": "L'ATELIER ROYAL",
+      dorleane: "D'Orleane",
+      "corounne-everellis": "Corounne Everellis",
+    };
 
-    preview.innerHTML = imageUrl
-      ? `<img src="${escapeHTML(imageUrl)}" class="transfer-card-preview" alt="Сонгосон карт">`
-      : "<p>Картын зураг ачаалсангүй.</p>";
-  };
+    select.innerHTML = `
+      <option value="">Карт сонгоно уу</option>
+    `;
+
+    cards.forEach((card) => {
+      const option = document.createElement("option");
+
+      option.value = card.id;
+      option.textContent = cardNames[card.card_type] || card.card_type;
+
+      select.appendChild(option);
+    });
+  } catch (error) {
+    console.error("Карт ачаалах алдаа:", error);
+
+    select.innerHTML = `
+      <option value="">Карт ачааллахад алдаа гарлаа</option>
+    `;
+  }
 }
 
 async function getTransferCardImage(card) {
