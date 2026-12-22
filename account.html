@@ -204,19 +204,25 @@
               <h2 class="gold-text">ПРОФАЙЛ ЗУРАГ</h2>
 
               <div class="profile-photo-editor">
-                <img
-                  id="accountAvatarPreview"
-                  src="images/default-avatar.png"
-                  alt="Профайл зураг"
-                />
+                <div class="avatar-preview-wrapper">
+                  <img
+                    id="accountAvatarPreview"
+                    src="images/default-avatar.svg"
+                    alt="Профайл зураг"
+                  />
+                </div>
 
                 <div class="profile-photo-controls">
-                  <label for="avatarInput">Зураг сонгох</label>
+                  <label for="avatarInput">Профайл зураг сонгох</label>
+
                   <input
                     type="file"
                     id="avatarInput"
-                    accept="image/png,image/jpeg,image/webp"
+                    accept=".jpg,.jpeg,.png,.svg,.webp"
+                    onchange="previewProfileAvatar(event)"
                   />
+
+                  <p id="avatarFileName">Зураг сонгоогүй байна.</p>
 
                   <button
                     type="button"

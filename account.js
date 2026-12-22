@@ -1551,10 +1551,20 @@ async function editCitizen() {
       return;
     }
 
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    const allowedExtensions = ["jpg", "jpeg", "png", "svg", "webp"];
 
-    if (!allowedTypes.includes(file.type)) {
-      showNotification("JPG, PNG эсвэл WEBP зураг сонгоно уу.", "error");
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!allowedExtensions.includes(extension)) {
+      showNotification(
+        "JPG, JPEG, PNG, SVG эсвэл WEBP зураг сонгоно уу.",
+        "error",
+      );
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      showNotification("Зургийн хэмжээ 5MB-аас хэтэрч болохгүй.", "error");
       return;
     }
 
@@ -4527,4 +4537,37 @@ async function deleteMyCard(cardId) {
     console.error("Delete card error:", error);
     showNotification(error.message || "Карт устгахад алдаа гарлаа.", "error");
   }
+}
+let selectedAvatarPreviewURL = null;
+
+function previewProfileAvatar(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const allowedExtensions = ["jpg", "jpeg", "png", "svg", "webp"];
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if (!allowedExtensions.includes(extension)) {
+    showNotification("Зөвшөөрөгдөөгүй зургийн формат.", "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    showNotification("Зургийн хэмжээ 5MB-аас хэтэрч болохгүй.", "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (selectedAvatarPreviewURL) {
+    URL.revokeObjectURL(selectedAvatarPreviewURL);
+  }
+
+  selectedAvatarPreviewURL = URL.createObjectURL(file);
+
+  document.getElementById("accountAvatarPreview").src =
+    selectedAvatarPreviewURL;
+
+  document.getElementById("avatarFileName").textContent = file.name;
 }
