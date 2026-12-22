@@ -2418,6 +2418,28 @@ document.addEventListener("DOMContentLoaded", async function () {
     await showSection("loginSection");
   }
 });
+async function getTransactionCardImage(transaction) {
+  const path = transaction.transfer_card_image_path;
+
+  if (!path) return "";
+
+  // Corounne Everellis — private Storage зураг
+  if (transaction.transfer_card_type === "corounne-everellis") {
+    const { data, error } = await supabaseClient.storage
+      .from("citizen-card-designs")
+      .createSignedUrl(path, 3600);
+
+    if (error) {
+      console.error("Transaction card image error:", error);
+      return "";
+    }
+
+    return data.signedUrl;
+  }
+
+  // Бусад карт — website-ийн static зураг
+  return path;
+}
 
 async function renderMyStatement(citizen) {
   const statementBox = document.getElementById("myStatement");
@@ -2441,56 +2463,73 @@ async function renderMyStatement(citizen) {
     if (!transactions || transactions.length === 0) {
       statementBox.innerHTML = `
         <h2 class="gold-text">МИНИЙ ДАНСНЫ ХУУЛГА</h2>
-        <p class="description">Одоогоор гүйлгээ бүртгэгдээгүй байна.</p>
+        <p class="description">Одоогоор гүйлгээ хийгдээгүй байна.</p>
       `;
       return;
     }
 
-    const transactionHTML = transactions
-      .map((t) => {
+    const transactionHTML = await Promise.all(
+      transactions.map(async (t) => {
         const isExpense = t.type === "expense";
         const sign = isExpense ? "-" : "+";
         const date = new Date(t.created_at).toLocaleString("mn-MN");
 
+        const cardImage = await getTransactionCardImage(t);
+
         return `
-        <div class="transaction-item">
-          <div class="transaction-info">
-            <strong>${escapeHTML(t.description || "Гүйлгээ")}</strong>
+          <div class="transaction-item">
 
-            ${
-              t.counterparty_account
-                ? `
-                  <small class="counterparty-info">
-                    Харилцсан данс: ${escapeHTML(t.counterparty_account)}
-                  </small>
-                  <small class="counterparty-info">
-                    Эзэмшигч: ${escapeHTML(t.counterparty_name || "Нэргүй")}
-                  </small>
-                `
-                : ""
-            }
+            <div class="transaction-info">
+              <strong>${escapeHTML(t.description || "Гүйлгээ")}</strong>
 
-            <small>${date}</small>
+              <small>${date}</small>
+
+              ${
+                t.counterparty_account
+                  ? `<small>Харилцсан данс: ${escapeHTML(t.counterparty_account)}</small>`
+                  : ""
+              }
+
+              ${
+                t.counterparty_name
+                  ? `<small>Харилцагч: ${escapeHTML(t.counterparty_name)}</small>`
+                  : ""
+              }
+
+              ${
+                cardImage
+                  ? `
+                    <div class="transaction-card">
+                      <img
+                        src="${escapeHTML(cardImage)}"
+                        class="transaction-card-image"
+                        alt="Шилжүүлэгт ашигласан карт"
+                      />
+                    </div>
+                  `
+                  : ""
+              }
+            </div>
+
+            <strong class="${isExpense ? "expense-text" : "income-text"}">
+              ${sign}${Number(t.amount).toLocaleString("en-US")} VD
+            </strong>
+
           </div>
-
-          <strong class="${isExpense ? "expense-text" : "income-text"}">
-            ${sign}${Number(t.amount).toLocaleString("en-US")} VD
-          </strong>
-        </div>
-      `;
-      })
-      .join("");
+        `;
+      }),
+    );
 
     statementBox.innerHTML = `
       <h2 class="gold-text">МИНИЙ ДАНСНЫ ХУУЛГА</h2>
-      ${transactionHTML}
+      ${transactionHTML.join("")}
     `;
   } catch (error) {
     console.error("Statement error:", error);
 
     statementBox.innerHTML = `
       <h2 class="gold-text">МИНИЙ ДАНСНЫ ХУУЛГА</h2>
-      <p class="description">Гүйлгээний мэдээлэл авахад алдаа гарлаа.</p>
+      <p class="description">Гүйлгээний мэдээлэл ачааллахад алдаа гарлаа.</p>
     `;
   }
 }
@@ -3639,10 +3678,18 @@ async function transferFunds(event) {
   button.textContent = "ШИЛЖҮҮЛЖ БАЙНА...";
 
   try {
+    const selectedCardId = document.getElementById("transferCard").value;
+
+    if (!selectedCardId) {
+      showNotification("Шилжүүлэх картаа сонгоно уу.", "error");
+      return;
+    }
+
     const { data, error } = await supabaseClient.rpc("transfer_funds", {
       p_recipient_account_number: accountNumber,
       p_amount: amount,
       p_description: description,
+      p_card_id: selectedCardId,
     });
 
     if (error) throw error;
@@ -4088,6 +4135,84 @@ async function loadMyCards() {
     container.innerHTML =
       '<p class="description">Карт ачаалахад алдаа гарлаа.</p>';
   }
+}
+
+async function loadTransferCards() {
+  const select = document.getElementById("transferCard");
+  const preview = document.getElementById("transferCardPreview");
+
+  if (!select || !currentUser) return;
+
+  const { data: cards, error } = await supabaseClient
+    .from("citizen_cards")
+    .select("*")
+    .eq("citizen_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Transfer cards error:", error);
+    return;
+  }
+
+  const cardNames = {
+    "mansion-dor": "Mansion d'Or",
+    "atelier-royal": "L'ATELIER ROYAL",
+    dorleane: "D'Orleane",
+    "corounne-everellis": "Corounne Everellis",
+  };
+
+  select.innerHTML = '<option value="">Карт сонгоно уу</option>';
+
+  cards.forEach((card) => {
+    const name = cardNames[card.card_type];
+
+    if (!name) return;
+
+    const option = document.createElement("option");
+    option.value = card.id;
+    option.textContent = name;
+    select.appendChild(option);
+  });
+
+  select.onchange = async () => {
+    const card = cards.find((c) => c.id === select.value);
+
+    if (!card) {
+      preview.innerHTML = "";
+      return;
+    }
+
+    const imageUrl = await getTransferCardImage(card);
+
+    preview.innerHTML = imageUrl
+      ? `<img src="${escapeHTML(imageUrl)}" class="transfer-card-preview" alt="Сонгосон карт">`
+      : "<p>Картын зураг ачаалсангүй.</p>";
+  };
+}
+
+async function getTransferCardImage(card) {
+  const images = {
+    "mansion-dor": "/images/cards/mansion-dor.webp.jpg",
+    "atelier-royal": "/images/cards/atelier-royal.webp.jpg",
+    dorleane: "/images/cards/dorleane.webp.jpg",
+  };
+
+  if (card.card_type === "corounne-everellis") {
+    if (!card.image_path) return "";
+
+    const { data, error } = await supabaseClient.storage
+      .from("citizen-card-designs")
+      .createSignedUrl(card.image_path, 3600);
+
+    if (error) {
+      console.error(error);
+      return "";
+    }
+
+    return data.signedUrl;
+  }
+
+  return images[card.card_type] || "";
 }
 
 async function purchaseCard(cardType) {
