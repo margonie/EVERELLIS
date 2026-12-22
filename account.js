@@ -218,8 +218,7 @@ document
       !tsol ||
       !albantushaal ||
       !character ||
-      !secondcharacter ||
-      !account
+      !secondcharacter
     ) {
       showNotification("Бүх талбарыг бөглөнө үү.", "error");
       return;
