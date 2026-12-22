@@ -3935,6 +3935,12 @@ async function loadMyCards() {
             </div>
 
             <h4>${escapeHTML(details.name)}</h4>
+            <button
+  class="delete-card-btn"
+  onclick="deleteMyCard('${card.id}')"
+>
+  Карт устгах
+</button>
           </div>
         `;
       }),
@@ -4118,5 +4124,48 @@ async function confirmCorounnePurchase() {
   } catch (error) {
     console.error("Corounne purchase error:", error);
     showNotification(error.message || "Карт захиалахад алдаа гарлаа.", "error");
+  }
+}
+async function deleteMyCard(cardId) {
+  if (!currentUser) {
+    showNotification("Нэвтэрсэн байх шаардлагатай.", "error");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Энэ картыг устгахдаа итгэлтэй байна уу?\n\nТөлсөн VD буцаан олгогдохгүй.",
+  );
+
+  if (!confirmed) return;
+
+  try {
+    // Зөвхөн өөрийн картыг устгана
+    const { data: card, error } = await supabaseClient
+      .from("citizen_cards")
+      .delete()
+      .eq("id", cardId)
+      .eq("citizen_id", currentUser.id)
+      .select("id, image_path")
+      .single();
+
+    if (error) throw error;
+
+    // Corounne Everellis-ийн зургийг Storage-оос устгана
+    if (card.image_path) {
+      const { error: storageError } = await supabaseClient.storage
+        .from("citizen-card-designs")
+        .remove([card.image_path]);
+
+      if (storageError) {
+        console.error("Storage image delete error:", storageError);
+      }
+    }
+
+    showNotification("Карт амжилттай устгагдлаа.", "success");
+
+    await loadMyCards();
+  } catch (error) {
+    console.error("Delete card error:", error);
+    showNotification(error.message || "Карт устгахад алдаа гарлаа.", "error");
   }
 }

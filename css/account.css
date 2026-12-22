@@ -1098,3 +1098,18 @@ footer span {
 #notification.show {
   display: flex;
 }
+.delete-card-btn {
+  margin-top: 10px;
+  padding: 9px 16px;
+  background: transparent;
+  color: #d97777;
+  border: 1px solid #a84d4d;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-card-btn:hover {
+  background: #a84d4d;
+  color: white;
+}
