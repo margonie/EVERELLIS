@@ -518,6 +518,7 @@ async function renderDashboard() {
       Number(citizen.balance || 0).toLocaleString("en-US") + " VD";
 
     await renderMyStatement(citizen);
+    await loadMyCards();
 
     // Хотын дарга эсэхийг шалгах
     const { data: mayor, error: mayorError } = await supabaseClient
@@ -3837,3 +3838,121 @@ async function updateNavigation() {
 }
 
 document.addEventListener("DOMContentLoaded", updateNavigation);
+
+function openCardShop() {
+  const shop = document.getElementById("cardShop");
+
+  if (!shop) return;
+
+  shop.classList.toggle("hidden");
+}
+
+async function loadMyCards() {
+  const container = document.getElementById("myCards");
+
+  if (!container || !currentUser) return;
+
+  container.innerHTML = '<p class="description">Карт ачаалж байна...</p>';
+
+  try {
+    const { data: cards, error } = await supabaseClient
+      .from("citizen_cards")
+      .select("*")
+      .eq("citizen_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!cards || cards.length === 0) {
+      container.innerHTML =
+        '<p class="description">Танд одоогоор карт байхгүй байна.</p>';
+      return;
+    }
+
+    const cardDetails = {
+      "mansion-dor": {
+        name: "Mansion d'Or",
+        image: "images/cards/mansion-dor.png",
+      },
+      "atelier-royal": {
+        name: "L'ATELIER ROYAL",
+        image: "images/cards/atelier-royal.png",
+      },
+      dorleane: {
+        name: "D'Orleane",
+        image: "images/cards/dorleane.png",
+      },
+    };
+
+    container.innerHTML = cards
+      .map((card) => {
+        const details = cardDetails[card.card_type];
+
+        if (!details) return "";
+
+        return `
+        <div class="owned-card">
+          <div class="owned-card-image"
+               style="background-image:url('${details.image}')">
+            <div class="owned-card-owner">
+              <strong>${escapeHTML(currentUser.surname)}</strong>
+              <strong>${escapeHTML(currentUser.name)}</strong>
+              <small>${escapeHTML(currentUser.account_number)}</small>
+            </div>
+          </div>
+          <h4>${escapeHTML(details.name)}</h4>
+        </div>
+      `;
+      })
+      .join("");
+  } catch (error) {
+    console.error("Load cards error:", error);
+    container.innerHTML =
+      '<p class="description">Карт ачаалахад алдаа гарлаа.</p>';
+  }
+}
+
+async function purchaseCard(cardType) {
+  if (!currentUser) {
+    showNotification("Нэвтэрнэ үү.", "error");
+    return;
+  }
+
+  const cardNames = {
+    "mansion-dor": "Mansion d'Or",
+    "atelier-royal": "L'ATELIER ROYAL",
+    dorleane: "D'Orleane",
+  };
+
+  const cardName = cardNames[cardType];
+
+  if (!cardName) return;
+
+  if (!confirm(`${cardName} картыг худалдан авах уу?`)) {
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.rpc("purchase_citizen_card", {
+      p_card_type: cardType,
+    });
+
+    if (error) throw error;
+
+    currentUser.balance = data.new_balance;
+
+    document.getElementById("myBalance").textContent =
+      Number(data.new_balance).toLocaleString("en-US") + " VD";
+
+    showNotification(`${cardName} картыг амжилттай худалдан авлаа!`, "success");
+
+    await loadMyCards();
+    await renderMyStatement(currentUser);
+  } catch (error) {
+    console.error("Card purchase error:", error);
+    showNotification(
+      error.message || "Карт худалдан авахад алдаа гарлаа.",
+      "error",
+    );
+  }
+}

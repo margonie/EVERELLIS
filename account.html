@@ -222,6 +222,65 @@
             <h2 id="myBalance" class="gold-text"></h2>
           </div>
 
+          <!-- MY ROYAL CARDS -->
+          <div class="panel royal-cards-panel">
+            <h2 class="gold-text">МИНИЙ КАРТУУД</h2>
+
+            <p class="description">
+              Өөрийн эзэмшлийн титэмт картуудыг удирдах.
+            </p>
+
+            <div id="myCards" class="my-cards-grid">
+              <p class="description">Карт ачаалж байна...</p>
+            </div>
+
+            <button
+              type="button"
+              class="gold-button"
+              id="openCardShopBtn"
+              onclick="openCardShop()"
+            >
+              + Карт захиалах
+            </button>
+
+            <div id="cardShop" class="card-shop hidden">
+              <h3 class="gold-text">ROYAL CARD COLLECTION</h3>
+
+              <div class="card-shop-grid">
+                <div class="card-option">
+                  <div class="card-preview mansion-card">
+                    <span>MANSION D'OR</span>
+                  </div>
+                  <h4>Mansion d'Or</h4>
+                  <p>20 VD</p>
+                  <button onclick="purchaseCard('mansion-dor')">
+                    Захиалах
+                  </button>
+                </div>
+
+                <div class="card-option">
+                  <div class="card-preview atelier-card">
+                    <span>L'ATELIER ROYAL</span>
+                  </div>
+                  <h4>L'ATELIER ROYAL</h4>
+                  <p>50 VD</p>
+                  <button onclick="purchaseCard('atelier-royal')">
+                    Захиалах
+                  </button>
+                </div>
+
+                <div class="card-option">
+                  <div class="card-preview dorleane-card">
+                    <span>D'ORLEANE</span>
+                  </div>
+                  <h4>D'Orleane</h4>
+                  <p>80 VD</p>
+                  <button onclick="purchaseCard('dorleane')">Захиалах</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- МӨНГӨ ШИЛЖҮҮЛЭХ -->
           <div class="panel">
             <h2 class="gold-text">МӨНГӨ ШИЛЖҮҮЛЭХ</h2>
