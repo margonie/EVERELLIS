@@ -3872,37 +3872,36 @@ async function loadMyCards() {
     const cardDetails = {
       "mansion-dor": {
         name: "Mansion d'Or",
-        image: "images/cards/mansion-dor.png",
+        image: "/images/cards/mansion-dor.png",
       },
       "atelier-royal": {
         name: "L'ATELIER ROYAL",
-        image: "images/cards/atelier-royal.png",
+        image: "/images/cards/atelier-royal.png",
       },
       dorleane: {
         name: "D'Orleane",
-        image: "images/cards/dorleane.png",
+        image: "/images/cards/dorleane.png",
       },
     };
 
     container.innerHTML = cards
       .map((card) => {
         const details = cardDetails[card.card_type];
-
         if (!details) return "";
 
         return `
-        <div class="owned-card">
-          <div class="owned-card-image"
-               style="background-image:url('${details.image}')">
-            <div class="owned-card-owner">
-              <strong>${escapeHTML(currentUser.surname)}</strong>
-              <strong>${escapeHTML(currentUser.name)}</strong>
-              <small>${escapeHTML(currentUser.account_number)}</small>
-            </div>
-          </div>
-          <h4>${escapeHTML(details.name)}</h4>
+    <div class="owned-card">
+      <div class="owned-card-image">
+        <img src="${details.image}" alt="${details.name}">
+        <div class="owned-card-owner">
+          <strong>${escapeHTML(currentUser.surname)}</strong>
+          <strong>${escapeHTML(currentUser.name)}</strong>
+          <small>${escapeHTML(currentUser.account_number)}</small>
         </div>
-      `;
+      </div>
+      <h4>${escapeHTML(details.name)}</h4>
+    </div>
+  `;
       })
       .join("");
   } catch (error) {
