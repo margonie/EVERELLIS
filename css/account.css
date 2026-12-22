@@ -873,24 +873,42 @@ footer span {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
+  gap: 5px;
   z-index: 2;
+  white-space: nowrap;
+}
+
+.owner-name {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
 }
 
 .owned-card-owner strong {
   display: inline-block;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  line-height: 1;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+  color: #e8c879;
   white-space: nowrap;
-}
+  flex-shrink: 1;
 
+  text-shadow:
+    1px 1px 1px rgba(0, 0, 0, 0.9),
+    0 0 3px rgba(0, 0, 0, 0.5);
+}
 .owned-card-owner small {
   font-size: 13px;
-  letter-spacing: 1px;
-  line-height: 1;
-  margin-top: 2px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
+  color: #e8c879;
+
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.9);
 }
 .owned-card h4,
 .card-option h4 {
