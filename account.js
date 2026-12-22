@@ -2014,7 +2014,12 @@ async function deleteCitizen(id) {
 // ===================================
 
 async function adminBalance(id) {
-  if (sessionStorage.getItem("everellisAdmin") !== "true") {
+  const { data: authData, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  const user = authData?.user;
+
+  if (authError || !user || user.app_metadata?.role !== "admin") {
     showNotification("Админы эрх шаардлагатай.", "error");
     return;
   }
@@ -2080,9 +2085,14 @@ async function adminBalance(id) {
 // ADMIN VIEW CITIZEN STATEMENT
 // ===================================
 
-function adminViewStatement(id) {
-  if (sessionStorage.getItem("everellisAdmin") !== "true") return;
+async function adminViewStatement(id) {
+  const { data: authData, error: authError } =
+    await supabaseClient.auth.getUser();
 
+  if (authError || authData?.user?.app_metadata?.role !== "admin") {
+    showNotification("Админы эрх шаардлагатай.", "error");
+    return;
+  }
   const citizen = getCitizens().find((c) => c.id === id);
 
   if (!citizen) return;
