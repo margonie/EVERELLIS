@@ -369,7 +369,7 @@ async function login() {
         house: profile.house,
         tsol: profile.tsol,
         albantushaal: profile.albantushaal,
-
+        account_number: profile.account_number,
         balance: 0,
         status: "pending",
       };
@@ -511,9 +511,10 @@ async function renderDashboard() {
         </div>
       `;
 
-    document.getElementById("myAccount").textContent = document.getElementById(
-      "myBalance",
-    ).textContent =
+    document.getElementById("myAccount").textContent =
+      citizen.account_number || "-";
+
+    document.getElementById("myBalance").textContent =
       Number(citizen.balance || 0).toLocaleString("en-US") + " VD";
 
     await renderMyStatement(citizen);
@@ -1731,6 +1732,7 @@ async function renderAdmin() {
         c.albantushaal,
         c.character_name,
         c.second_character_name,
+        c.account_number,
       ]
         .join(" ")
         .toLowerCase()
@@ -1792,7 +1794,7 @@ async function renderAdmin() {
 </p>
             <p>Цол: ${escapeHTML(c.tsol)}</p>
             <p>Албан тушаал: ${escapeHTML(c.albantushaal)}</p>
-            
+            <p>Данс: ${escapeHTML(c.account_number)}</p>
             <p>Үлдэгдэл: ${Number(c.balance || 0).toLocaleString("en-US")} VD</p>
 
             <div class="admin-actions">
@@ -1932,6 +1934,8 @@ async function adminEdit(id) {
 
   const albantushaal = prompt("Албан тушаал:", c.albantushaal || "");
   if (albantushaal === null) return;
+  const account_number = prompt("Данс:", c.account_number || "");
+  if (account_number === null) return;
 
   const now = new Date().toISOString();
 
@@ -1944,6 +1948,7 @@ async function adminEdit(id) {
     house: house.trim(),
     tsol: tsol.trim(),
     albantushaal: albantushaal.trim(),
+    account_number: account_number.trim(),
   };
 
   if (character.trim() !== (c.character_name || "")) {
