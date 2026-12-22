@@ -11,6 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Noto+Sans+Mongolian:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="css/style.css" />
 
     <style>
       :root {
@@ -818,22 +819,34 @@
     <div class="background-glow glow-two"></div>
 
     <header>
-      <nav class="nav">
-        <a href="index.html" class="logo">
-          EVERELLIS
-          <small>ROYAL KINGDOM</small>
-        </a>
+      <!-- PROFILE -->
+      <a
+        href="account.html#profile"
+        class="profile-link"
+        id="profileNavLink"
+        style="display: none"
+      >
+        <img
+          id="profileAvatar"
+          class="profile-avatar"
+          src="images/default-avatar.svg"
+          alt="Профайл зураг"
+        />
+        <span id="profileDisplayName">МИНИЙ ПРОФАЙЛ</span>
+      </a>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Цэс нээх">☰</button>
+      <a href="index.html" class="logo">
+        EVERELLIS
+        <small>ROYAL KINGDOM</small>
+      </a>
 
-        <div class="nav-links" id="navMenu">
-          <a href="index.html">НҮҮР</a>
-          <a href="about.html" class="protected-link">ХААНТ УЛС</a>
-          <a href="map.html" class="protected-link">ГАЗРЫН ЗУРАГ</a>
-          <a href="arcelia.html" class="protected-link">НИЙСЛЭЛ</a>
-          <a href="eldoria.html" class="protected-link">ELDORIA</a>
-          <a href="solmeria.html" class="protected-link">SOLMERIA</a>
-        </div>
+      <nav id="navMenu">
+        <a href="index.html">НҮҮР</a>
+        <a href="about.html" class="protected-link">ХААНТ УЛС</a>
+        <a href="map.html" class="protected-link">ГАЗРЫН ЗУРАГ</a>
+        <a href="arcelia.html" class="protected-link">НИЙСЛЭЛ</a>
+        <a href="eldoria.html" class="protected-link">ELDORIA</a>
+        <a href="solmeria.html" class="protected-link">SOLMERIA</a>
       </nav>
     </header>
 

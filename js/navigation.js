@@ -3,12 +3,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const accountLink = document.getElementById("accountNavLink");
   const profileLink = document.getElementById("profileNavLink");
   const profileName = document.getElementById("profileDisplayName");
+  const profileAvatar = document.getElementById("profileAvatar");
 
-  const hideProtectedNavigation = () => {
-    protectedLinks.forEach((link) => (link.style.display = "none"));
-    if (profileLink) profileLink.style.display = "none";
-    if (accountLink) accountLink.textContent = "НЭВТРЭХ";
-  };
+  if (!profileLink) return;
 
   try {
     const {
@@ -20,23 +17,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let isAuthenticated = false;
     let displayName = "МИНИЙ ПРОФАЙЛ";
-    let isAdmin = false;
+    let citizen = null;
 
     if (session) {
       const user = session.user;
 
       if (user.app_metadata?.role === "admin") {
         isAuthenticated = true;
-        isAdmin = true;
         displayName = "АДМИН";
       } else {
-        const { data: citizen, error: citizenError } = await supabaseClient
+        const { data, error: citizenError } = await supabaseClient
           .from("citizens")
-          .select("status, surname, name")
+          .select("status, surname, name, avatar_url")
           .eq("id", user.id)
           .maybeSingle();
 
         if (citizenError) throw citizenError;
+
+        citizen = data;
 
         if (citizen?.status === "approved") {
           isAuthenticated = true;
@@ -53,16 +51,27 @@ document.addEventListener("DOMContentLoaded", async () => {
       accountLink.textContent = isAuthenticated ? "МИНИЙ БҮРТГЭЛ" : "НЭВТРЭХ";
     }
 
-    if (profileLink) {
-      profileLink.style.display = isAuthenticated ? "flex" : "none";
-      profileLink.href = isAdmin ? "account.html" : "account.html#profile";
-    }
+    profileLink.style.display = isAuthenticated ? "flex" : "none";
+
+    profileLink.href =
+      session?.user?.app_metadata?.role === "admin"
+        ? "account.html"
+        : "account.html#profile";
 
     if (profileName && isAuthenticated) {
       profileName.textContent = displayName;
     }
+
+    if (profileAvatar && isAuthenticated) {
+      profileAvatar.src = citizen?.avatar_url || "images/default-avatar.svg";
+    }
   } catch (error) {
     console.error("Navigation error:", error);
-    hideProtectedNavigation();
+
+    profileLink.style.display = "none";
+
+    protectedLinks.forEach((link) => {
+      link.style.display = "none";
+    });
   }
 });

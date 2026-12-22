@@ -32,7 +32,7 @@
         <img
           id="profileAvatar"
           class="profile-avatar"
-          src="images/default-avatar.png"
+          src="images/default-avatar.svg"
           alt="Профайл зураг"
         />
 
@@ -335,6 +335,7 @@
 
           let isAuthenticated = false;
           let displayName = "МИНИЙ ПРОФАЙЛ";
+          let citizen = null;
 
           if (session) {
             const user = session.user;
@@ -343,12 +344,16 @@
               isAuthenticated = true;
               displayName = "АДМИН";
             } else {
-              const { data: citizen, error: citizenError } =
+              const { data: citizenData, error: citizenError } =
                 await supabaseClient
                   .from("citizens")
                   .select("status, surname, name, avatar_url")
                   .eq("id", user.id)
                   .maybeSingle();
+
+              if (citizenError) throw citizenError;
+
+              citizen = citizenData;
 
               if (citizenError) throw citizenError;
 

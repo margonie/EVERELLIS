@@ -22,9 +22,37 @@
 
   <body class="titmiin-page auth-checking">
     <header class="header">
-      <div class="logo">
-        <a href="index.html">REGNUM EVERELLIS</a>
-      </div>
+      <!-- PROFILE -->
+      <a
+        href="account.html#profile"
+        class="profile-link"
+        id="profileNavLink"
+        style="display: none"
+      >
+        <img
+          id="profileAvatar"
+          class="profile-avatar"
+          src="images/default-avatar.svg"
+          alt="Профайл зураг"
+        />
+        <span id="profileDisplayName">МИНИЙ ПРОФАЙЛ</span>
+      </a>
+      <a href="index.html" class="council-brand">
+        <span class="council-brand-symbol">♛</span>
+        <span>
+          <strong>REGNUM EVERELLIS</strong>
+          <small>DE VALMONT</small>
+        </span>
+      </a>
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Цэс нээх"
+        aria-expanded="false"
+        onclick="toggleMenu()"
+      >
+        ☰
+      </button>
 
       <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
@@ -34,7 +62,7 @@
         <a href="deed-shuuh.html" class="protected-link">ДЭЭД ШҮҮХ</a>
       </nav>
     </header>
-    <main>
+    <main class="council-main">
       <!-- HERO -->
 
       <section class="tm-hero">
