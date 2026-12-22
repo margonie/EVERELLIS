@@ -4572,3 +4572,75 @@ function previewProfileAvatar(event) {
 
   document.getElementById("avatarFileName").textContent = file.name;
 }
+window.uploadProfileAvatar = async function () {
+  const input = document.getElementById("avatarInput");
+  const file = input?.files?.[0];
+
+  if (!file) {
+    showNotification("Эхлээд зураг сонгоно уу.", "error");
+    return;
+  }
+
+  const allowedExtensions = ["jpg", "jpeg", "png", "webp"];
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if (!allowedExtensions.includes(extension)) {
+    showNotification("JPG, JPEG, PNG эсвэл WEBP зураг сонгоно уу.", "error");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    showNotification("Зургийн хэмжээ 5MB-аас хэтэрч болохгүй.", "error");
+    return;
+  }
+
+  try {
+    const {
+      data: { user },
+      error: authError,
+    } = await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+    if (!user) throw new Error("Та эхлээд нэвтэрнэ үү.");
+
+    const filePath = `${user.id}/${Date.now()}.${extension}`;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("citizen-avatars")
+      .upload(filePath, file, {
+        cacheControl: "3600",
+        upsert: false,
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data: publicData } = supabaseClient.storage
+      .from("citizen-avatars")
+      .getPublicUrl(filePath);
+
+    const avatarUrl = publicData.publicUrl;
+
+    const { error: updateError } = await supabaseClient
+      .from("citizens")
+      .update({ avatar_url: avatarUrl })
+      .eq("id", user.id);
+
+    if (updateError) throw updateError;
+
+    const preview = document.getElementById("accountAvatarPreview");
+    if (preview) preview.src = avatarUrl;
+
+    const headerAvatar = document.getElementById("profileAvatar");
+    if (headerAvatar) headerAvatar.src = avatarUrl;
+
+    input.value = "";
+
+    showNotification("Профайл зураг амжилттай хадгалагдлаа.", "success");
+  } catch (error) {
+    console.error("Avatar upload error:", error);
+    showNotification(
+      "Зураг хадгалахад алдаа гарлаа: " + error.message,
+      "error",
+    );
+  }
+};
