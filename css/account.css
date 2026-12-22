@@ -1075,3 +1075,61 @@ footer span {
   font-weight: bold;
   margin: 15px 0;
 }
+.owned-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.owned-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 768px) {
+  .owned-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .owned-card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.586 / 1;
+    overflow: hidden;
+  }
+
+  .owned-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .owned-card-owner {
+    position: absolute;
+    left: 7%;
+    bottom: 9%;
+    max-width: 86%;
+    white-space: nowrap;
+  }
+
+  .owner-name {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .owned-card-owner strong {
+    font-size: clamp(10px, 3vw, 15px);
+  }
+
+  .owned-card-owner small {
+    font-size: 10px;
+  }
+}

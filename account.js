@@ -3874,42 +3874,76 @@ async function loadMyCards() {
         name: "Mansion d'Or",
         image: "/images/cards/mansion-dor.webp.jpg",
       },
+
       "atelier-royal": {
         name: "L'ATELIER ROYAL",
         image: "/images/cards/atelier-royal.webp.jpg",
       },
+
       dorleane: {
         name: "D'Orleane",
         image: "/images/cards/dorleane.webp.jpg",
       },
+
       "corounne-everellis": {
         name: "Corounne Everellis",
         customImage: true,
       },
     };
 
-    container.innerHTML = cards
-      .map((card) => {
+    const cardHTML = await Promise.all(
+      cards.map(async (card) => {
         const details = cardDetails[card.card_type];
+
         if (!details) return "";
 
+        let imageUrl = details.image;
+
+        // Corounne Everellis-ийн хувийн зургийг татах
+        if (details.customImage && card.image_path) {
+          const { data, error } = await supabaseClient.storage
+            .from("citizen-card-designs")
+            .createSignedUrl(card.image_path, 3600);
+
+          if (error) {
+            console.error("Card image error:", error);
+            imageUrl = "";
+          } else {
+            imageUrl = data.signedUrl;
+          }
+        }
+
         return `
-    <div class="owned-card">
-      <div class="owned-card-image">
-        <img src="${details.image}" alt="${details.name}">
-        <div class="owned-card-owner">
-          <strong>${escapeHTML(currentUser.surname)}</strong>
-          <strong>${escapeHTML(currentUser.name)}</strong>
-          <small>${escapeHTML(currentUser.account_number)}</small>
-        </div>
-      </div>
-      <h4>${escapeHTML(details.name)}</h4>
-    </div>
-  `;
-      })
-      .join("");
+          <div class="owned-card">
+            <div class="owned-card-image">
+
+              ${
+                imageUrl
+                  ? `<img src="${imageUrl}" alt="${escapeHTML(details.name)}">`
+                  : `<div class="card-image-error">Зураг ачаалсангүй</div>`
+              }
+
+              <div class="owned-card-owner">
+                <div class="owner-name">
+                  <strong>${escapeHTML(currentUser.surname || "")}</strong>
+                  <strong>${escapeHTML(currentUser.name || "")}</strong>
+                </div>
+
+                <small>${escapeHTML(currentUser.account_number || "")}</small>
+              </div>
+
+            </div>
+
+            <h4>${escapeHTML(details.name)}</h4>
+          </div>
+        `;
+      }),
+    );
+
+    container.innerHTML = cardHTML.join("");
   } catch (error) {
     console.error("Load cards error:", error);
+
     container.innerHTML =
       '<p class="description">Карт ачаалахад алдаа гарлаа.</p>';
   }
