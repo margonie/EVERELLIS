@@ -1893,7 +1893,16 @@ async function adminEdit(id) {
   const { data: authData, error: authError } =
     await supabaseClient.auth.getUser();
 
-  if (authError || authData.user?.app_metadata?.role !== "admin") {
+  const user = authData?.user;
+
+  console.log("ADMIN EDIT CHECK:", {
+    user,
+    app_metadata: user?.app_metadata,
+    role: user?.app_metadata?.role,
+    error: authError,
+  });
+
+  if (authError || !user || user.app_metadata?.role !== "admin") {
     alert("Админ эрх шаардлагатай.");
     return;
   }
