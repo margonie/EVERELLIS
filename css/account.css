@@ -872,22 +872,26 @@ footer span {
   bottom: 9%;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  align-items: flex-start;
+  gap: 3px;
   z-index: 2;
 }
 
 .owned-card-owner strong {
-  font-size: 22px;
+  display: inline-block;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  line-height: 1.2;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .owned-card-owner small {
-  font-size: 15px;
-  letter-spacing: 2px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-top: 2px;
 }
-
 .owned-card h4,
 .card-option h4 {
   color: var(--account-gold-light);
