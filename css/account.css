@@ -1219,3 +1219,16 @@ footer span {
     font-size: 8px;
   }
 }
+.counterparty-info {
+  display: block;
+  color: #c9a45e;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.transaction-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}

@@ -2430,7 +2430,6 @@ async function renderMyStatement(citizen) {
   `;
 
   try {
-    // Supabase-ээс тухайн иргэний гүйлгээг авах
     const { data: transactions, error } = await supabaseClient
       .from("transactions")
       .select("*")
@@ -2442,9 +2441,7 @@ async function renderMyStatement(citizen) {
     if (!transactions || transactions.length === 0) {
       statementBox.innerHTML = `
         <h2 class="gold-text">МИНИЙ ДАНСНЫ ХУУЛГА</h2>
-        <p class="description">
-          Одоогоор гүйлгээ бүртгэгдээгүй байна.
-        </p>
+        <p class="description">Одоогоор гүйлгээ бүртгэгдээгүй байна.</p>
       `;
       return;
     }
@@ -2453,13 +2450,26 @@ async function renderMyStatement(citizen) {
       .map((t) => {
         const isExpense = t.type === "expense";
         const sign = isExpense ? "-" : "+";
-
         const date = new Date(t.created_at).toLocaleString("mn-MN");
 
         return `
         <div class="transaction-item">
-          <div>
-            <strong>${escapeHTML(t.description)}</strong>
+          <div class="transaction-info">
+            <strong>${escapeHTML(t.description || "Гүйлгээ")}</strong>
+
+            ${
+              t.counterparty_account
+                ? `
+                  <small class="counterparty-info">
+                    Харилцсан данс: ${escapeHTML(t.counterparty_account)}
+                  </small>
+                  <small class="counterparty-info">
+                    Эзэмшигч: ${escapeHTML(t.counterparty_name || "Нэргүй")}
+                  </small>
+                `
+                : ""
+            }
+
             <small>${date}</small>
           </div>
 
@@ -2480,9 +2490,7 @@ async function renderMyStatement(citizen) {
 
     statementBox.innerHTML = `
       <h2 class="gold-text">МИНИЙ ДАНСНЫ ХУУЛГА</h2>
-      <p class="description">
-        Гүйлгээний мэдээлэл авахад алдаа гарлаа.
-      </p>
+      <p class="description">Гүйлгээний мэдээлэл авахад алдаа гарлаа.</p>
     `;
   }
 }
@@ -3603,9 +3611,25 @@ async function transferFunds(event) {
     return;
   }
 
+  const { data: recipient, error: recipientError } = await supabaseClient
+    .from("citizen_archive")
+    .select("surname, name, account_number")
+    .eq("account_number", accountNumber)
+    .maybeSingle();
+
+  if (recipientError) throw recipientError;
+
+  if (!recipient) {
+    showNotification("Ийм данс олдсонгүй.", "error");
+    return;
+  }
+
+  const recipientName =
+    `${recipient.surname || ""} ${recipient.name || ""}`.trim();
+
   if (
     !confirm(
-      `${amount.toLocaleString("en-US")} VD-г ${accountNumber} данс руу шилжүүлэх үү?`,
+      `${recipientName}\nДанс: ${accountNumber}\n\n${amount.toLocaleString("en-US")} VD шилжүүлэх үү?`,
     )
   ) {
     return;
