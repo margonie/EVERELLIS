@@ -52,37 +52,49 @@
 
       /* DOLLAR RAIN */
 
+      /* DOLLAR RAIN */
+
       .floating-stars {
         position: fixed;
         inset: 0;
+        width: 100%;
+        height: 100%;
         pointer-events: none;
         overflow: hidden;
-        z-index: 20;
+        z-index: 999;
       }
 
       .star {
         position: absolute;
-        top: -35px;
+        top: -40px;
         color: #b6d09b;
         opacity: 0;
         font-family: Georgia, serif;
-        text-shadow: 0 0 10px #b6d09b88;
+        font-weight: 600;
+        text-shadow:
+          0 0 5px #b6d09b,
+          0 0 12px #9fbd91,
+          0 0 22px #9fbd9166;
         animation: dollarFall linear infinite;
+        will-change: transform, opacity;
       }
 
       @keyframes dollarFall {
         0% {
-          transform: translateY(-10px) rotate(0deg);
+          transform: translate3d(0, -40px, 0) rotate(0deg);
           opacity: 0;
         }
-        15% {
-          opacity: 0.8;
+
+        10% {
+          opacity: 0.85;
         }
+
         85% {
-          opacity: 0.7;
+          opacity: 0.75;
         }
+
         100% {
-          transform: translateY(110vh) rotate(360deg);
+          transform: translate3d(35px, 110vh, 0) rotate(360deg);
           opacity: 0;
         }
       }
@@ -808,6 +820,37 @@
           scroll-behavior: auto !important;
         }
       }
+      .floating-stars {
+        position: fixed !important;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 99999;
+      }
+
+      .floating-stars .star {
+        position: absolute;
+        top: -40px;
+        color: #b6d09b;
+        text-shadow: 0 0 12px #b6d09b;
+        animation-name: dollarFall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+
+      @keyframes dollarFall {
+        from {
+          transform: translateY(-40px) rotate(0deg);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        to {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
@@ -1122,18 +1165,20 @@
 
       const starsContainer = document.querySelector(".floating-stars");
 
-      for (let i = 0; i < 35; i++) {
-        const dollar = document.createElement("span");
+      if (starsContainer) {
+        for (let i = 0; i < 45; i++) {
+          const dollar = document.createElement("span");
 
-        dollar.className = "star";
-        dollar.textContent = "$";
+          dollar.className = "star";
+          dollar.textContent = "$";
 
-        dollar.style.left = Math.random() * 100 + "%";
-        dollar.style.animationDuration = 9 + Math.random() * 12 + "s";
-        dollar.style.animationDelay = Math.random() * 12 + "s";
-        dollar.style.fontSize = 12 + Math.random() * 14 + "px";
+          dollar.style.left = Math.random() * 100 + "vw";
+          dollar.style.animationDuration = 7 + Math.random() * 10 + "s";
+          dollar.style.animationDelay = -Math.random() * 15 + "s";
+          dollar.style.fontSize = 12 + Math.random() * 17 + "px";
 
-        starsContainer.appendChild(dollar);
+          starsContainer.appendChild(dollar);
+        }
       }
 
       // MOBILE MENU
@@ -1273,7 +1318,6 @@
         );
       }
 
-      loadCityPageContent();
       // Хотын мэдээллийг Supabase-ээс ачаалах
       const supabaseClient = window.supabaseClient;
 
@@ -1324,6 +1368,32 @@
             link.style.display = "none";
           });
         }
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const container = document.querySelector(".floating-stars");
+
+        if (!container) {
+          console.error("Dollar container олдсонгүй!");
+          return;
+        }
+
+        for (let i = 0; i < 50; i++) {
+          const dollar = document.createElement("span");
+
+          dollar.textContent = "$";
+          dollar.className = "star";
+
+          dollar.style.left = Math.random() * 100 + "vw";
+          dollar.style.animationDuration = 5 + Math.random() * 7 + "s";
+          dollar.style.animationDelay = Math.random() * 5 + "s";
+          dollar.style.fontSize = 14 + Math.random() * 18 + "px";
+
+          container.appendChild(dollar);
+        }
+
+        console.log("Dollar rain started!");
       });
     </script>
   </body>

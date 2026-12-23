@@ -9541,3 +9541,97 @@ body.crown-page footer {
   width: 100%;
   z-index: 1000;
 }
+/* =====================================
+   ROYAL ATLAS — CITY COLORS
+===================================== */
+
+/* ELDORIA — BLUE (EAST) */
+.atlas-region.north {
+  color: #70baff;
+}
+
+.atlas-region.north path:first-child {
+  fill: rgba(55, 145, 230, 0.22);
+  stroke: #70baff;
+}
+
+.atlas-region.north .region-texture {
+  fill: rgba(55, 145, 230, 0.1);
+}
+
+.atlas-region.north .map-city-name,
+.atlas-region.north .map-city-sub,
+.atlas-region.north .map-city-star {
+  fill: #8bcaff;
+}
+
+/* VAELTHERA — GREEN (WEST) */
+.atlas-region.east {
+  color: #83d69a;
+}
+
+.atlas-region.east path:first-child {
+  fill: rgba(65, 170, 105, 0.22);
+  stroke: #83d69a;
+}
+
+.atlas-region.east .region-texture {
+  fill: rgba(65, 170, 105, 0.1);
+}
+
+.atlas-region.east .map-city-name,
+.atlas-region.east .map-city-sub,
+.atlas-region.east .map-city-star {
+  fill: #9be6ad;
+}
+
+/* AUREVAYNE — PINK (NORTH) */
+.atlas-region.west {
+  color: #e5a0d8;
+}
+
+.atlas-region.west path:first-child {
+  fill: rgba(195, 105, 180, 0.22);
+  stroke: #e5a0d8;
+}
+
+.atlas-region.west .region-texture {
+  fill: rgba(195, 105, 180, 0.1);
+}
+
+.atlas-region.west .map-city-name,
+.atlas-region.west .map-city-sub,
+.atlas-region.west .map-city-star {
+  fill: #f0b5e5;
+}
+
+/* CITY HOVER EFFECT */
+.atlas-region path:first-child {
+  transition:
+    fill 0.3s ease,
+    stroke 0.3s ease,
+    filter 0.3s ease;
+}
+
+.atlas-region:hover path:first-child {
+  filter: brightness(1.4);
+}
+/* SOLMERIA — GOLD / YELLOW (SOUTH) */
+.atlas-region.south {
+  color: #f2cf72;
+}
+
+.atlas-region.south path:first-child {
+  fill: rgba(220, 175, 55, 0.22);
+  stroke: #f2cf72;
+}
+
+.atlas-region.south .region-texture {
+  fill: rgba(220, 175, 55, 0.1);
+}
+
+.atlas-region.south .map-city-name,
+.atlas-region.south .map-city-sub,
+.atlas-region.south .map-city-star {
+  fill: #ffe19a;
+}

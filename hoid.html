@@ -23,12 +23,16 @@
       }
 
       :root {
-        --green: #9fbd91;
-        --light: #d8e8c9;
-        --deep: #0b110d;
-        --panel: #151e17;
-        --border: #526b4c;
-        --muted: #aebba7;
+        --green: #82b9e8;
+        --light: #d6eaff;
+        --deep: #080f1c;
+        --panel: #111d30;
+        --border: #38577b;
+        --muted: #a9bfd8;
+
+        --blue: #82b9e8;
+        --ice: #d6eaff;
+        --navy: #080f1c;
       }
 
       body {
@@ -875,6 +879,344 @@
         .hero {
           min-height: 560px;
         }
+      }
+      /* =====================================
+   ELDORIA — BLUE ROYAL THEME
+===================================== */
+
+      body {
+        background: #080f1c;
+        color: #e0eaf7;
+      }
+
+      /* HEADER */
+
+      header {
+        background: #080f1c;
+        border-bottom-color: #38577b;
+      }
+
+      .logo {
+        color: #82b9e8;
+      }
+
+      nav a {
+        color: #b9cce2;
+      }
+
+      nav a:hover {
+        color: #e0f2ff;
+      }
+
+      /* HERO */
+
+      .hero {
+        background: radial-gradient(
+          ellipse at center,
+          #294d78 0%,
+          #172f50 40%,
+          #080f1c 78%
+        );
+      }
+
+      .hero:before,
+      .hero:after {
+        border-color: #82b9e822;
+      }
+
+      .hero-label,
+      .hero-symbol,
+      .hero-subtitle {
+        color: #a9d4ff;
+      }
+
+      .hero-symbol {
+        text-shadow: 0 0 35px #82b9e888;
+      }
+
+      h1 {
+        background: linear-gradient(
+          110deg,
+          #5c91c7,
+          #e0f2ff,
+          #82b9e8,
+          #f0f8ff,
+          #5c91c7
+        );
+        background-size: 250% auto;
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+      }
+
+      .line,
+      .section-line {
+        background: #82b9e8;
+      }
+
+      /* CONTENT */
+
+      section {
+        border-bottom-color: #263e5c;
+      }
+
+      .heading small {
+        color: #82b9e8;
+      }
+
+      h2 {
+        color: #c5e2ff;
+      }
+
+      p {
+        color: #b9c9dc;
+      }
+
+      /* INTRO */
+
+      .quote {
+        border-left-color: #82b9e8;
+        color: #d6eaff;
+        background: linear-gradient(90deg, #82b9e812, transparent);
+      }
+
+      .intro-card {
+        border-color: #38577b;
+        background: radial-gradient(circle, #29466c, #111d30);
+      }
+
+      .intro-card span,
+      .intro-card strong {
+        color: #c5e2ff;
+      }
+
+      /* HISTORY */
+
+      .history-box {
+        background: #111d30;
+        border-color: #38577b;
+      }
+
+      /* GOVERNMENT */
+
+      .government-banner {
+        border-color: #648bb5;
+        background:
+          radial-gradient(ellipse at top right, #477bb655, transparent 60%),
+          linear-gradient(135deg, #1a3556, #0d1829);
+      }
+
+      .government-banner:after {
+        color: #c7e0ff08;
+      }
+
+      .government-label {
+        color: #a9d4ff;
+      }
+
+      .government-banner h3 {
+        color: #d6eaff;
+      }
+
+      .gov-card {
+        background: #14243a;
+        border-color: #38577b;
+      }
+
+      .gov-card:hover {
+        border-color: #b8ddff;
+      }
+
+      .gov-card .number {
+        color: #82b9e8;
+      }
+
+      .gov-card h3 {
+        color: #c5e2ff;
+      }
+
+      .gov-note {
+        background: #82b9e810;
+        border-left-color: #82b9e8;
+        color: #c5d9ee;
+      }
+
+      /* RIGHTS */
+
+      .right-card {
+        background: #111d30;
+        border-bottom-color: #82b9e8;
+      }
+
+      .right-card span {
+        color: #a9d4ff;
+      }
+
+      .right-card h3 {
+        color: #d6eaff;
+      }
+
+      /* ECONOMY */
+
+      .card {
+        border-color: #38577b;
+        background: linear-gradient(135deg, #1a304d, #101b2c);
+      }
+
+      .card:hover {
+        border-color: #b8ddff;
+      }
+
+      .card .icon {
+        color: #a9d4ff;
+      }
+
+      .card h3 {
+        color: #c5e2ff;
+      }
+
+      /* MAP */
+
+      .map-frame {
+        border-color: #648bb5;
+        background: #101b2c;
+      }
+
+      .map-title {
+        color: #a9d4ff;
+      }
+
+      .city-map {
+        border-color: #648bb5;
+        background: radial-gradient(
+          ellipse at 50% 50%,
+          #426b91 0%,
+          #294d70 48%,
+          #142a43 100%
+        );
+      }
+
+      .city-map:before {
+        background-image:
+          linear-gradient(#dceeff 1px, transparent 1px),
+          linear-gradient(90deg, #dceeff 1px, transparent 1px);
+      }
+
+      .park {
+        background: #82b9e835;
+        border-color: #b5d9ff55;
+      }
+
+      .road {
+        background: #d5e4f5;
+      }
+
+      .river {
+        background: #78b5dc88;
+        border-top-color: #b5e0ff;
+        border-bottom-color: #b5e0ff;
+      }
+
+      .place {
+        border-color: #82b9e8;
+        background: #101e32ed;
+        color: #e1efff;
+      }
+
+      .place:hover {
+        background: #294d70;
+      }
+
+      .place .place-icon {
+        color: #c5e2ff;
+      }
+
+      .place small {
+        color: #b9d0e8;
+      }
+
+      .place.main {
+        border-color: #d6eaff;
+        background: #29466c;
+        box-shadow: 0 0 28px #82b9e855;
+      }
+
+      .map-legend {
+        color: #c9d9eb;
+      }
+
+      .green-dot {
+        background: #82b9e8;
+      }
+
+      .white-dot {
+        background: #e8f3ff;
+      }
+
+      .blue-dot {
+        background: #78b5dc;
+      }
+
+      .map-note {
+        color: #9eb6d2;
+      }
+
+      .location-item {
+        border-left-color: #82b9e8;
+        background: #111d30;
+      }
+
+      .location-item strong {
+        color: #d6eaff;
+      }
+
+      .location-item span {
+        color: #a9bfd8;
+      }
+
+      /* SYMBOL */
+
+      .symbol-box {
+        border-color: #38577b;
+        background: radial-gradient(circle, #29466c, #111d30 70%);
+      }
+
+      .symbol-box .tree {
+        color: #a9d4ff;
+      }
+
+      .symbol-box h3 {
+        color: #d6eaff;
+      }
+
+      .motto {
+        color: #a9d4ff;
+      }
+
+      /* BUTTON */
+
+      .back {
+        border-color: #82b9e8;
+        color: #c5e2ff;
+      }
+
+      .back:hover {
+        background: #82b9e8;
+        color: #080f1c;
+      }
+
+      /* FOOTER */
+
+      footer {
+        border-top-color: #263e5c;
+        color: #82b9e8;
+      }
+
+      /* FALLING DECORATION */
+
+      .star {
+        color: #a9d4ff;
+        text-shadow: 0 0 10px #82b9e888;
       }
     </style>
     <style>
