@@ -50,19 +50,15 @@ async function renderArchive() {
       return;
     }
 
-    // Архивт харагдаж буй иргэдийн ID
     const citizenIds = filtered.map((c) => c.id);
 
-    // Эдгээр иргэдийн бүх картыг татах
     const { data: cards, error: cardError } = await supabaseClient
       .from("citizen_cards")
       .select("*")
       .in("citizen_id", citizenIds)
       .order("created_at", { ascending: false });
 
-    if (cardError) {
-      console.error("Archive cards loading error:", cardError);
-    }
+    if (cardError) throw cardError;
 
     const cardDetails = {
       "mansion-dor": {
@@ -84,23 +80,22 @@ async function renderArchive() {
         name: "Corounne Everellis",
         customImage: true,
       },
+
+      "custom-royal-card": {
+        customImage: true,
+      },
     };
 
-    // Иргэн бүрийн картыг бүлэглэх
     const cardsByCitizen = {};
 
     for (const card of cards || []) {
-      if (!cardsByCitizen[card.citizen_id]) {
-        cardsByCitizen[card.citizen_id] = [];
-      }
-
       const details = cardDetails[card.card_type];
 
       if (!details) continue;
 
       let imageUrl = details.image || "";
 
-      // Corounne Everellis-ийн хувийн зургийг татах
+      // Custom зурагтай картуудын зургийг Storage-оос авах
       if (details.customImage && card.image_path) {
         const { data, error } = await supabaseClient.storage
           .from("citizen-card-designs")
@@ -113,13 +108,19 @@ async function renderArchive() {
         }
       }
 
+      if (!cardsByCitizen[card.citizen_id]) {
+        cardsByCitizen[card.citizen_id] = [];
+      }
+
       cardsByCitizen[card.citizen_id].push({
-        name: details.name,
+        name:
+          card.card_type === "custom-royal-card"
+            ? card.custom_name || "Custom Royal Card"
+            : details.name,
         image: imageUrl,
       });
     }
 
-    // Архивын иргэдийг харуулах
     list.innerHTML = filtered
       .map((c) => {
         const citizenCards = cardsByCitizen[c.id] || [];
@@ -129,26 +130,26 @@ async function renderArchive() {
             ? citizenCards
                 .map(
                   (card) => `
-                   <div class="archive-owned-card">
-  <div class="archive-card-image">
-    ${
-      card.image
-        ? `<img src="${escapeHTML(card.image)}" alt="${escapeHTML(card.name)}">`
-        : `<div class="archive-card-no-image">Зураг ачаалсангүй</div>`
-    }
+                    <div class="archive-owned-card">
+                      <div class="archive-card-image">
+                        ${
+                          card.image
+                            ? `<img src="${escapeHTML(card.image)}" alt="${escapeHTML(card.name)}">`
+                            : `<div class="archive-card-no-image">Зураг ачаалсангүй</div>`
+                        }
 
-    <div class="archive-card-owner">
-      <div class="owner-name">
-        <strong>${escapeHTML(c.surname || "")}</strong>
-        <strong>${escapeHTML(c.name || "")}</strong>
-      </div>
+                        <div class="archive-card-owner">
+                          <div class="owner-name">
+                            <strong>${escapeHTML(c.surname || "")}</strong>
+                            <strong>${escapeHTML(c.name || "")}</strong>
+                          </div>
 
-      <small>${escapeHTML(c.account_number || "")}</small>
-    </div>
-  </div>
+                          <small>${escapeHTML(c.account_number || "")}</small>
+                        </div>
+                      </div>
 
-  <h5>${escapeHTML(card.name)}</h5>
-</div>
+                      <h5>${escapeHTML(card.name)}</h5>
+                    </div>
                   `,
                 )
                 .join("")
@@ -183,9 +184,6 @@ async function renderArchive() {
 
     if (count) count.textContent = "";
   }
-}
-function saveCitizens(data) {
-  localStorage.setItem("everellisCitizens", JSON.stringify(data));
 }
 
 let currentUser = null;
