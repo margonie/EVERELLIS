@@ -335,39 +335,115 @@
 
                 <button onclick="openCorounneDesigner()">Загвар үүсгэх</button>
               </div>
-            </div>
-            <div id="corounneDesigner" class="corounne-modal hidden">
-              <div class="corounne-modal-content">
-                <h3 class="gold-text">COROUNNE EVERELLIS</h3>
-                <p>Өөрийн хүссэн зургаар картаа загварчлаарай.</p>
-
-                <label for="corounneImage">Картын зураг сонгох</label>
-                <input
-                  type="file"
-                  id="corounneImage"
-                  accept="image/jpeg,image/png,image/webp"
-                  onchange="previewCorounneCard(event)"
-                />
-
-                <div id="corounnePreview" class="corounne-preview">
-                  <div class="corounne-owner">
-                    <div class="owner-name">
-                      <strong id="corounneSurname"></strong>
-                      <strong id="corounneName"></strong>
-                    </div>
-                    <small id="corounneAccount"></small>
+              <!-- CUSTOM ROYAL CARD -->
+              <div class="card-option">
+                <div class="card-preview">
+                  <div class="corounne-placeholder">
+                    <span>YOUR DESIGN</span>
+                    <strong>CUSTOM ROYAL</strong>
+                    <small>CREATE YOUR OWN CARD</small>
                   </div>
                 </div>
 
-                <p class="corounne-price">Үнэ: 100 VD</p>
+                <h4>Custom Royal Card</h4>
+                <p>1000 VD</p>
 
-                <button onclick="confirmCorounnePurchase()">
-                  100 VD төлж захиалах
+                <button onclick="openCustomRoyalDesigner()">
+                  Загвар үүсгэх
                 </button>
+              </div>
+              <div id="corounneDesigner" class="corounne-modal hidden">
+                <div class="corounne-modal-content">
+                  <h3 class="gold-text">COROUNNE EVERELLIS</h3>
+                  <p>Өөрийн хүссэн зургаар картаа загварчлаарай.</p>
 
-                <button class="cancel-btn" onclick="closeCorounneDesigner()">
-                  Болих
-                </button>
+                  <label for="corounneImage">Картын зураг сонгох</label>
+                  <input
+                    type="file"
+                    id="corounneImage"
+                    accept="image/jpeg,image/png,image/webp"
+                    onchange="previewCorounneCard(event)"
+                  />
+
+                  <div id="corounnePreview" class="corounne-preview">
+                    <div class="corounne-owner">
+                      <div class="owner-name">
+                        <strong id="corounneSurname"></strong>
+                        <strong id="corounneName"></strong>
+                      </div>
+                      <small id="corounneAccount"></small>
+                    </div>
+                  </div>
+
+                  <p class="corounne-price">Үнэ: 100 VD</p>
+
+                  <button onclick="confirmCorounnePurchase()">
+                    100 VD төлж захиалах
+                  </button>
+
+                  <button class="cancel-btn" onclick="closeCorounneDesigner()">
+                    Болих
+                  </button>
+                </div>
+              </div>
+              <div>
+                <div>
+                  <!-- CUSTOM ROYAL CARD DESIGNER -->
+                  <div id="customRoyalDesigner" class="corounne-modal hidden">
+                    <div class="corounne-modal-content">
+                      <h3 class="gold-text">CUSTOM ROYAL CARD</h3>
+
+                      <p>
+                        Өөрийн нэр болон зургаар цорын ганц хувийн картаа
+                        бүтээгээрэй.
+                      </p>
+
+                      <label for="customRoyalName"> Картын нэр </label>
+
+                      <input
+                        type="text"
+                        id="customRoyalName"
+                        maxlength="40"
+                        placeholder="Жишээ: Royal Legacy"
+                      />
+
+                      <label for="customRoyalImage">
+                        Картын зураг сонгох
+                      </label>
+
+                      <input
+                        type="file"
+                        id="customRoyalImage"
+                        accept="image/jpeg,image/png,image/webp"
+                        onchange="previewCustomRoyalCard(event)"
+                      />
+
+                      <div id="customRoyalPreview" class="corounne-preview">
+                        <div class="corounne-owner">
+                          <div class="owner-name">
+                            <strong id="customRoyalSurname"></strong>
+                            <strong id="customRoyalCitizenName"></strong>
+                          </div>
+
+                          <small id="customRoyalAccount"></small>
+                        </div>
+                      </div>
+
+                      <p class="corounne-price">Үнэ: 1000 VD</p>
+
+                      <button onclick="confirmCustomRoyalPurchase()">
+                        1000 VD төлж захиалах
+                      </button>
+
+                      <button
+                        class="cancel-btn"
+                        onclick="closeCustomRoyalDesigner()"
+                      >
+                        Болих
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

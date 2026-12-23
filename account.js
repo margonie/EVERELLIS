@@ -4173,6 +4173,10 @@ async function loadMyCards() {
         name: "Corounne Everellis",
         customImage: true,
       },
+
+      "custom-royal-card": {
+        customImage: true,
+      },
     };
 
     const cardHTML = await Promise.all(
@@ -4181,9 +4185,14 @@ async function loadMyCards() {
 
         if (!details) return "";
 
-        let imageUrl = details.image;
+        const cardName =
+          card.card_type === "custom-royal-card"
+            ? card.custom_name || "Custom Royal Card"
+            : details.name;
 
-        // Corounne Everellis-ийн хувийн зургийг татах
+        let imageUrl = details.image || "";
+
+        // Хувийн зургийг Storage-оос татах
         if (details.customImage && card.image_path) {
           const { data, error } = await supabaseClient.storage
             .from("citizen-card-designs")
@@ -4199,12 +4208,18 @@ async function loadMyCards() {
 
         return `
           <div class="owned-card">
+
             <div class="owned-card-image">
 
               ${
                 imageUrl
-                  ? `<img src="${imageUrl}" alt="${escapeHTML(details.name)}">`
-                  : `<div class="card-image-error">Зураг ачаалсангүй</div>`
+                  ? `<img
+                      src="${escapeHTML(imageUrl)}"
+                      alt="${escapeHTML(cardName)}"
+                    >`
+                  : `<div class="card-image-error">
+                      Зураг ачаалсангүй
+                    </div>`
               }
 
               <div class="owned-card-owner">
@@ -4213,18 +4228,22 @@ async function loadMyCards() {
                   <strong>${escapeHTML(currentUser.name || "")}</strong>
                 </div>
 
-                <small>${escapeHTML(currentUser.account_number || "")}</small>
+                <small>
+                  ${escapeHTML(currentUser.account_number || "")}
+                </small>
               </div>
 
             </div>
 
-            <h4>${escapeHTML(details.name)}</h4>
+            <h4>${escapeHTML(cardName)}</h4>
+
             <button
-  class="delete-card-btn"
-  onclick="deleteMyCard('${card.id}')"
->
-  Карт устгах
-</button>
+              class="delete-card-btn"
+              onclick="deleteMyCard('${card.id}')"
+            >
+              Карт устгах
+            </button>
+
           </div>
         `;
       }),
@@ -4238,7 +4257,6 @@ async function loadMyCards() {
       '<p class="description">Карт ачаалахад алдаа гарлаа.</p>';
   }
 }
-
 async function loadTransferCards() {
   const select = document.getElementById("transferCard");
 
@@ -4644,3 +4662,160 @@ window.uploadProfileAvatar = async function () {
     );
   }
 };
+let customRoyalImageFile = null;
+let customRoyalPreviewUrl = null;
+
+function openCustomRoyalDesigner() {
+  if (!currentUser) {
+    showNotification("Нэвтэрнэ үү.", "error");
+    return;
+  }
+
+  const modal = document.getElementById("customRoyalDesigner");
+
+  if (!modal) {
+    console.error("customRoyalDesigner modal олдсонгүй.");
+    return;
+  }
+
+  document.getElementById("customRoyalName").value = "";
+  document.getElementById("customRoyalImage").value = "";
+
+  customRoyalImageFile = null;
+
+  if (customRoyalPreviewUrl) {
+    URL.revokeObjectURL(customRoyalPreviewUrl);
+    customRoyalPreviewUrl = null;
+  }
+
+  document.getElementById("customRoyalPreview").style.backgroundImage = "";
+
+  document.getElementById("customRoyalSurname").textContent =
+    currentUser.surname || "";
+
+  document.getElementById("customRoyalCitizenName").textContent =
+    currentUser.name || "";
+
+  document.getElementById("customRoyalAccount").textContent =
+    currentUser.account_number || "";
+
+  modal.classList.remove("hidden");
+}
+
+function closeCustomRoyalDesigner() {
+  const modal = document.getElementById("customRoyalDesigner");
+
+  if (modal) modal.classList.add("hidden");
+
+  if (customRoyalPreviewUrl) {
+    URL.revokeObjectURL(customRoyalPreviewUrl);
+    customRoyalPreviewUrl = null;
+  }
+
+  customRoyalImageFile = null;
+}
+
+function previewCustomRoyalCard(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    showNotification("JPG, PNG эсвэл WEBP зураг сонгоно уу.", "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    showNotification("Зургийн хэмжээ 5MB-аас бага байх ёстой.", "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (customRoyalPreviewUrl) {
+    URL.revokeObjectURL(customRoyalPreviewUrl);
+  }
+
+  customRoyalImageFile = file;
+  customRoyalPreviewUrl = URL.createObjectURL(file);
+
+  document.getElementById("customRoyalPreview").style.backgroundImage =
+    `url("${customRoyalPreviewUrl}")`;
+}
+
+async function confirmCustomRoyalPurchase() {
+  if (!currentUser) {
+    showNotification("Нэвтэрнэ үү.", "error");
+    return;
+  }
+
+  const customName = document.getElementById("customRoyalName").value.trim();
+
+  if (!customName || customName.length > 40) {
+    showNotification("Картын нэрээ 1-40 тэмдэгтээр оруулна уу.", "error");
+    return;
+  }
+
+  if (!customRoyalImageFile) {
+    showNotification("Картын зургаа сонгоно уу.", "error");
+    return;
+  }
+
+  if (Number(currentUser.balance) < 1000) {
+    showNotification("Таны үлдэгдэл хүрэлцэхгүй байна.", "error");
+    return;
+  }
+
+  if (!confirm(`"${customName}" картыг 1000 VD-ээр захиалах уу?`)) {
+    return;
+  }
+
+  try {
+    const extension = customRoyalImageFile.name.split(".").pop().toLowerCase();
+
+    const filePath = `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("citizen-card-designs")
+      .upload(filePath, customRoyalImageFile, {
+        contentType: customRoyalImageFile.type,
+        upsert: false,
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data, error } = await supabaseClient.rpc(
+      "purchase_custom_royal_card",
+      {
+        p_custom_name: customName,
+        p_image_path: filePath,
+      },
+    );
+
+    if (error) {
+      await supabaseClient.storage
+        .from("citizen-card-designs")
+        .remove([filePath]);
+
+      throw error;
+    }
+
+    currentUser.balance = data.new_balance;
+
+    document.getElementById("myBalance").textContent =
+      Number(data.new_balance).toLocaleString("en-US") + " VD";
+
+    closeCustomRoyalDesigner();
+
+    showNotification("Custom Royal Card амжилттай захиалагдлаа!", "success");
+
+    await loadMyCards();
+    await renderMyStatement(currentUser);
+  } catch (error) {
+    console.error("Custom Royal Card purchase error:", error);
+
+    showNotification(error.message || "Карт захиалахад алдаа гарлаа.", "error");
+  }
+}
