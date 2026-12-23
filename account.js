@@ -4459,12 +4459,12 @@ async function confirmCorounnePurchase() {
     return;
   }
 
-  if (Number(currentUser.balance) < 100) {
+  if (Number(currentUser.balance) < 500) {
     showNotification("Таны үлдэгдэл хүрэлцэхгүй байна.", "error");
     return;
   }
 
-  if (!confirm("Corounne Everellis картыг 100 VD-ээр захиалах уу?")) {
+  if (!confirm("Corounne Everellis картыг 500 VD-ээр захиалах уу?")) {
     return;
   }
 
