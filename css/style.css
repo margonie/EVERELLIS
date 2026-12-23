@@ -6552,6 +6552,12 @@ img {
 
 .crown-page .header {
   z-index: 100;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
 /* HERO */
@@ -7485,8 +7491,11 @@ body.crown-page footer {
 }
 
 .titmiin-page .header {
-  position: relative;
-  z-index: 20;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
 /* HERO */
@@ -9524,4 +9533,11 @@ body.crown-page footer {
   border: 1px solid #c9a45e;
   background: #111722;
   box-shadow: 0 0 10px rgba(201, 164, 94, 0.2);
+}
+.court-page .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 }

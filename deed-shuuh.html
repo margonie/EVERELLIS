@@ -37,9 +37,24 @@
         />
         <span id="profileDisplayName">МИНИЙ ПРОФАЙЛ</span>
       </a>
-      <div class="logo">
-        <a href="index.html">REGNUM EVERELLIS</a>
-      </div>
+
+      <a href="index.html" class="council-brand">
+        <span class="council-brand-symbol">♛</span>
+        <span>
+          <strong>REGNUM EVERELLIS</strong>
+          <small>DE VALMONT</small>
+        </span>
+      </a>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Цэс нээх"
+        aria-expanded="false"
+        onclick="toggleMenu()"
+      >
+        ☰
+      </button>
 
       <nav id="navMenu">
         <a href="index.html">НҮҮР</a>
@@ -435,6 +450,7 @@
     <script src="js/supabase.js"></script>
     <script src="js/auth-guard.js"></script>
     <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
 
     <script>
       document.addEventListener("DOMContentLoaded", async () => {
