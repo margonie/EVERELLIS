@@ -977,6 +977,88 @@
           serif;
         color: #59482e;
       }
+      /* =====================================
+   AUREVAYNE MAP - RESPONSIVE DESIGN
+===================================== */
+
+      /* Газрын зургийн гаднах хэсэг */
+      .map-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: #b99a62 transparent;
+        border-radius: 12px;
+      }
+
+      /* Газрын зургийн үндсэн харьцаа */
+      .map-board {
+        position: relative;
+        width: 100%;
+        min-width: 850px;
+        aspect-ratio: 1200 / 850;
+        flex-shrink: 0;
+      }
+
+      /* Tablet */
+      @media (max-width: 900px) {
+        .map-board {
+          min-width: 850px;
+        }
+
+        .map-scroll {
+          border-radius: 10px;
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 600px) {
+        .map-scroll {
+          margin: 0;
+          padding-bottom: 8px;
+          border-radius: 8px;
+        }
+
+        .map-board {
+          min-width: 850px;
+          width: 850px;
+        }
+
+        .map-title {
+          font-size: 15px;
+        }
+
+        .map-compass {
+          transform: scale(0.85);
+          transform-origin: top right;
+        }
+
+        .bridge-label,
+        .river-label {
+          font-size: 9px;
+        }
+
+        .map-building h3 {
+          font-size: 9px;
+        }
+
+        .map-building p {
+          font-size: 8px;
+        }
+
+        .clan-house {
+          font-size: 8px;
+        }
+      }
+
+      /* Жижиг утас */
+      @media (max-width: 380px) {
+        .map-board {
+          min-width: 850px;
+        }
+      }
     </style>
     <style>
       body.auth-checking {
