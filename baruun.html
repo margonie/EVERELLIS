@@ -421,413 +421,561 @@
 
       /* CITY MAP */
 
-      .map-board {
-        position: relative;
+      /* =========================================
+   AUREVAYNE — ILLUSTRATED CITY MAP
+========================================= */
+
+      .map-scroll {
         width: 100%;
-        height: 620px;
-        margin: 35px auto 0;
-        overflow: hidden;
-        border: 1px solid #bd8eae;
-        background: radial-gradient(
-          ellipse at center,
-          #76526f 0%,
-          #50334e 35%,
-          #24192a 78%,
-          #17101b 100%
-        );
-        box-shadow: 0 0 45px #e8a9c522;
+        overflow-x: auto;
+        padding: 12px 0 24px;
+        scrollbar-color: #b99b68 #171b20;
       }
 
-      /* Map texture */
+      .map-board {
+        position: relative;
+        width: 1200px;
+        height: 850px;
+        margin: 20px auto;
+        overflow: hidden;
+        isolation: isolate;
+        border: 5px solid #8c7654;
+        outline: 1px solid #e4d0a0;
+        background:
+          radial-gradient(ellipse at 18% 22%, #a9a77b 0%, transparent 22%),
+          radial-gradient(ellipse at 82% 75%, #a6a47a 0%, transparent 24%),
+          radial-gradient(
+            ellipse at 50% 50%,
+            #c7bd91 0%,
+            #b5ad81 65%,
+            #9d9a70 100%
+          );
+        box-shadow: 0 18px 55px #0009;
+        color: #3c3929;
+      }
+
+      /* Хуучин газрын зураг шиг цаасны бүтэц */
       .map-board::before {
         content: "";
         position: absolute;
-        inset: 15px;
-        border: 1px solid #e9d5a455;
+        inset: 13px;
+        z-index: 20;
         pointer-events: none;
-        z-index: 1;
+        border: 2px solid #786747aa;
+        box-shadow: inset 0 0 35px #51472b33;
       }
 
       .map-board::after {
         content: "AUREVAYNE";
         position: absolute;
+        z-index: 0;
         left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        color: #f5d6e5;
-        opacity: 0.055;
-        font-family: "Cinzel", serif;
-        font-size: clamp(40px, 8vw, 90px);
-        letter-spacing: 10px;
+        top: 49%;
+        transform: translate(-50%, -50%) rotate(-18deg);
+        font:
+          700 92px "Cinzel",
+          serif;
+        letter-spacing: 12px;
+        color: #645b3d;
+        opacity: 0.1;
         white-space: nowrap;
         pointer-events: none;
       }
 
-      .map-title {
-        position: absolute;
-        z-index: 4;
-        top: 27px;
-        left: 0;
-        width: 100%;
-        text-align: center;
-        color: var(--gold);
-        font-family: "Cinzel", serif;
-        font-size: 17px;
-        letter-spacing: 5px;
-      }
-
-      /* Roads */
-      .road {
-        position: absolute;
-        z-index: 1;
-        left: 50%;
-        top: 53%;
-        width: 76%;
-        height: 3px;
-        background: #f1d6b477;
-        transform: translate(-50%, -50%);
-        box-shadow: 0 0 10px #f1d6b433;
-      }
-
-      .road.vertical {
-        width: 3px;
-        height: 72%;
-      }
-
-      .road.diagonal-left {
-        width: 65%;
-        transform: translate(-50%, -50%) rotate(35deg);
-      }
-
-      .road.diagonal-right {
-        width: 65%;
-        transform: translate(-50%, -50%) rotate(-35deg);
-      }
-
-      /* Decorative parks */
-      .map-park {
+      /* Газрын зураг дээрх ногоон бүс */
+      .map-forest {
         position: absolute;
         z-index: 0;
-        width: 130px;
-        height: 80px;
-        border: 1px dashed #c9d5a777;
-        border-radius: 50%;
-        background: #78936d33;
+        border-radius: 48%;
+        background:
+          radial-gradient(circle at 20% 30%, #526d45 0 5px, transparent 6px),
+          radial-gradient(circle at 55% 60%, #637b4e 0 7px, transparent 8px),
+          radial-gradient(circle at 80% 25%, #4e6942 0 6px, transparent 7px),
+          radial-gradient(circle at 35% 80%, #718653 0 6px, transparent 7px),
+          #71805255;
+        border: 1px dashed #5b6845aa;
       }
 
-      .park-one {
-        top: 22%;
-        left: 39%;
+      .forest-west {
+        left: 25px;
+        top: 240px;
+        width: 190px;
+        height: 260px;
       }
 
-      .park-two {
-        bottom: 17%;
-        left: 39%;
+      .forest-east {
+        right: 25px;
+        top: 230px;
+        width: 180px;
+        height: 270px;
       }
 
-      /* Map locations */
-      .map-place {
+      .forest-south {
+        left: 400px;
+        bottom: 25px;
+        width: 360px;
+        height: 90px;
+      }
+
+      /* Гол */
+      .map-river {
+        position: absolute;
+        z-index: 1;
+        left: -5%;
+        top: 54%;
+        width: 110%;
+        height: 105px;
+        transform: rotate(-7deg);
+        background:
+          repeating-linear-gradient(
+            170deg,
+            transparent 0 18px,
+            #d5e0d477 19px 21px
+          ),
+          linear-gradient(180deg, #779ca0, #527f87 50%, #739da0);
+        border-top: 5px solid #d7d1ad;
+        border-bottom: 5px solid #d7d1ad;
+        box-shadow: 0 0 0 2px #526b60;
+      }
+
+      .river-label {
         position: absolute;
         z-index: 3;
-        width: 180px;
-        min-height: 105px;
-        padding: 15px 10px;
+        top: 59%;
+        left: 7%;
+        transform: rotate(-7deg);
+        color: #f0e7c6;
+        font:
+          italic 13px "Cinzel",
+          serif;
+        letter-spacing: 3px;
+        text-shadow: 0 1px 3px #263d40;
+      }
+
+      /* Замын систем */
+      .map-road {
+        position: absolute;
+        z-index: 2;
+        background: #d7c69b;
+        border: 1px solid #9b8964;
+        box-shadow: 0 0 0 2px #e8d9b6aa;
+      }
+
+      .road-main-ns {
+        left: 49%;
+        top: 9%;
+        width: 24px;
+        height: 83%;
+      }
+
+      .road-main-ew {
+        left: 7%;
+        top: 43%;
+        width: 86%;
+        height: 22px;
+      }
+
+      .road-northwest {
+        left: 16%;
+        top: 20%;
+        width: 37%;
+        height: 13px;
+        transform: rotate(25deg);
+      }
+
+      .road-northeast {
+        right: 12%;
+        top: 22%;
+        width: 35%;
+        height: 13px;
+        transform: rotate(-25deg);
+      }
+
+      .road-southwest {
+        left: 12%;
+        bottom: 19%;
+        width: 40%;
+        height: 13px;
+        transform: rotate(-22deg);
+      }
+
+      .road-southeast {
+        right: 10%;
+        bottom: 18%;
+        width: 39%;
+        height: 13px;
+        transform: rotate(22deg);
+      }
+
+      /* Гүүр */
+      .map-bridge {
+        position: absolute;
+        z-index: 8;
+        left: 47%;
+        top: 51%;
+        width: 75px;
+        height: 125px;
+        transform: rotate(-7deg);
+        border-left: 9px solid #806342;
+        border-right: 9px solid #806342;
+        background: repeating-linear-gradient(
+          90deg,
+          #c4a77a 0 9px,
+          #98754c 9px 13px
+        );
+        box-shadow: 0 0 0 2px #e2d1a8;
+      }
+
+      .map-bridge::before,
+      .map-bridge::after {
+        content: "";
+        position: absolute;
+        left: -15px;
+        width: 87px;
+        height: 8px;
+        background: #806342;
+        border: 1px solid #e2c99b;
+      }
+
+      .map-bridge::before {
+        top: 10px;
+      }
+      .map-bridge::after {
+        bottom: 10px;
+      }
+
+      .bridge-label {
+        position: absolute;
+        z-index: 9;
+        left: 44%;
+        top: 66%;
+        color: #f6edcf;
+        font:
+          10px "Cinzel",
+          serif;
+        text-shadow: 0 1px 4px #293d3c;
+      }
+
+      /* Хотын барилгууд */
+      .map-building {
+        position: absolute;
+        z-index: 5;
+        width: 135px;
+        min-height: 95px;
+        padding: 10px 7px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
         align-items: center;
+        justify-content: center;
         text-align: center;
-        background: linear-gradient(145deg, #684866, #302033);
-        border: 1px solid #e3b6cf;
-        box-shadow: 0 6px 22px #00000066;
-        transition: 0.3s;
+        background: #d7c69b;
+        border: 2px solid #806b48;
+        box-shadow:
+          0 5px 0 #786345,
+          0 8px 13px #34301f55;
+        transition: 0.25s ease;
       }
 
-      .map-place:hover {
-        transform: scale(1.08);
-        border-color: #fff0d4;
-        box-shadow: 0 0 30px #e8a9c577;
-      }
-
-      .map-place span {
-        color: var(--gold);
-        font-size: 27px;
-        margin-bottom: 7px;
-      }
-
-      .map-place h3 {
-        color: var(--pink-light);
-        font-size: 11px;
-        margin: 0;
-      }
-
-      .map-place p {
-        color: #d3b8cb;
-        font-size: 9px;
-        margin-top: 5px;
-      }
-
-      /* Center palace */
-      .map-place.palace {
-        left: 50%;
-        top: 51%;
-        transform: translate(-50%, -50%);
-        width: 215px;
-        min-height: 155px;
-        background: linear-gradient(145deg, #9a6585, #492c4b);
-        border: 2px solid var(--gold);
-        box-shadow: 0 0 35px #e9d5a455;
-      }
-
-      .map-place.palace:hover {
-        transform: translate(-50%, -50%) scale(1.06);
-      }
-
-      .map-place.garden {
-        left: 8%;
-        top: 20%;
-      }
-
-      .map-place.archive {
-        right: 8%;
-        top: 20%;
-      }
-
-      .map-place.noble {
-        left: 8%;
-        bottom: 13%;
-      }
-
-      .map-place.council {
-        right: 8%;
-        bottom: 13%;
-      }
-
-      .compass {
+      .map-building::before {
+        content: "";
         position: absolute;
-        z-index: 4;
-        top: 90px;
-        right: 35px;
-        color: var(--gold);
-        font-family: "Cinzel", serif;
-        text-align: center;
+        top: -11px;
+        left: 7px;
+        right: 7px;
+        height: 13px;
+        background: #8e614c;
+        border: 1px solid #624a37;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+
+      .map-building:hover {
+        z-index: 15;
+        transform: translateY(-5px) scale(1.05);
+        box-shadow:
+          0 8px 0 #786345,
+          0 12px 22px #0006;
+      }
+
+      .map-building .building-icon {
+        font-size: 27px;
+        line-height: 1.2;
+        color: #715337;
+      }
+
+      .map-building h3 {
+        margin: 5px 0 2px;
+        font:
+          700 10px "Cinzel",
+          serif;
+        letter-spacing: 1px;
+        color: #493b2b;
+      }
+
+      .map-building p {
+        margin: 0;
+        font-size: 9px;
+        color: #62533d;
+      }
+
+      /* Хааны ордон — хойд хэсэг */
+      .map-palace {
+        left: 42%;
+        top: 8%;
+        width: 190px;
+        min-height: 130px;
+        background: #d9c28b;
+        border: 3px solid #8b6937;
+        box-shadow:
+          0 0 0 5px #e9d9ad,
+          0 9px 0 #795b36;
+      }
+
+      .map-palace::before {
+        top: -22px;
+        height: 25px;
+        background: #865b46;
+      }
+
+      .map-palace .building-icon {
+        font-size: 42px;
+        color: #8a6836;
+      }
+
+      .map-palace h3 {
         font-size: 13px;
       }
 
-      .compass span {
-        display: block;
-        font-size: 25px;
+      /* Барилгуудын байршил */
+      .map-garden {
+        left: 7%;
+        top: 13%;
+      }
+      .map-theatre {
+        left: 23%;
+        top: 30%;
+      }
+      .map-museum {
+        right: 22%;
+        top: 30%;
+      }
+      .map-fashion {
+        left: 8%;
+        top: 69%;
+      }
+      .map-silk {
+        left: 48%;
+        top: 38%;
+      }
+      .map-guild {
+        right: 68%;
+        top: 48%;
+      }
+      .map-perfume {
+        right: 8%;
+        top: 68%;
+      }
+      .map-arts {
+        right: 8%;
+        top: 27%;
+      }
+      .map-hospital {
+        left: 7%;
+        bottom: 5%;
+      }
+      .map-station {
+        right: 7%;
+        bottom: 5%;
       }
 
-      .map-note {
+      /* Овгуудын гудамж */
+
+      /* =========================================
+   NOBLE CLAN STREET — REAL HOUSE DISTRICT
+========================================= */
+
+      .clan-street {
         position: absolute;
-        z-index: 4;
-        bottom: 20px;
-        width: 100%;
-        text-align: center;
-        color: #e2c8da;
-        font-size: 10px;
+        z-index: 2; /* Бусад газрын зургийн хэсгээс дээгүүр давхарлахгүй */
+        left: 29%;
+        top: 69%;
+        width: 43%;
+        height: 155px;
+        padding: 7px 10px;
+
+        display: grid;
+        grid-template-rows: 1fr 25px 1fr;
+        gap: 4px;
+
+        background: transparent;
+        border: none;
+        box-shadow: none;
+
+        overflow: visible;
       }
 
-      /* EMBLEM */
-
-      .symbol-box {
-        text-align: center;
-        padding: 50px 25px;
-        background: radial-gradient(ellipse at center, #56344f, #1a111e 75%);
-        border: 1px solid var(--border);
-      }
-
-      .symbol {
-        color: var(--gold);
-        font-size: 75px;
-        text-shadow: 0 0 30px #e9d5a477;
-        margin-bottom: 20px;
-      }
-
-      .symbol-box h3 {
-        color: var(--pink-light);
-        font-family: "Cinzel", serif;
-        letter-spacing: 3px;
-      }
-
-      .symbol-box p {
-        color: var(--gold);
-        font-style: italic;
-      }
-
-      /* BUTTON */
-
-      .back {
-        display: inline-block;
-        padding: 15px 25px;
-        border: 1px solid var(--pink);
-        color: var(--pink-light);
-        margin-top: 35px;
-        font-size: 11px;
+      .clan-street h3 {
+        position: absolute;
+        z-index: 3;
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        padding: 3px 12px;
+        white-space: nowrap;
+        color: #f2e4c3;
+        background: #66543a;
+        border: 1px solid #d5c092;
+        font:
+          700 11px "Cinzel",
+          serif;
         letter-spacing: 2px;
-        transition: 0.3s;
       }
 
-      .back:hover {
-        background: var(--pink);
-        color: #180f18;
-        box-shadow: 0 0 25px #e8a9c555;
+      /* Гудамжны хоёр талын байшингууд */
+      .clan-side {
+        display: flex;
+        align-items: end;
+        justify-content: space-around;
+        gap: 12px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #806b48 transparent;
       }
 
-      /* FOOTER */
+      .clan-side.bottom {
+        align-items: start;
+      }
 
-      footer {
+      /* Байшин */
+      .clan-house {
         position: relative;
-        z-index: 1;
+        flex: 0 0 75px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
-        padding: 45px 20px;
-        border-top: 1px solid #79566f55;
-        background: #0d0910;
-        color: var(--gold);
-        font-family: "Cinzel", serif;
-        font-size: 12px;
-        letter-spacing: 3px;
+        padding: 5px 3px;
+        background: #e0cda2;
+        border: 2px solid #806344;
+        box-shadow: 0 3px 0 #765a3b;
+        color: #493b2b;
+        font-size: 9px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
       }
 
-      footer p {
-        font-family: "Noto Sans Mongolian", sans-serif;
-        font-size: 10px;
-        letter-spacing: 1px;
+      .clan-house::before {
+        content: "";
+        position: absolute;
+        top: -15px;
+        left: -5px;
+        right: -5px;
+        height: 17px;
+        background: #805444;
+        border: 1px solid #5c3e31;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
       }
 
-      /* RESPONSIVE */
-
-      @media (max-width: 750px) {
-        header {
-          flex-direction: column;
-          gap: 20px;
-        }
-
-        nav {
-          justify-content: center;
-          gap: 13px;
-        }
-
-        nav a {
-          font-size: 10px;
-        }
-
-        .hero h1 {
-          letter-spacing: 4px;
-        }
-
-        .map-board {
-          height: 650px;
-        }
-
-        .map-place {
-          width: 145px;
-          min-height: 95px;
-          padding: 10px 5px;
-        }
-
-        .map-place.palace {
-          width: 175px;
-          min-height: 130px;
-        }
-
-        .map-place.garden {
-          left: 3%;
-          top: 20%;
-        }
-
-        .map-place.archive {
-          right: 3%;
-          top: 20%;
-        }
-
-        .map-place.noble {
-          left: 3%;
-          bottom: 16%;
-        }
-
-        .map-place.council {
-          right: 3%;
-          bottom: 16%;
-        }
-
-        .compass {
-          top: 90px;
-          right: 22px;
-        }
+      .clan-house::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 8px;
+        width: 10px;
+        height: 17px;
+        background: #896c49;
+        border: 1px solid #5e4934;
       }
 
-      @media (max-width: 520px) {
-        .matriarchy-grid,
-        .culture-grid {
-          grid-template-columns: 1fr;
-        }
+      .clan-house:hover {
+        transform: translateY(-4px);
+        background: #f0dfb9;
+        z-index: 4;
+      }
 
-        .values {
-          grid-template-columns: 1fr;
-        }
+      /* Байшингуудын дундах жинхэнэ гудамж */
+      .clan-road {
+        position: relative;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            transparent 0 17px,
+            #d6c49a 18px 20px
+          ),
+          #887b60;
+        border-top: 2px solid #e1d0a7;
+        border-bottom: 2px solid #e1d0a7;
+        box-shadow: inset 0 2px 5px #0003;
+      }
 
-        .map-board {
-          height: 700px;
-        }
+      .clan-road::after {
+        content: "NOBLE CLAN STREET";
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #f0e5c9;
+        font:
+          9px "Cinzel",
+          serif;
+        letter-spacing: 2px;
+        text-shadow: 0 1px 3px #000;
+      }
 
-        .map-place {
-          width: 125px;
-          min-height: 90px;
-        }
-
-        .map-place.palace {
-          width: 155px;
-          min-height: 120px;
-        }
-
-        .map-place.garden {
-          left: 2%;
-          top: 21%;
-        }
-
-        .map-place.archive {
-          right: 2%;
-          top: 21%;
-        }
-
-        .map-place.noble {
-          left: 2%;
-          bottom: 17%;
-        }
-
-        .map-place.council {
-          right: 2%;
-          bottom: 17%;
-        }
-
-        .compass {
-          top: 80px;
-          right: 20px;
-        }
-
-        .content {
-          padding-left: 18px;
-          padding-right: 18px;
-        }
-
-        .history-box {
-          padding: 25px;
-        }
-
-        h2 {
-          font-size: 21px;
+      @media (max-width: 700px) {
+        .clan-street {
+          left: 25%;
+          width: 50%;
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
+      /* Газрын зургийн тайлбар */
+      .map-title {
+        position: absolute;
+        z-index: 21;
+        top: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #59482e;
+        font:
+          700 18px "Cinzel",
+          serif;
+        letter-spacing: 4px;
+        white-space: nowrap;
+      }
+
+      .map-compass {
+        position: absolute;
+        z-index: 21;
+        right: 35px;
+        top: 30px;
+        text-align: center;
+        color: #59482e;
+        font:
+          700 13px "Cinzel",
+          serif;
+      }
+
+      .map-compass span {
+        display: block;
+        font-size: 30px;
+      }
+
+      .map-scale {
+        position: absolute;
+        z-index: 21;
+        right: 30px;
+        bottom: 30px;
+        width: 100px;
+        border-top: 4px solid #59482e;
+        text-align: center;
+        padding-top: 4px;
+        font:
+          10px "Cinzel",
+          serif;
+        color: #59482e;
       }
     </style>
     <style>
@@ -1066,57 +1214,136 @@
             байгууламжуудын байршил.
           </p>
 
-          <div class="map-board">
-            <div class="map-title">AUREVAYNE · ROYAL CITY MAP</div>
+          <div class="map-scroll"></div>
+        </section>
 
-            <div class="compass">
+        <!-- EMBLEM -->
+
+        <div class="map-scroll">
+          <div class="map-board">
+            <div class="map-title">AUREVAYNE · ROYAL CITY</div>
+
+            <div class="map-compass">
               N
               <span>✥</span>
             </div>
 
-            <div class="map-park park-one"></div>
-            <div class="map-park park-two"></div>
+            <!-- Ногоон бүс -->
+            <div class="map-forest forest-west"></div>
+            <div class="map-forest forest-east"></div>
+            <div class="map-forest forest-south"></div>
 
-            <div class="road"></div>
-            <div class="road vertical"></div>
-            <div class="road diagonal-left"></div>
-            <div class="road diagonal-right"></div>
+            <!-- Гол -->
+            <div class="map-river"></div>
+            <div class="river-label">THE SILVER RIVER</div>
 
-            <div class="map-place garden">
-              <span>❀</span>
-              <h3>ХААНЫ ЦЭЦЭРЛЭГ</h3>
-              <p>Royal Garden</p>
+            <!-- Гол замууд -->
+            <div class="map-road road-main-ns"></div>
+            <div class="map-road road-main-ew"></div>
+            <div class="map-road road-northwest"></div>
+            <div class="map-road road-northeast"></div>
+            <div class="map-road road-southwest"></div>
+            <div class="map-road road-southeast"></div>
+
+            <!-- Хойд хэсэг -->
+            <div class="map-building map-palace">
+              <span class="building-icon">♛</span>
+              <h3>ROYAL PALACE</h3>
+              <p>Хааны ордон</p>
             </div>
 
-            <div class="map-place palace">
-              <span>♛</span>
-              <h3>ЭХИЙН ӨВИЙН ОРДОН</h3>
-              <p>Maternal Heritage Palace</p>
+            <div class="map-building map-garden">
+              <span class="building-icon">❀</span>
+              <h3>GARDENIAL</h3>
+              <p>Цэцгийн хүрээлэн</p>
             </div>
 
-            <div class="map-place archive">
-              <span>◇</span>
-              <h3>УДАМ УГСААНЫ АРХИВ</h3>
-              <p>Heritage Archive</p>
+            <div class="map-building map-theatre">
+              <span class="building-icon">♬</span>
+              <h3>ROYAL THEATRE</h3>
+              <p>Хааны театр</p>
             </div>
 
-            <div class="map-place noble">
-              <span>✧</span>
-              <h3>ЯЗГУУРТНЫ ДҮҮРЭГ</h3>
-              <p>Noble District</p>
+            <div class="map-building map-museum">
+              <span class="building-icon">🏛</span>
+              <h3>ROYAL MUSEUM</h3>
+              <p>Хааны музей</p>
             </div>
 
-            <div class="map-place council">
-              <span>❖</span>
-              <h3>ЭХИЙН ЗӨВЛӨЛ</h3>
-              <p>Matriarchal Council</p>
+            <div class="map-building map-arts">
+              <span class="building-icon">✧</span>
+              <h3>ARTS INSTITUTE</h3>
+              <p>Урлаг, чимэглэлийн хүрээлэн</p>
             </div>
 
-            <div class="map-note">AUREVAYNE · SCHEMATIC CITY MAP</div>
+            <!-- Голын гүүр -->
+            <div class="map-bridge"></div>
+            <div class="bridge-label">ROYAL BRIDGE</div>
+
+            <!-- Өмнөд худалдаа, үйлдвэрлэлийн хэсэг -->
+            <div class="map-building map-fashion">
+              <span class="building-icon">♙</span>
+              <h3>ROYAL FASHION</h3>
+              <p>Хувцас загварын ордон</p>
+            </div>
+
+            <div class="map-building map-silk">
+              <span class="building-icon">✿</span>
+              <h3>SILK INSTITUTE</h3>
+              <p>Торго нэхэх хүрээлэн</p>
+            </div>
+
+            <div class="map-building map-guild">
+              <span class="building-icon">⚒</span>
+              <h3>GUILD OF GOLDEN HANDS</h3>
+              <p>Алтан гартнуудын холбоо</p>
+            </div>
+
+            <div class="map-building map-perfume">
+              <span class="building-icon">♢</span>
+              <h3>ROYAL PERFUMERY</h3>
+              <p>Үнэртний үйлдвэр</p>
+            </div>
+
+            <!-- Овгуудын гудамж -->
+
+            <div class="clan-street">
+              <h3>THE NOBLE CLAN DISTRICT</h3>
+
+              <!-- Гудамжны хойд талын байшингууд -->
+              <div class="clan-side top">
+                <div class="clan-house">Овог 01</div>
+                <div class="clan-house">Овог 02</div>
+                <div class="clan-house">Овог 03</div>
+              </div>
+
+              <!-- Байшингуудын дундах зам -->
+              <div class="clan-road"></div>
+
+              <!-- Гудамжны өмнөд талын байшингууд -->
+              <div class="clan-side bottom">
+                <div class="clan-house">Овог 04</div>
+                <div class="clan-house">Овог 05</div>
+                <div class="clan-house">Овог 06</div>
+              </div>
+            </div>
+
+            <!-- Хотын өмнөд зах -->
+            <div class="map-building map-hospital">
+              <span class="building-icon">✚</span>
+              <h3>SAINT ELORA HOSPITAL</h3>
+              <p>Гэгээн Элора эмнэлэг</p>
+            </div>
+
+            <div class="map-building map-station">
+              <span class="building-icon">⚑</span>
+              <h3>IMPERIAL RAILWAY</h3>
+              <p>Төв галт тэрэгний буудал</p>
+            </div>
+
+            <div class="map-scale">0 ━━━━━ 500 m</div>
           </div>
-        </section>
-
-        <!-- EMBLEM -->
+        </div>
 
         <section>
           <div class="section-label">VII · CITY EMBLEM</div>
