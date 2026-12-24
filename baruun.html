@@ -1059,6 +1059,20 @@
           min-width: 850px;
         }
       }
+      .map-mobile-hint {
+        display: none;
+        text-align: center;
+        color: #c9a45e;
+        font-size: 11px;
+        padding: 8px;
+        letter-spacing: 0.5px;
+      }
+
+      @media (max-width: 600px) {
+        .map-mobile-hint {
+          display: block;
+        }
+      }
     </style>
     <style>
       body.auth-checking {
@@ -1302,6 +1316,9 @@
         <!-- EMBLEM -->
 
         <div class="map-scroll">
+          <div class="map-mobile-hint">
+            <span>↔</span> Газрын зургийг хуруугаараа гүйлгэж үзээрэй
+          </div>
           <div class="map-board">
             <div class="map-title">AUREVAYNE · ROYAL CITY</div>
 
