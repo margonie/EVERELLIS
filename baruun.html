@@ -1073,6 +1073,159 @@
           display: block;
         }
       }
+      /* =====================================
+   AUREVAYNE BUILDING PHOTOS
+===================================== */
+
+      .map-building {
+        position: absolute;
+        overflow: hidden;
+        isolation: isolate;
+        border: 2px solid #b99a62;
+        border-radius: 5px;
+        background: #342c22;
+        box-shadow: 0 4px 12px #0006;
+      }
+
+      /* Барилгын зураг */
+      .map-building .building-photo {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      /* Нэр уншигдах бараан давхарга */
+      .map-building::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          to bottom,
+          #0001 15%,
+          #0003 40%,
+          #000d 100%
+        );
+        pointer-events: none;
+      }
+
+      /* Барилгын icon */
+      .map-building .building-icon {
+        position: absolute;
+        top: 5px;
+        right: 7px;
+        color: #f6d991;
+        font-size: 17px;
+        text-shadow: 0 2px 5px #000;
+      }
+
+      /* Барилгын нэр */
+      .map-building h3 {
+        position: absolute;
+        left: 4px;
+        right: 4px;
+        bottom: 22px;
+        z-index: 2;
+        margin: 0;
+        color: #fff0c8;
+        font-size: 9px;
+        line-height: 1.2;
+        text-align: center;
+        text-shadow: 0 2px 5px #000;
+      }
+
+      /* Монгол тайлбар */
+      .map-building p {
+        position: absolute;
+        left: 3px;
+        right: 3px;
+        bottom: 4px;
+        z-index: 2;
+        margin: 0;
+        color: #fff;
+        font-size: 8px;
+        text-align: center;
+        text-shadow: 0 2px 4px #000;
+      }
+
+      .map-building:hover .building-photo {
+        transform: scale(1.12);
+      }
+      /* =====================================
+   THE GRAND ELYSIAN COMPLEX
+===================================== */
+
+      .map-elysian {
+        position: absolute;
+
+        /* Газрын зураг дээрх байрлал */
+        left: 78%;
+        top: 58%;
+
+        width: 190px;
+        height: 125px;
+
+        overflow: hidden;
+
+        border: 3px solid #c9a45e;
+        border-radius: 5px;
+
+        background: linear-gradient(145deg, #e8d4a8, #a88a59 55%, #665039);
+
+        box-shadow:
+          0 0 0 3px #6d593b,
+          0 6px 14px #0007;
+      }
+
+      .map-elysian::before {
+        content: "✦";
+        position: absolute;
+        inset: 5px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #fff0c5;
+        font-size: 65px;
+
+        border: 1px solid #fff0c566;
+        background: radial-gradient(circle, #e9d5a044, #493a2922);
+      }
+
+      .map-elysian .building-icon {
+        z-index: 2;
+        color: #fff0c5;
+        font-size: 20px;
+      }
+
+      .map-elysian h3 {
+        bottom: 27px;
+        z-index: 3;
+
+        color: #fff0c5;
+        font-size: 10px;
+        letter-spacing: 0.7px;
+      }
+
+      .map-elysian p {
+        bottom: 7px;
+        z-index: 3;
+
+        color: #fff;
+        font-size: 9px;
+      }
+
+      @media (max-width: 600px) {
+        .map-elysian {
+          width: 190px;
+          height: 125px;
+        }
+      }
     </style>
     <style>
       body.auth-checking {
@@ -1317,7 +1470,7 @@
 
         <div class="map-scroll">
           <div class="map-mobile-hint">
-            <span>↔</span> Газрын зургийг хуруугаараа гүйлгэж үзээрэй
+            Газрын зургийг хуруугаараа гүйлгэж үзээрэй
           </div>
           <div class="map-board">
             <div class="map-title">AUREVAYNE · ROYAL CITY</div>
@@ -1345,34 +1498,53 @@
             <div class="map-road road-southeast"></div>
 
             <!-- Хойд хэсэг -->
+
             <div class="map-building map-palace">
+              <img
+                class="building-photo"
+                src="images/aurevayne/palace.jpg"
+                alt="Royal Palace"
+                loading="lazy"
+              />
               <span class="building-icon">♛</span>
               <h3>ROYAL PALACE</h3>
               <p>Хааны ордон</p>
             </div>
 
             <div class="map-building map-garden">
+              <img
+                class="building-photo"
+                src="images/aurevayne/garden.jpg"
+                alt="Gardenial"
+                loading="lazy"
+              />
               <span class="building-icon">❀</span>
               <h3>GARDENIAL</h3>
               <p>Цэцгийн хүрээлэн</p>
             </div>
 
             <div class="map-building map-theatre">
+              <img
+                class="building-photo"
+                src="images/aurevayne/theatre.jpg"
+                alt="Royal Theatre"
+                loading="lazy"
+              />
               <span class="building-icon">♬</span>
               <h3>ROYAL THEATRE</h3>
               <p>Хааны театр</p>
             </div>
 
             <div class="map-building map-museum">
+              <img
+                class="building-photo"
+                src="images/aurevayne/museum.jpg"
+                alt="Royal Museum"
+                loading="lazy"
+              />
               <span class="building-icon">🏛</span>
               <h3>ROYAL MUSEUM</h3>
               <p>Хааны музей</p>
-            </div>
-
-            <div class="map-building map-arts">
-              <span class="building-icon">✧</span>
-              <h3>ARTS INSTITUTE</h3>
-              <p>Урлаг, чимэглэлийн хүрээлэн</p>
             </div>
 
             <!-- Голын гүүр -->
@@ -1380,30 +1552,15 @@
             <div class="bridge-label">ROYAL BRIDGE</div>
 
             <!-- Өмнөд худалдаа, үйлдвэрлэлийн хэсэг -->
-            <div class="map-building map-fashion">
-              <span class="building-icon">♙</span>
-              <h3>ROYAL FASHION</h3>
-              <p>Хувцас загварын ордон</p>
-            </div>
 
-            <div class="map-building map-silk">
-              <span class="building-icon">✿</span>
-              <h3>SILK INSTITUTE</h3>
-              <p>Торго нэхэх хүрээлэн</p>
-            </div>
+            <!-- THE GRAND ELYSIAN COMPLEX -->
+            <div class="map-building map-elysian">
+              <span class="building-icon">✧</span>
 
-            <div class="map-building map-guild">
-              <span class="building-icon">⚒</span>
-              <h3>GUILD OF GOLDEN HANDS</h3>
-              <p>Алтан гартнуудын холбоо</p>
-            </div>
+              <h3>THE GRAND ELYSIAN COMPLEX</h3>
 
-            <div class="map-building map-perfume">
-              <span class="building-icon">♢</span>
-              <h3>ROYAL PERFUMERY</h3>
-              <p>Үнэртний үйлдвэр</p>
+              <p>Их Элизиений цогцолбор</p>
             </div>
-
             <!-- Овгуудын гудамж -->
 
             <div class="clan-street">
@@ -1429,12 +1586,24 @@
 
             <!-- Хотын өмнөд зах -->
             <div class="map-building map-hospital">
+              <img
+                class="building-photo"
+                src="images/cards/aurevayne/hospital.jpg"
+                alt="Saint Elora Hospital"
+                loading="lazy"
+              />
               <span class="building-icon">✚</span>
               <h3>SAINT ELORA HOSPITAL</h3>
               <p>Гэгээн Элора эмнэлэг</p>
             </div>
 
             <div class="map-building map-station">
+              <img
+                class="building-photo"
+                src="images/aurevayne/station.jpg"
+                alt="Imperial Railway"
+                loading="lazy"
+              />
               <span class="building-icon">⚑</span>
               <h3>IMPERIAL RAILWAY</h3>
               <p>Төв галт тэрэгний буудал</p>
