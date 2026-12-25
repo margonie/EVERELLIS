@@ -1226,6 +1226,39 @@
           height: 125px;
         }
       }
+      .map-viewport {
+        width: 100%;
+        height: 75vh;
+        min-height: 350px;
+        overflow: hidden;
+        position: relative;
+        border-radius: 12px;
+        touch-action: none;
+        background: #080a10;
+      }
+
+      .map-zoom {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform-origin: center center;
+        will-change: transform;
+      }
+
+      .map-board {
+        flex-shrink: 0;
+      }
+
+      /* Утас */
+      @media (max-width: 600px) {
+        .map-viewport {
+          height: 65vh;
+          min-height: 320px;
+          border-radius: 8px;
+        }
+      }
     </style>
     <style>
       body.auth-checking {
@@ -1472,144 +1505,163 @@
           <div class="map-mobile-hint">
             Газрын зургийг хуруугаараа гүйлгэж үзээрэй
           </div>
-          <div class="map-board">
-            <div class="map-title">AUREVAYNE · ROYAL CITY</div>
+          <div class="map-viewport">
+            <div class="map-zoom">
+              <div class="map-board">
+                <div class="map-title">AUREVAYNE · ROYAL CITY</div>
 
-            <div class="map-compass">
-              N
-              <span>✥</span>
-            </div>
+                <div class="map-compass">
+                  N
+                  <span>✥</span>
+                </div>
 
-            <!-- Ногоон бүс -->
-            <div class="map-forest forest-west"></div>
-            <div class="map-forest forest-east"></div>
-            <div class="map-forest forest-south"></div>
+                <!-- Ногоон бүс -->
+                <div class="map-forest forest-west"></div>
+                <div class="map-forest forest-east"></div>
+                <div class="map-forest forest-south"></div>
 
-            <!-- Гол -->
-            <div class="map-river"></div>
-            <div class="river-label">THE SILVER RIVER</div>
+                <!-- Гол -->
+                <div class="map-river"></div>
+                <div class="river-label">THE SILVER RIVER</div>
 
-            <!-- Гол замууд -->
-            <div class="map-road road-main-ns"></div>
-            <div class="map-road road-main-ew"></div>
-            <div class="map-road road-northwest"></div>
-            <div class="map-road road-northeast"></div>
-            <div class="map-road road-southwest"></div>
-            <div class="map-road road-southeast"></div>
+                <!-- Гол замууд -->
+                <div class="map-road road-main-ns"></div>
+                <div class="map-road road-main-ew"></div>
+                <div class="map-road road-northwest"></div>
+                <div class="map-road road-northeast"></div>
+                <div class="map-road road-southwest"></div>
+                <div class="map-road road-southeast"></div>
 
-            <!-- Хойд хэсэг -->
+                <!-- Хойд хэсэг -->
 
-            <div class="map-building map-palace">
-              <img
-                class="building-photo"
-                src="images/aurevayne/palace.jpg"
-                alt="Royal Palace"
-                loading="lazy"
-              />
-              <span class="building-icon">♛</span>
-              <h3>ROYAL PALACE</h3>
-              <p>Хааны ордон</p>
-            </div>
+                <div class="map-building map-palace">
+                  <img
+                    class="building-photo"
+                    src="images/cards/aurevayne/palace.jpg"
+                    alt="Royal Palace"
+                    loading="lazy"
+                  />
+                  <span class="building-icon">♛</span>
+                  <h3>ROYAL PALACE</h3>
+                  <p>Хааны ордон</p>
+                </div>
 
-            <div class="map-building map-garden">
-              <img
-                class="building-photo"
-                src="images/aurevayne/garden.jpg"
-                alt="Gardenial"
-                loading="lazy"
-              />
-              <span class="building-icon">❀</span>
-              <h3>GARDENIAL</h3>
-              <p>Цэцгийн хүрээлэн</p>
-            </div>
+                <div class="map-building map-garden">
+                  <img
+                    class="building-photo"
+                    src="images/cards/aurevayne/garden.jpg"
+                    alt="Gardenial"
+                    loading="lazy"
+                  />
+                  <span class="building-icon">❀</span>
+                  <h3>GARDENIAL</h3>
+                  <p>Цэцгийн хүрээлэн</p>
+                </div>
 
-            <div class="map-building map-theatre">
-              <img
-                class="building-photo"
-                src="images/aurevayne/theatre.jpg"
-                alt="Royal Theatre"
-                loading="lazy"
-              />
-              <span class="building-icon">♬</span>
-              <h3>ROYAL THEATRE</h3>
-              <p>Хааны театр</p>
-            </div>
+                <div class="map-building map-theatre">
+                  <img
+                    class="building-photo"
+                    src="images/cards/aurevayne/theatre.jpg"
+                    alt="Royal Theatre"
+                    loading="lazy"
+                  />
+                  <span class="building-icon">♬</span>
+                  <h3>ROYAL THEATRE</h3>
+                  <p>Хааны театр</p>
+                </div>
 
-            <div class="map-building map-museum">
-              <img
-                class="building-photo"
-                src="images/aurevayne/museum.jpg"
-                alt="Royal Museum"
-                loading="lazy"
-              />
-              <span class="building-icon">🏛</span>
-              <h3>ROYAL MUSEUM</h3>
-              <p>Хааны музей</p>
-            </div>
+                <div class="map-building map-museum">
+                  <img
+                    class="building-photo"
+                    src="images/cards/aurevayne/museum.jpg"
+                    alt="Royal Museum"
+                    loading="lazy"
+                  />
+                  <span class="building-icon">🏛</span>
+                  <h3>ROYAL MUSEUM</h3>
+                  <p>Хааны музей</p>
+                </div>
 
-            <!-- Голын гүүр -->
-            <div class="map-bridge"></div>
-            <div class="bridge-label">ROYAL BRIDGE</div>
+                <!-- Голын гүүр -->
+                <div class="map-bridge"></div>
+                <div class="bridge-label">ROYAL BRIDGE</div>
 
-            <!-- Өмнөд худалдаа, үйлдвэрлэлийн хэсэг -->
+                <!-- Өмнөд худалдаа, үйлдвэрлэлийн хэсэг -->
 
-            <!-- THE GRAND ELYSIAN COMPLEX -->
-            <div class="map-building map-elysian">
-              <span class="building-icon">✧</span>
+                <!-- THE GRAND ELYSIAN COMPLEX -->
+                <div class="map-building map-elysian">
+                  <span class="building-icon">✧</span>
 
-              <h3>THE GRAND ELYSIAN COMPLEX</h3>
+                  <h3>THE GRAND ELYSIAN COMPLEX</h3>
 
-              <p>Их Элизиений цогцолбор</p>
-            </div>
-            <!-- Овгуудын гудамж -->
+                  <p>Их Элизиений цогцолбор</p>
+                </div>
+                <!-- Овгуудын гудамж -->
+                <!-- CENTRAL POST OFFICE -->
+                <div class="map-building map-post">
+                  <img
+                    class="building-photo"
+                    src="images/cards/aurevayne/post-office.jpg"
+                    alt="Royal Post Office"
+                    loading="lazy"
+                  />
 
-            <div class="clan-street">
-              <h3>THE NOBLE CLAN DISTRICT</h3>
+                  <span class="building-icon">✉</span>
 
-              <!-- Гудамжны хойд талын байшингууд -->
-              <div class="clan-side top">
-                <div class="clan-house">Овог 01</div>
-                <div class="clan-house">Овог 02</div>
-                <div class="clan-house">Овог 03</div>
+                  <h3>ROYAL POST OFFICE</h3>
+
+                  <p>Төв шуудан</p>
+                </div>
+
+                <div class="clan-street">
+                  <h3>THE NOBLE CLAN DISTRICT</h3>
+
+                  <!-- Гудамжны хойд талын байшингууд -->
+                  <div class="clan-side top">
+                    <div class="clan-house">Овог 01</div>
+                    <div class="clan-house">Овог 02</div>
+                    <div class="clan-house">Овог 03</div>
+                  </div>
+
+                  <!-- Байшингуудын дундах зам -->
+                  <div class="clan-road"></div>
+
+                  <!-- Гудамжны өмнөд талын байшингууд -->
+                  <div class="clan-side bottom">
+                    <div class="clan-house">Овог 04</div>
+                    <div class="clan-house">Овог 05</div>
+                    <div class="clan-house">Овог 06</div>
+                  </div>
+                </div>
+
+                <!-- Хотын өмнөд зах -->
+                <div class="map-building map-hospital">
+                  <img
+                    class="building-photo"
+                    src="images/cards/aurevayne/hospital.jpg"
+                    alt="Saint Elora Hospital"
+                    loading="lazy"
+                  />
+                  <span class="building-icon">✚</span>
+                  <h3>SAINT ELORA HOSPITAL</h3>
+                  <p>Гэгээн Элора эмнэлэг</p>
+                </div>
+
+                <div class="map-building map-station">
+                  <img
+                    class="building-photo"
+                    src="images/cards/aurevayne/station.jpg"
+                    alt="Imperial Railway"
+                    loading="lazy"
+                  />
+                  <span class="building-icon">⚑</span>
+                  <h3>IMPERIAL RAILWAY</h3>
+                  <p>Төв галт тэрэгний буудал</p>
+                </div>
+
+                <div class="map-scale">0 ━━━━━ 500 m</div>
               </div>
-
-              <!-- Байшингуудын дундах зам -->
-              <div class="clan-road"></div>
-
-              <!-- Гудамжны өмнөд талын байшингууд -->
-              <div class="clan-side bottom">
-                <div class="clan-house">Овог 04</div>
-                <div class="clan-house">Овог 05</div>
-                <div class="clan-house">Овог 06</div>
-              </div>
             </div>
-
-            <!-- Хотын өмнөд зах -->
-            <div class="map-building map-hospital">
-              <img
-                class="building-photo"
-                src="images/cards/aurevayne/hospital.jpg"
-                alt="Saint Elora Hospital"
-                loading="lazy"
-              />
-              <span class="building-icon">✚</span>
-              <h3>SAINT ELORA HOSPITAL</h3>
-              <p>Гэгээн Элора эмнэлэг</p>
-            </div>
-
-            <div class="map-building map-station">
-              <img
-                class="building-photo"
-                src="images/aurevayne/station.jpg"
-                alt="Imperial Railway"
-                loading="lazy"
-              />
-              <span class="building-icon">⚑</span>
-              <h3>IMPERIAL RAILWAY</h3>
-              <p>Төв галт тэрэгний буудал</p>
-            </div>
-
-            <div class="map-scale">0 ━━━━━ 500 m</div>
           </div>
         </div>
 
@@ -1709,6 +1761,95 @@
           });
         }
       });
+    </script>
+    <script>
+      const viewport = document.querySelector(".map-viewport");
+      const zoomElement = document.querySelector(".map-zoom");
+      const mapBoard = document.querySelector(".map-board");
+      if (viewport && zoomElement && mapBoard) {
+        let scale = 1;
+        let minScale = 1;
+        const maxScale = 4;
+        let translateX = 0;
+        let translateY = 0;
+        let pointers = new Map();
+        let startDistance = 0;
+        let startScale = 1;
+        let startX = 0;
+        let startY = 0;
+        let startTranslateX = 0;
+        let startTranslateY = 0;
+        function updateMap() {
+          zoomElement.style.transform = `translate(${translateX}px, ${translateY}px)
+    scale(${scale})`;
+        }
+        function getDistance(a, b) {
+          return Math.hypot(a.x - b.x, a.y - b.y);
+        }
+        function getCenter(a, b) {
+          return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        }
+        function fitMap() {
+          const viewportRect = viewport.getBoundingClientRect();
+          const mapWidth = mapBoard.offsetWidth;
+          const mapHeight = mapBoard.offsetHeight;
+          minScale = Math.min(
+            viewportRect.width / mapWidth,
+            viewportRect.height / mapHeight,
+          );
+          scale = minScale;
+          translateX = 0;
+          translateY = 0;
+          updateMap();
+        }
+        viewport.addEventListener("pointerdown", (e) => {
+          viewport.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 1) {
+            startX = e.clientX;
+            startY = e.clientY;
+            startTranslateX = translateX;
+            startTranslateY = translateY;
+          }
+          if (pointers.size === 2) {
+            const points = [...pointers.values()];
+            startDistance = getDistance(points[0], points[1]);
+            startScale = scale;
+          }
+        });
+        viewport.addEventListener("pointermove", (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 1 && scale > minScale) {
+            translateX = startTranslateX + e.clientX - startX;
+            translateY = startTranslateY + e.clientY - startY;
+            updateMap();
+          }
+          if (pointers.size === 2) {
+            const points = [...pointers.values()];
+            const distance = getDistance(points[0], points[1]);
+            scale = Math.min(
+              maxScale,
+              Math.max(minScale, (startScale * distance) / startDistance),
+            );
+            updateMap();
+          }
+        });
+        function endPointer(e) {
+          pointers.delete(e.pointerId);
+          if (pointers.size === 1) {
+            const remaining = [...pointers.values()][0];
+            startX = remaining.x;
+            startY = remaining.y;
+            startTranslateX = translateX;
+            startTranslateY = translateY;
+          }
+        }
+        viewport.addEventListener("pointerup", endPointer);
+        viewport.addEventListener("pointercancel", endPointer);
+        window.addEventListener("resize", fitMap);
+        fitMap();
+      }
     </script>
   </body>
 </html>
