@@ -1261,6 +1261,18 @@
           opacity: 0.5;
         }
       }
+      @media (max-width: 600px) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .floating-stars {
+          display: none !important;
+        }
+      }
     </style>
     <style>
       body.auth-checking {
