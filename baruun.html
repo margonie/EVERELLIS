@@ -1255,16 +1255,19 @@
           min-height: 320px;
         }
       }
-      @media (max-width: 600px) {
-        .star {
-          animation-duration: 18s !important;
-          opacity: 0.5;
-        }
-      }
+
       @media (max-width: 600px) {
         /* Falling stars */
+        .floating-stars {
+          display: none !important;
+        }
 
         /* Хүнд хөдөлгөөнүүдийг зогсоох */
+        .star,
+        .floating-dollar,
+        .floating-particle {
+          animation: none !important;
+        }
 
         /* Том shadow эффектүүдийг хөнгөлөх */
         * {
