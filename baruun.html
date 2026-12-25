@@ -1762,88 +1762,189 @@
       const viewport = document.querySelector(".map-viewport");
       const zoomElement = document.querySelector(".map-zoom");
       const mapBoard = document.querySelector(".map-board");
+
       if (viewport && zoomElement && mapBoard) {
         let scale = 1;
         let minScale = 1;
         const maxScale = 4;
+
         let translateX = 0;
         let translateY = 0;
+
         let pointers = new Map();
+
         let startDistance = 0;
         let startScale = 1;
-        let startX = 0;
-        let startY = 0;
         let startTranslateX = 0;
         let startTranslateY = 0;
-        function updateMap() {
-          zoomElement.style.transform = `translate(${translateX}px, ${translateY}px)
-    scale(${scale})`;
+
+        let startX = 0;
+        let startY = 0;
+
+        let resetTimer = null;
+
+        function updateMap(animated = false) {
+          zoomElement.style.transition = animated
+            ? "transform 0.35s cubic-bezier(.2,.8,.2,1)"
+            : "none";
+
+          zoomElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
         }
+
         function getDistance(a, b) {
           return Math.hypot(a.x - b.x, a.y - b.y);
         }
+
         function getCenter(a, b) {
-          return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          return {
+            x: (a.x + b.x) / 2,
+            y: (a.y + b.y) / 2,
+          };
         }
+
         function fitMap() {
-          const viewportRect = viewport.getBoundingClientRect();
-          const mapWidth = mapBoard.offsetWidth;
-          const mapHeight = mapBoard.offsetHeight;
-          minScale = Math.min(
-            viewportRect.width / mapWidth,
-            viewportRect.height / mapHeight,
-          );
+          const rect = viewport.getBoundingClientRect();
+
+          const width = mapBoard.offsetWidth;
+          const height = mapBoard.offsetHeight;
+
+          minScale = Math.min(rect.width / width, rect.height / height);
+
           scale = minScale;
           translateX = 0;
           translateY = 0;
-          updateMap();
+
+          updateMap(true);
         }
+
+        function resetMap() {
+          if (resetTimer) {
+            clearTimeout(resetTimer);
+          }
+
+          // Хуруунуудыг салгасны дараа анхны байршил руу буцаана.
+          if (scale <= minScale * 1.08) {
+            scale = minScale;
+            translateX = 0;
+            translateY = 0;
+            updateMap(true);
+          } else {
+            // Томруулсан хэвээр бол төв рүү зөөлөн ойртуулна.
+            translateX = 0;
+            translateY = 0;
+            updateMap(true);
+          }
+        }
+
         viewport.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+
+          if (resetTimer) clearTimeout(resetTimer);
+
           viewport.setPointerCapture(e.pointerId);
-          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          pointers.set(e.pointerId, {
+            x: e.clientX,
+            y: e.clientY,
+          });
+
           if (pointers.size === 1) {
             startX = e.clientX;
             startY = e.clientY;
+
             startTranslateX = translateX;
             startTranslateY = translateY;
           }
+
           if (pointers.size === 2) {
             const points = [...pointers.values()];
+
             startDistance = getDistance(points[0], points[1]);
             startScale = scale;
+
+            startTranslateX = translateX;
+            startTranslateY = translateY;
           }
         });
+
         viewport.addEventListener("pointermove", (e) => {
           if (!pointers.has(e.pointerId)) return;
-          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          if (pointers.size === 1 && scale > minScale) {
-            translateX = startTranslateX + e.clientX - startX;
-            translateY = startTranslateY + e.clientY - startY;
+
+          pointers.set(e.pointerId, {
+            x: e.clientX,
+            y: e.clientY,
+          });
+
+          if (pointers.size === 1) {
+            const point = [...pointers.values()][0];
+
+            translateX = startTranslateX + point.x - startX;
+            translateY = startTranslateY + point.y - startY;
+
             updateMap();
           }
+
           if (pointers.size === 2) {
             const points = [...pointers.values()];
+
             const distance = getDistance(points[0], points[1]);
-            scale = Math.min(
-              maxScale,
-              Math.max(minScale, (startScale * distance) / startDistance),
+
+            if (!startDistance) return;
+
+            const center = getCenter(points[0], points[1]);
+
+            scale = Math.max(
+              minScale,
+              Math.min(maxScale, (startScale * distance) / startDistance),
             );
+
+            // Хоёр хурууны төвийг барьж томруулна.
+            const rect = viewport.getBoundingClientRect();
+
+            const centerX = center.x - rect.left - rect.width / 2;
+            const centerY = center.y - rect.top - rect.height / 2;
+
+            translateX = startTranslateX + centerX * (1 - scale / startScale);
+            translateY = startTranslateY + centerY * (1 - scale / startScale);
+
             updateMap();
           }
         });
+
         function endPointer(e) {
           pointers.delete(e.pointerId);
+
           if (pointers.size === 1) {
             const remaining = [...pointers.values()][0];
+
             startX = remaining.x;
             startY = remaining.y;
+
+            startTranslateX = translateX;
+            startTranslateY = translateY;
+          }
+
+          if (pointers.size === 0) {
+            resetTimer = setTimeout(() => {
+              resetMap();
+            }, 120);
+          }
+
+          if (pointers.size === 2) {
+            const points = [...pointers.values()];
+
+            startDistance = getDistance(points[0], points[1]);
+            startScale = scale;
             startTranslateX = translateX;
             startTranslateY = translateY;
           }
         }
+
         viewport.addEventListener("pointerup", endPointer);
         viewport.addEventListener("pointercancel", endPointer);
+
         window.addEventListener("resize", fitMap);
+
         fitMap();
       }
     </script>
