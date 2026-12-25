@@ -1232,9 +1232,11 @@
         min-height: 350px;
         overflow: hidden;
         position: relative;
-        border-radius: 12px;
         touch-action: none;
-        background: #080a10;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
       }
 
       .map-zoom {
@@ -1247,16 +1249,10 @@
         will-change: transform;
       }
 
-      .map-board {
-        flex-shrink: 0;
-      }
-
-      /* Утас */
       @media (max-width: 600px) {
         .map-viewport {
           height: 65vh;
           min-height: 320px;
-          border-radius: 8px;
         }
       }
     </style>
