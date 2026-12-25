@@ -1,7 +1,11 @@
+```javascript
 // =====================================
 // EVERELLIS PAGE AUTHENTICATION GUARD
+// OPTIMIZED VERSION
 // =====================================
+
 document.body.classList.add("auth-checking");
+
 (async function protectPage() {
   const showPage = () => {
     document.body.classList.remove("auth-checking");
@@ -18,37 +22,28 @@ document.body.classList.add("auth-checking");
       throw new Error("Supabase client олдсонгүй.");
     }
 
-    // Supabase-ийн хадгалсан сессийг шалгах
+    // 1. Хадгалсан session шалгах
     const {
       data: { session },
-      error: sessionError,
+      error
     } = await client.auth.getSession();
 
-    if (sessionError) throw sessionError;
+    if (error) throw error;
 
-    if (!session) {
+    if (!session?.user) {
       redirectToLogin();
       return;
     }
 
-    const {
-      data: { user },
-      error: authError,
-    } = await client.auth.getUser();
+    const user = session.user;
 
-    if (authError || !user) {
-      await client.auth.signOut();
-      redirectToLogin();
-      return;
-    }
-
-    // Ерөнхий админ
+    // 2. Ерөнхий админ
     if (user.app_metadata?.role === "admin") {
       showPage();
       return;
     }
 
-    // Иргэний бүртгэл шалгах
+    // 3. Иргэний эрх шалгах
     const { data: citizen, error: citizenError } = await client
       .from("citizens")
       .select("status")
@@ -57,7 +52,7 @@ document.body.classList.add("auth-checking");
 
     if (citizenError) throw citizenError;
 
-    // Зөвхөн баталгаажсан иргэн нэвтэрнэ
+    // 4. Зөвхөн баталгаажсан иргэн нэвтэрнэ
     if (!citizen || citizen.status !== "approved") {
       await client.auth.signOut();
       redirectToLogin();
@@ -65,8 +60,10 @@ document.body.classList.add("auth-checking");
     }
 
     showPage();
+
   } catch (error) {
     console.error("Page authentication error:", error);
     redirectToLogin();
   }
 })();
+```;
