@@ -1246,7 +1246,7 @@
         align-items: center;
         justify-content: center;
         transform-origin: center center;
-        will-change: transform;
+        will-change: transorm;
       }
 
       @media (max-width: 600px) {
@@ -1721,44 +1721,6 @@
     <script src="js/navigation.js"></script>
 
     <script>
-      document.addEventListener("DOMContentLoaded", async () => {
-        const protectedLinks = document.querySelectorAll(".protected-link");
-
-        try {
-          const {
-            data: { session },
-          } = await supabaseClient.auth.getSession();
-
-          let isAuthenticated = false;
-
-          if (session) {
-            const user = session.user;
-
-            if (user.app_metadata?.role === "admin") {
-              isAuthenticated = true;
-            } else {
-              const { data: citizen } = await supabaseClient
-                .from("citizens")
-                .select("status")
-                .eq("id", user.id)
-                .maybeSingle();
-
-              isAuthenticated = citizen?.status === "approved";
-            }
-          }
-
-          protectedLinks.forEach((link) => {
-            link.style.display = isAuthenticated ? "" : "none";
-          });
-        } catch (error) {
-          console.error("Navigation error:", error);
-          protectedLinks.forEach((link) => {
-            link.style.display = "none";
-          });
-        }
-      });
-    </script>
-    <script>
       const viewport = document.querySelector(".map-viewport");
       const zoomElement = document.querySelector(".map-zoom");
       const mapBoard = document.querySelector(".map-board");
@@ -1771,28 +1733,44 @@
         let translateX = 0;
         let translateY = 0;
 
-        let pointers = new Map();
+        const pointers = new Map();
 
         let startDistance = 0;
         let startScale = 1;
-        let startTranslateX = 0;
-        let startTranslateY = 0;
 
         let startX = 0;
         let startY = 0;
+        let startTranslateX = 0;
+        let startTranslateY = 0;
 
-        let resetTimer = null;
+        let startCenterX = 0;
+        let startCenterY = 0;
 
         function updateMap(animated = false) {
           zoomElement.style.transition = animated
-            ? "transform 0.35s cubic-bezier(.2,.8,.2,1)"
+            ? "transform 0.25s ease"
             : "none";
 
-          zoomElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+          zoomElement.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`;
         }
 
-        function getDistance(a, b) {
+        function distance(a, b) {
           return Math.hypot(a.x - b.x, a.y - b.y);
+        }
+
+        function fitMap() {
+          const rect = viewport.getBoundingClientRect();
+
+          minScale = Math.min(
+            rect.width / mapBoard.offsetWidth,
+            rect.height / mapBoard.offsetHeight,
+          );
+
+          scale = minScale;
+          translateX = 0;
+          translateY = 0;
+
+          updateMap(true);
         }
 
         function getCenter(a, b) {
@@ -1802,44 +1780,8 @@
           };
         }
 
-        function fitMap() {
-          const rect = viewport.getBoundingClientRect();
-
-          const width = mapBoard.offsetWidth;
-          const height = mapBoard.offsetHeight;
-
-          minScale = Math.min(rect.width / width, rect.height / height);
-
-          scale = minScale;
-          translateX = 0;
-          translateY = 0;
-
-          updateMap(true);
-        }
-
-        function resetMap() {
-          if (resetTimer) {
-            clearTimeout(resetTimer);
-          }
-
-          // Хуруунуудыг салгасны дараа анхны байршил руу буцаана.
-          if (scale <= minScale * 1.08) {
-            scale = minScale;
-            translateX = 0;
-            translateY = 0;
-            updateMap(true);
-          } else {
-            // Томруулсан хэвээр бол төв рүү зөөлөн ойртуулна.
-            translateX = 0;
-            translateY = 0;
-            updateMap(true);
-          }
-        }
-
         viewport.addEventListener("pointerdown", (e) => {
           e.preventDefault();
-
-          if (resetTimer) clearTimeout(resetTimer);
 
           viewport.setPointerCapture(e.pointerId);
 
@@ -1858,9 +1800,13 @@
 
           if (pointers.size === 2) {
             const points = [...pointers.values()];
+            const center = getCenter(points[0], points[1]);
 
-            startDistance = getDistance(points[0], points[1]);
+            startDistance = distance(points[0], points[1]);
             startScale = scale;
+
+            startCenterX = center.x;
+            startCenterY = center.y;
 
             startTranslateX = translateX;
             startTranslateY = translateY;
@@ -1876,36 +1822,54 @@
           });
 
           if (pointers.size === 1) {
-            const point = [...pointers.values()][0];
+            translateX = startTranslateX + e.clientX - startX;
 
-            translateX = startTranslateX + point.x - startX;
-            translateY = startTranslateY + point.y - startY;
+            translateY = startTranslateY + e.clientY - startY;
 
             updateMap();
           }
 
           if (pointers.size === 2) {
             const points = [...pointers.values()];
+            const center = getCenter(points[0], points[1]);
 
-            const distance = getDistance(points[0], points[1]);
+            const currentDistance = distance(points[0], points[1]);
 
             if (!startDistance) return;
 
-            const center = getCenter(points[0], points[1]);
-
-            scale = Math.max(
+            const newScale = Math.max(
               minScale,
-              Math.min(maxScale, (startScale * distance) / startDistance),
+              Math.min(
+                maxScale,
+                (startScale * currentDistance) / startDistance,
+              ),
             );
 
-            // Хоёр хурууны төвийг барьж томруулна.
             const rect = viewport.getBoundingClientRect();
 
-            const centerX = center.x - rect.left - rect.width / 2;
-            const centerY = center.y - rect.top - rect.height / 2;
+            const oldCenterX = startCenterX - rect.left - rect.width / 2;
 
-            translateX = startTranslateX + centerX * (1 - scale / startScale);
-            translateY = startTranslateY + centerY * (1 - scale / startScale);
+            const oldCenterY = startCenterY - rect.top - rect.height / 2;
+
+            const newCenterX = center.x - rect.left - rect.width / 2;
+
+            const newCenterY = center.y - rect.top - rect.height / 2;
+
+            const ratio = newScale / startScale;
+
+            translateX =
+              newCenterX - oldCenterX * ratio + startTranslateX * ratio;
+
+            translateY =
+              newCenterY - oldCenterY * ratio + startTranslateY * ratio;
+
+            scale = newScale;
+
+            if (scale <= minScale * 1.01) {
+              scale = minScale;
+              translateX = 0;
+              translateY = 0;
+            }
 
             updateMap();
           }
@@ -1924,19 +1888,27 @@
             startTranslateY = translateY;
           }
 
-          if (pointers.size === 0) {
-            resetTimer = setTimeout(() => {
-              resetMap();
-            }, 120);
-          }
-
           if (pointers.size === 2) {
             const points = [...pointers.values()];
+            const center = getCenter(points[0], points[1]);
 
-            startDistance = getDistance(points[0], points[1]);
+            startDistance = distance(points[0], points[1]);
             startScale = scale;
+
+            startCenterX = center.x;
+            startCenterY = center.y;
+
             startTranslateX = translateX;
             startTranslateY = translateY;
+          }
+
+          if (pointers.size === 0) {
+            if (scale <= minScale * 1.01) {
+              scale = minScale;
+              translateX = 0;
+              translateY = 0;
+              updateMap(true);
+            }
           }
         }
 

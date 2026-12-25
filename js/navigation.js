@@ -1,3 +1,8 @@
+// =====================================
+// EVERELLIS NAVIGATION
+// OPTIMIZED VERSION
+// =====================================
+
 document.addEventListener("DOMContentLoaded", async () => {
   const protectedLinks = document.querySelectorAll(".protected-link");
   const accountLink = document.getElementById("accountNavLink");
@@ -5,73 +10,81 @@ document.addEventListener("DOMContentLoaded", async () => {
   const profileName = document.getElementById("profileDisplayName");
   const profileAvatar = document.getElementById("profileAvatar");
 
-  if (!profileLink) return;
-
-  try {
-    const {
-      data: { session },
-      error,
-    } = await supabaseClient.auth.getSession();
-
-    if (error) throw error;
-
-    let isAuthenticated = false;
-    let displayName = "МИНИЙ ПРОФАЙЛ";
-    let citizen = null;
-
-    if (session) {
-      const user = session.user;
-
-      if (user.app_metadata?.role === "admin") {
-        isAuthenticated = true;
-        displayName = "АДМИН";
-      } else {
-        const { data, error: citizenError } = await supabaseClient
-          .from("citizens")
-          .select("status, surname, name, avatar_url")
-          .eq("id", user.id)
-          .maybeSingle();
-
-        if (citizenError) throw citizenError;
-
-        citizen = data;
-
-        if (citizen?.status === "approved") {
-          isAuthenticated = true;
-          displayName = `${citizen.surname || ""} ${citizen.name || ""}`.trim();
-        }
-      }
-    }
-
+  const setNavigation = (
+    authenticated,
+    name = "МИНИЙ ПРОФАЙЛ",
+    avatar = null,
+    isAdmin = false,
+  ) => {
     protectedLinks.forEach((link) => {
-      link.style.display = isAuthenticated ? "" : "none";
+      link.style.display = authenticated ? "" : "none";
     });
 
     if (accountLink) {
-      accountLink.textContent = isAuthenticated ? "МИНИЙ БҮРТГЭЛ" : "НЭВТРЭХ";
+      accountLink.textContent = authenticated ? "МИНИЙ БҮРТГЭЛ" : "НЭВТРЭХ";
     }
 
-    profileLink.style.display = isAuthenticated ? "flex" : "none";
-
-    profileLink.href =
-      session?.user?.app_metadata?.role === "admin"
-        ? "account.html"
-        : "account.html#profile";
-
-    if (profileName && isAuthenticated) {
-      profileName.textContent = displayName;
+    if (profileLink) {
+      profileLink.style.display = authenticated ? "flex" : "none";
+      profileLink.href = isAdmin ? "account.html" : "account.html#profile";
     }
 
-    if (profileAvatar && isAuthenticated) {
-      profileAvatar.src = citizen?.avatar_url || "images/default-avatar.svg";
+    if (profileName && authenticated) {
+      profileName.textContent = name;
     }
+
+    if (profileAvatar && authenticated) {
+      profileAvatar.src = avatar || "images/default-avatar.svg";
+    }
+  };
+
+  try {
+    const client = window.supabaseClient;
+
+    if (!client) {
+      throw new Error("Supabase client олдсонгүй.");
+    }
+
+    const {
+      data: { session },
+      error,
+    } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session?.user) {
+      setNavigation(false);
+      return;
+    }
+
+    const user = session.user;
+
+    // Админ бол citizens хүсэлт хийх шаардлагагүй.
+    if (user.app_metadata?.role === "admin") {
+      setNavigation(true, "АДМИН", null, true);
+      return;
+    }
+
+    const { data: citizen, error: citizenError } = await client
+      .from("citizens")
+      .select("status, surname, name, avatar_url")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (citizenError) throw citizenError;
+
+    if (!citizen || citizen.status !== "approved") {
+      setNavigation(false);
+      return;
+    }
+
+    const displayName =
+      `${citizen.surname || ""} ${citizen.name || ""}`.trim() ||
+      "МИНИЙ ПРОФАЙЛ";
+
+    setNavigation(true, displayName, citizen.avatar_url, false);
   } catch (error) {
     console.error("Navigation error:", error);
-
-    profileLink.style.display = "none";
-
-    protectedLinks.forEach((link) => {
-      link.style.display = "none";
-    });
+    setNavigation(false);
   }
 });
