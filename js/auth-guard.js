@@ -15,6 +15,7 @@ document.body.classList.add("auth-checking");
   };
 
   try {
+    const startedAt = performance.now();
     const client = window.supabaseClient;
 
     if (!client) {
@@ -26,6 +27,11 @@ document.body.classList.add("auth-checking");
       data: { session },
       error,
     } = await client.auth.getSession();
+    console.log(
+      "SESSION CHECK:",
+      Math.round(performance.now() - startedAt),
+      "ms",
+    );
 
     if (error) throw error;
 
@@ -50,6 +56,11 @@ document.body.classList.add("auth-checking");
       .maybeSingle();
 
     if (citizenError) throw citizenError;
+    console.log(
+      "CITIZEN CHECK:",
+      Math.round(performance.now() - startedAt),
+      "ms",
+    );
 
     // 4. Зөвхөн баталгаажсан иргэн нэвтэрнэ
     if (!citizen || citizen.status !== "approved") {
@@ -57,10 +68,17 @@ document.body.classList.add("auth-checking");
       redirectToLogin();
       return;
     }
-
+    console.log(
+      "TOTAL AUTH TIME:",
+      Math.round(performance.now() - startedAt),
+      "ms",
+    );
     showPage();
   } catch (error) {
     console.error("Page authentication error:", error);
-    redirectToLogin();
+
+    showPage();
+
+    window.location.replace("account.html?auth=required");
   }
 })();
