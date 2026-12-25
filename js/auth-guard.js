@@ -1,4 +1,3 @@
-```javascript
 // =====================================
 // EVERELLIS PAGE AUTHENTICATION GUARD
 // OPTIMIZED VERSION
@@ -25,7 +24,7 @@ document.body.classList.add("auth-checking");
     // 1. Хадгалсан session шалгах
     const {
       data: { session },
-      error
+      error,
     } = await client.auth.getSession();
 
     if (error) throw error;
@@ -60,10 +59,8 @@ document.body.classList.add("auth-checking");
     }
 
     showPage();
-
   } catch (error) {
     console.error("Page authentication error:", error);
     redirectToLogin();
   }
 })();
-```;
