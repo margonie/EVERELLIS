@@ -1262,15 +1262,26 @@
         }
       }
       @media (max-width: 600px) {
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-
+        /* Falling stars */
         .floating-stars {
           display: none !important;
+        }
+
+        /* Хүнд хөдөлгөөнүүдийг зогсоох */
+        .star,
+        .floating-dollar,
+        .floating-particle {
+          animation: none !important;
+        }
+
+        /* Том shadow эффектүүдийг хөнгөлөх */
+        * {
+          transition-duration: 0.15s !important;
+        }
+
+        /* Hover эффект утсанд шаардлагагүй */
+        *:hover {
+          transform: none;
         }
       }
     </style>
