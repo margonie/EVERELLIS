@@ -1280,6 +1280,1952 @@
           transform: none;
         }
       }
+
+      /* =========================================
+   AUREVAYNE — GRAND ROYAL HERO
+========================================= */
+
+      .aurevayne-hero {
+        position: relative;
+        min-height: 760px;
+        height: 92vh;
+        max-height: 950px;
+        padding: 0 20px !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        border-bottom: 1px solid #d5a4bd55;
+
+        background:
+          linear-gradient(
+            90deg,
+            #130b16 0%,
+            #130b1688 25%,
+            #130b1644 55%,
+            #130b16aa 100%
+          ),
+          linear-gradient(0deg, #120b16 0%, transparent 40%, #120b1655 100%),
+          url("../images/cards/aurevayne/palace.jpg") center 45% / cover
+            no-repeat;
+
+        background-color: #160e19;
+      }
+
+      /* Гэрэлтүүлэг */
+
+      .aurevayne-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        background:
+          radial-gradient(ellipse at 50% 45%, #d88eb744, transparent 48%),
+          linear-gradient(180deg, transparent 65%, #120b16 100%);
+
+        pointer-events: none;
+      }
+
+      /* Алтан хүрээ */
+
+      .hero-frame {
+        position: absolute;
+        inset: 25px;
+        border: 1px solid #e9c58c77;
+        pointer-events: none;
+      }
+
+      .hero-frame::before,
+      .hero-frame::after {
+        content: "✧";
+        position: absolute;
+        color: #f2c99b;
+        font-size: 27px;
+      }
+
+      .hero-frame::before {
+        top: -15px;
+        left: -12px;
+      }
+
+      .hero-frame::after {
+        bottom: -15px;
+        right: -12px;
+      }
+
+      /* Гол контент */
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 850px;
+        text-align: center;
+        padding: 40px 20px;
+        animation: heroReveal 1.4s ease both;
+      }
+
+      @keyframes heroReveal {
+        from {
+          opacity: 0;
+          transform: translateY(35px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Титэм */
+
+      .hero-crown {
+        color: #f2c99b;
+        font-size: 43px;
+        text-shadow: 0 0 25px #e8a9c5aa;
+        margin-bottom: 15px;
+      }
+
+      /* Дээд бичиг */
+
+      .hero-eyebrow {
+        color: #f1d4bd;
+        font-family: "Cinzel", serif;
+        font-size: 11px;
+        letter-spacing: 7px;
+      }
+
+      /* Чимэглэл */
+
+      .hero-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin: 23px auto;
+        color: #f2c99b;
+      }
+
+      .hero-divider::before,
+      .hero-divider::after {
+        content: "";
+        width: 75px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #e8b78b);
+      }
+
+      .hero-divider::after {
+        transform: rotate(180deg);
+      }
+
+      .hero-divider span {
+        font-size: 20px;
+      }
+
+      /* AUREVAYNE */
+
+      .aurevayne-hero h1 {
+        font-family: "Cinzel", serif;
+        font-size: clamp(48px, 9vw, 105px);
+        font-weight: 500;
+        letter-spacing: clamp(5px, 1.2vw, 13px);
+        line-height: 1.15;
+
+        background: linear-gradient(
+          110deg,
+          #c98da9,
+          #fff0dc,
+          #e5b7d0,
+          #f8e5c5,
+          #c98da9
+        );
+
+        background-size: 250% auto;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+
+        animation: aurevayneShine 8s linear infinite;
+
+        filter: drop-shadow(0 5px 20px #e8a9c555);
+      }
+
+      @keyframes aurevayneShine {
+        to {
+          background-position: 250% center;
+        }
+      }
+
+      /* Subtitle */
+
+      .hero-subtitle {
+        color: #f2c7d9;
+        font-size: 13px;
+        letter-spacing: 5px;
+        margin-top: 20px;
+      }
+
+      /* Description */
+
+      .aurevayne-hero .hero-description {
+        max-width: 580px;
+        margin: 28px auto 0;
+        color: #f0e0e9;
+        font-size: 13px;
+        line-height: 2.3;
+        text-shadow: 0 2px 8px #000;
+      }
+
+      /* Explore button */
+
+      .aurevayne-hero .hero-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+
+        margin-top: 38px;
+        padding: 16px 28px;
+
+        color: #ffe6d0;
+        background: #241321aa;
+
+        border: 1px solid #e9b98e;
+        outline: 1px solid #e9b98e44;
+        outline-offset: 5px;
+
+        font-family: "Cinzel", serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+
+        transition: 0.35s ease;
+      }
+
+      .aurevayne-hero .hero-button:hover {
+        background: #d69ab5;
+        color: #21101d;
+        box-shadow: 0 0 35px #e8a9c588;
+        transform: translateY(-4px);
+      }
+
+      .button-arrow {
+        font-size: 18px;
+      }
+
+      /* Доод мэдээлэл */
+
+      .hero-bottom {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+
+        margin-top: 75px;
+
+        color: #e7c5bd;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      /* Хажуугийн бичиг */
+
+      .hero-side-label {
+        position: absolute;
+        right: 30px;
+        top: 50%;
+
+        transform: translateY(-50%) rotate(90deg);
+        transform-origin: center;
+
+        color: #e9c9d5;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 5px;
+      }
+
+      /* Scroll hint */
+
+      .hero-bottom-hint {
+        position: absolute;
+        bottom: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+
+        color: #e9c9d5;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 3px;
+      }
+
+      .hero-bottom-hint span {
+        font-size: 20px;
+        animation: scrollArrow 1.5s infinite;
+      }
+
+      @keyframes scrollArrow {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(8px);
+        }
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 600px) {
+        .aurevayne-hero {
+          height: 82vh;
+          min-height: 600px;
+          max-height: 780px;
+
+          background-position: 55% center;
+        }
+
+        .hero-frame {
+          inset: 12px;
+        }
+
+        .hero-crown {
+          font-size: 34px;
+        }
+
+        .hero-eyebrow {
+          font-size: 8px;
+          letter-spacing: 3px;
+        }
+
+        .aurevayne-hero h1 {
+          font-size: clamp(39px, 10vw, 60px);
+          letter-spacing: 4px;
+        }
+
+        .hero-subtitle {
+          font-size: 10px;
+          letter-spacing: 2px;
+        }
+
+        .aurevayne-hero .hero-description {
+          font-size: 11px;
+          max-width: 310px;
+        }
+
+        .aurevayne-hero .hero-button {
+          padding: 14px 19px;
+          font-size: 9px;
+          gap: 13px;
+        }
+
+        .hero-bottom {
+          gap: 12px;
+          font-size: 7px;
+          letter-spacing: 1px;
+          margin-top: 55px;
+        }
+
+        .hero-side-label {
+          display: none;
+        }
+
+        .hero-bottom-hint {
+          bottom: 23px;
+          font-size: 7px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-content,
+        .aurevayne-hero h1,
+        .hero-bottom-hint span {
+          animation: none;
+        }
+      }
+
+      /* =========================================
+   AUREVAYNE — ROYAL ARCHIVE
+========================================= */
+
+      .royal-archive,
+      .matriarchal-section {
+        position: relative;
+        padding: 100px 0 !important;
+        border-bottom: 1px solid #a7799266;
+      }
+
+      .archive-heading,
+      .matriarchal-heading {
+        text-align: center;
+        margin-bottom: 55px;
+      }
+
+      .archive-kicker {
+        display: block;
+        color: #e8a9c5;
+        font-family: "Cinzel", serif;
+        font-size: 10px;
+        letter-spacing: 4px;
+      }
+
+      .archive-ornament {
+        margin: 23px 0;
+        color: #d8ad83;
+        font-size: 17px;
+        letter-spacing: 3px;
+      }
+
+      .archive-heading h2,
+      .matriarchal-heading h2 {
+        color: #f0d4a8;
+        font-family: "Cinzel", serif;
+        font-size: clamp(20px, 3vw, 30px);
+        letter-spacing: 2px;
+        line-height: 1.5;
+      }
+
+      .archive-heading > p,
+      .matriarchal-heading > p {
+        color: #bd9db2;
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      /* ARCHIVE LAYOUT */
+
+      .archive-layout {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 35px;
+        align-items: stretch;
+        padding: 20px;
+        background: linear-gradient(145deg, #321e31cc, #160f1c);
+        border: 1px solid #a77a8d;
+        outline: 1px solid #a77a8d33;
+        outline-offset: 7px;
+        box-shadow: 0 20px 55px #0005;
+      }
+
+      /* ARCHIVE IMAGE */
+
+      .archive-image {
+        position: relative;
+        min-height: 420px;
+        overflow: hidden;
+        border: 1px solid #d3ad84;
+      }
+
+      .archive-image img {
+        width: 100%;
+        height: 100%;
+        min-height: 420px;
+        display: block;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+        filter: saturate(0.8);
+      }
+
+      .archive-image:hover img {
+        transform: scale(1.06);
+      }
+
+      .image-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        padding: 17px;
+        color: #fff0dc;
+        background: linear-gradient(transparent, #160c19ee);
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      .image-corner {
+        position: absolute;
+        top: 12px;
+        right: 15px;
+        color: #f1d1a1;
+        font-size: 28px;
+      }
+
+      /* ARCHIVE TEXT */
+
+      .archive-text {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 25px 20px;
+      }
+
+      .archive-date {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        color: #d5b5c7;
+      }
+
+      .archive-date span {
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      .archive-date strong {
+        color: #e9c49c;
+        font-family: "Cinzel", serif;
+        font-size: 30px;
+        font-weight: 500;
+      }
+
+      .archive-text h3 {
+        color: #f0d4a8;
+        font-family: "Cinzel", serif;
+        font-size: 19px;
+        letter-spacing: 2px;
+        line-height: 1.6;
+      }
+
+      .archive-line {
+        width: 90px;
+        height: 1px;
+        margin: 20px 0;
+        background: linear-gradient(90deg, #e6bd94, transparent);
+      }
+
+      .archive-text > p {
+        color: #d3bdcc;
+        font-size: 12px;
+        line-height: 2.3;
+        margin-bottom: 17px;
+      }
+
+      .archive-signature {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #9b6c8666;
+      }
+
+      .archive-signature span {
+        color: #b995ab;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .archive-signature strong {
+        color: #e8c39f;
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        letter-spacing: 3px;
+      }
+
+      .archive-footer {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 38px;
+        color: #9d7e94;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      /* =========================================
+   MATRIARCHAL TRADITION
+========================================= */
+
+      .matriarchal-intro {
+        position: relative;
+        max-width: 760px;
+        margin: 0 auto 55px;
+        padding: 30px 45px;
+        text-align: center;
+        background: linear-gradient(120deg, #2c1a2d88, #4a294055, #2c1a2d88);
+        border-top: 1px solid #b98c9d88;
+        border-bottom: 1px solid #b98c9d88;
+      }
+
+      .matriarchal-intro p {
+        color: #ead4df;
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        line-height: 2.2;
+      }
+
+      .intro-quote {
+        display: block;
+        color: #e7b5c9;
+        font-family: Georgia, serif;
+        font-size: 48px;
+        line-height: 0.8;
+      }
+
+      .intro-quote.closing {
+        margin-top: 15px;
+      }
+
+      /* FOUR PILLARS */
+
+      .matriarchal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 35px;
+      }
+
+      .matriarchal-card {
+        position: relative;
+        min-height: 310px;
+        padding: 40px 32px;
+        overflow: hidden;
+        isolation: isolate;
+
+        background:
+          radial-gradient(circle at 50% 0%, #7b486344, transparent 60%),
+          linear-gradient(145deg, #302034, #190f1d 75%);
+
+        border: 1px solid #80566f;
+        transition:
+          border-color 0.4s,
+          box-shadow 0.4s;
+      }
+
+      .matriarchal-card::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        z-index: -1;
+        border: 1px solid #c18eaa33;
+        pointer-events: none;
+      }
+
+      .matriarchal-card::after {
+        content: "";
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        right: -65px;
+        bottom: -70px;
+        border: 1px solid #e5b5cc33;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 15px #e5b5cc08,
+          0 0 0 30px #e5b5cc05;
+        pointer-events: none;
+      }
+
+      .matriarchal-card:hover {
+        border-color: #e6b4cb;
+        box-shadow: 0 15px 40px #0005;
+      }
+
+      .matriarchal-number {
+        position: absolute;
+        top: 22px;
+        right: 25px;
+        color: #b18b9f66;
+        font-family: "Cinzel", serif;
+        font-size: 25px;
+      }
+
+      .matriarchal-icon {
+        color: #e9bfd0;
+        font-size: 42px;
+        text-shadow: 0 0 25px #e8a9c566;
+        margin-bottom: 20px;
+      }
+
+      .matriarchal-card-line {
+        width: 55px;
+        height: 1px;
+        background: #d8ad83;
+        margin-bottom: 20px;
+      }
+
+      .matriarchal-card h3 {
+        color: #f0d5ad;
+        font-family: "Cinzel", serif;
+        font-size: 15px;
+        letter-spacing: 1px;
+        line-height: 1.7;
+        margin-bottom: 8px;
+      }
+
+      .card-subtitle {
+        display: block;
+        color: #cf91ad;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 2px;
+        margin-bottom: 17px;
+      }
+
+      .matriarchal-card p {
+        max-width: 360px;
+        color: #cbb7c7;
+        font-size: 11px;
+        line-height: 2.2;
+      }
+
+      .card-flower {
+        position: absolute;
+        right: 22px;
+        bottom: 10px;
+        color: #e8a9c522;
+        font-size: 60px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 700px) {
+        .royal-archive,
+        .matriarchal-section {
+          padding: 70px 0 !important;
+        }
+
+        .archive-heading,
+        .matriarchal-heading {
+          margin-bottom: 35px;
+        }
+
+        .archive-layout {
+          grid-template-columns: 1fr;
+          gap: 15px;
+          padding: 12px;
+        }
+
+        .archive-image,
+        .archive-image img {
+          min-height: 260px;
+          height: 260px;
+        }
+
+        .archive-text {
+          padding: 25px 12px;
+        }
+
+        .archive-text h3 {
+          font-size: 16px;
+        }
+
+        .archive-text > p {
+          font-size: 11px;
+        }
+
+        .archive-footer {
+          flex-wrap: wrap;
+          gap: 10px;
+          font-size: 7px;
+        }
+
+        .matriarchal-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+
+        .matriarchal-card {
+          min-height: 260px;
+          padding: 32px 25px;
+        }
+
+        .matriarchal-intro {
+          padding: 25px 18px;
+        }
+
+        .matriarchal-intro p {
+          font-size: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .archive-image img {
+          transition: none;
+        }
+      }
+
+      /* =========================================
+   AUREVAYNE — ENCHANTED LANDS
+========================================= */
+
+      .enchanted-section,
+      .noble-society {
+        padding: 95px 0 !important;
+      }
+
+      .enchanted-heading,
+      .society-heading {
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      /* MAIN LANDSCAPE */
+
+      .enchanted-hero {
+        position: relative;
+        height: 430px;
+        overflow: hidden;
+        border: 1px solid #c79e9d;
+        box-shadow: 0 20px 55px #0006;
+      }
+
+      .enchanted-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, #160e1cdd, #160e1c66 55%, transparent),
+          linear-gradient(0deg, #160e1cdd, transparent 65%);
+      }
+
+      .enchanted-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 1s ease;
+      }
+
+      .enchanted-hero:hover img {
+        transform: scale(1.04);
+      }
+
+      .enchanted-overlay {
+        position: absolute;
+        z-index: 2;
+        left: 7%;
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: 470px;
+      }
+
+      .enchanted-overlay > span {
+        color: #e9b8c9;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 4px;
+      }
+
+      .enchanted-overlay h3 {
+        color: #f1d7b3;
+        font-family: "Cinzel", serif;
+        font-size: clamp(22px, 4vw, 35px);
+        letter-spacing: 2px;
+        line-height: 1.5;
+        margin: 20px 0;
+      }
+
+      .enchanted-overlay p {
+        color: #ead9e1;
+        font-size: 12px;
+        line-height: 2.2;
+      }
+
+      .enchanted-corner {
+        position: absolute;
+        z-index: 3;
+        top: 20px;
+        right: 25px;
+        color: #f1c9a3;
+        font-size: 32px;
+      }
+
+      /* GEOGRAPHY FEATURES */
+
+      .geography-features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .geography-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 24px 18px;
+        background: linear-gradient(145deg, #342139, #1c121f);
+        border: 1px solid #825a75;
+        transition: 0.3s ease;
+      }
+
+      .geography-feature:hover {
+        border-color: #e4b5c9;
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px #0004;
+      }
+
+      .geo-icon {
+        color: #e8b4cb;
+        font-size: 30px;
+      }
+
+      .geo-label {
+        color: #c995b0;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .geography-feature h3 {
+        color: #eed5b1;
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        margin: 10px 0;
+      }
+
+      .geography-feature p {
+        font-size: 10px;
+        line-height: 2;
+      }
+
+      /* GEOGRAPHY QUOTE */
+
+      .geography-quote {
+        max-width: 750px;
+        margin: 65px auto 0;
+        text-align: center;
+      }
+
+      .geography-quote > span {
+        color: #e8b4cb;
+        font-size: 30px;
+      }
+
+      .geography-quote p {
+        margin: 15px 0;
+        color: #ecd3df;
+        font-family: "Cinzel", serif;
+        font-size: 13px;
+        line-height: 2.2;
+      }
+
+      .geography-quote small {
+        color: #c395a9;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 3px;
+      }
+
+      /* =========================================
+   THE NOBLE SOCIETY
+========================================= */
+
+      /* FEATURE */
+
+      .society-feature {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        min-height: 350px;
+        border: 1px solid #a37b91;
+        background: #251728;
+        margin-bottom: 28px;
+      }
+
+      .society-feature-image {
+        overflow: hidden;
+        min-height: 350px;
+      }
+
+      .society-feature-image img {
+        width: 100%;
+        height: 100%;
+        min-height: 350px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.8s ease;
+      }
+
+      .society-feature:hover img {
+        transform: scale(1.04);
+      }
+
+      .society-feature-text {
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background:
+          radial-gradient(circle at top right, #87516a44, transparent 65%),
+          #211522;
+      }
+
+      .society-feature-text > span {
+        color: #d69db8;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      .society-feature-text h3 {
+        color: #f0d4ac;
+        font-family: "Cinzel", serif;
+        font-size: 22px;
+        margin-top: 15px;
+      }
+
+      .society-feature-text p {
+        color: #d3bdca;
+        font-size: 12px;
+        line-height: 2.3;
+      }
+
+      .society-signature {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 25px;
+        padding-top: 18px;
+        border-top: 1px solid #936a8055;
+      }
+
+      .society-signature span {
+        color: #c393aa;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .society-signature strong {
+        color: #e8b4cb;
+        font-size: 25px;
+      }
+
+      /* SOCIETY CARDS */
+
+      .society-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .society-card {
+        overflow: hidden;
+        background: linear-gradient(145deg, #302034, #1a111d);
+        border: 1px solid #79566f;
+        transition: 0.35s ease;
+      }
+
+      .society-card:hover {
+        border-color: #e8b4cb;
+        box-shadow: 0 15px 35px #0005;
+      }
+
+      .society-image {
+        position: relative;
+        height: 210px;
+        overflow: hidden;
+      }
+
+      .society-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, #160e1c88, transparent 70%);
+        pointer-events: none;
+      }
+
+      .society-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s ease;
+      }
+
+      .society-card:hover .society-image img {
+        transform: scale(1.08);
+      }
+
+      .society-image-icon {
+        position: absolute;
+        z-index: 2;
+        top: 15px;
+        right: 18px;
+        color: #f0d0a9;
+        font-size: 25px;
+        text-shadow: 0 2px 10px #000;
+      }
+
+      .society-card-content {
+        padding: 25px;
+      }
+
+      .society-card-content > span {
+        color: #d19ab3;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .society-card-content h3 {
+        color: #eed4ae;
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        margin: 13px 0;
+      }
+
+      .society-card-content p {
+        color: #cbb6c7;
+        font-size: 11px;
+        line-height: 2.2;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 700px) {
+        .enchanted-section,
+        .noble-society {
+          padding: 70px 0 !important;
+        }
+
+        .enchanted-hero {
+          height: 350px;
+        }
+
+        .enchanted-overlay {
+          left: 22px;
+          right: 22px;
+        }
+
+        .enchanted-overlay h3 {
+          font-size: 23px;
+        }
+
+        .enchanted-overlay p {
+          font-size: 10px;
+        }
+
+        .geography-features {
+          grid-template-columns: 1fr;
+        }
+
+        .geography-feature {
+          padding: 22px;
+        }
+
+        .society-feature {
+          grid-template-columns: 1fr;
+        }
+
+        .society-feature-image,
+        .society-feature-image img {
+          min-height: 230px;
+          height: 230px;
+        }
+
+        .society-feature-text {
+          padding: 28px 22px;
+        }
+
+        .society-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .society-image {
+          height: 220px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .enchanted-hero img,
+        .society-feature-image img,
+        .society-image img {
+          transition: none;
+        }
+      }
+
+      /* =========================================
+   AUREVAYNE — ROYAL VALUES
+========================================= */
+
+      .matriarch-values {
+        position: relative;
+        padding: 100px 0 !important;
+        overflow: hidden;
+      }
+
+      .values-heading,
+      .emblem-heading {
+        text-align: center;
+        margin-bottom: 55px;
+      }
+
+      .values-heading > span,
+      .emblem-heading > span {
+        color: #d6a2bb;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 4px;
+      }
+
+      .values-ornament {
+        color: #e5b8cc;
+        margin: 20px 0;
+        letter-spacing: 3px;
+      }
+
+      .values-heading h2,
+      .emblem-heading h2 {
+        font-size: clamp(19px, 4vw, 27px);
+      }
+
+      .values-heading > p,
+      .emblem-heading > p {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      /* SHOWCASE */
+
+      .values-showcase {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        align-items: center;
+        gap: 55px;
+        padding: 40px;
+        background:
+          radial-gradient(circle at 20% 50%, #77415c55, transparent 45%),
+          linear-gradient(135deg, #2c1c30, #170f1a);
+        border: 1px solid #966d83;
+      }
+
+      /* EMBLEM */
+
+      .values-emblem {
+        position: relative;
+        width: 250px;
+        height: 250px;
+        margin: auto;
+        display: grid;
+        place-items: center;
+      }
+
+      .emblem-orbit {
+        position: absolute;
+        border: 1px solid #e4b6c888;
+        border-radius: 50%;
+      }
+
+      .orbit-one {
+        inset: 0;
+        animation: emblemRotate 30s linear infinite;
+      }
+
+      .orbit-two {
+        inset: 17px;
+        border-style: dashed;
+        animation: emblemRotate 40s linear infinite reverse;
+      }
+
+      .emblem-inner {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle, #62415c, #241526);
+        border: 2px solid #d5b07e;
+        box-shadow:
+          0 0 30px #e8a9c533,
+          inset 0 0 25px #d8a8c322;
+      }
+
+      .emblem-inner span {
+        color: #e9d5a4;
+        font-size: 25px;
+      }
+
+      .emblem-inner strong {
+        color: #f2c1d6;
+        font-size: 62px;
+        line-height: 1.2;
+      }
+
+      .emblem-inner small {
+        color: #e9d5a4;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      @keyframes emblemRotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* VALUES ENTRIES */
+
+      .values-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .value-entry {
+        display: grid;
+        grid-template-columns: 38px 1fr 35px;
+        gap: 15px;
+        align-items: center;
+        padding: 23px 0;
+        border-bottom: 1px solid #936b8055;
+        transition: 0.3s;
+      }
+
+      .value-entry:hover {
+        padding-left: 10px;
+        border-color: #e8b4cb;
+      }
+
+      .value-number {
+        color: #c18ba5;
+        font-family: "Cinzel", serif;
+        font-size: 13px;
+      }
+
+      .value-en {
+        color: #c995b0;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .value-entry h3 {
+        color: #f0d7b5;
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        margin: 7px 0;
+      }
+
+      .value-entry p {
+        font-size: 10px;
+        line-height: 2;
+      }
+
+      .value-symbol {
+        color: #e6b5cb;
+        font-size: 27px;
+      }
+
+      /* MOTTO */
+
+      .values-motto {
+        text-align: center;
+        margin-top: 55px;
+      }
+
+      .values-motto span {
+        color: #c995b0;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 4px;
+      }
+
+      .values-motto p {
+        margin: 18px 0;
+        color: #f1d5df;
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+
+      .values-motto div {
+        color: #e6b5cb;
+        font-size: 24px;
+      }
+
+      /* =========================================
+   THE ROYAL EMBLEM
+========================================= */
+
+      .royal-emblem-section {
+        padding: 100px 0 !important;
+      }
+
+      .royal-emblem {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 55px;
+        padding: 45px;
+        background:
+          radial-gradient(circle at 25% 50%, #6b405d55, transparent 50%),
+          #1e1421;
+        border: 1px solid #9e7890;
+      }
+
+      .emblem-frame {
+        position: relative;
+        max-width: 350px;
+        width: 100%;
+        min-height: 390px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #c9a45e;
+        outline: 1px solid #c9a45e55;
+        outline-offset: 9px;
+        background: radial-gradient(circle, #51334e, #1a111e 75%);
+        box-shadow: 0 0 50px #0006;
+      }
+
+      .emblem-crown {
+        color: #e9d5a4;
+        font-size: 65px;
+        margin-bottom: 10px;
+        text-shadow: 0 0 20px #e9d5a455;
+      }
+
+      .emblem-shield {
+        position: relative;
+        width: 180px;
+        height: 205px;
+        clip-path: polygon(50% 0, 100% 18%, 90% 75%, 50% 100%, 10% 75%, 0 18%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #e8d2a0, #986c48 50%, #4e3046);
+        border: none;
+      }
+
+      .shield-decoration {
+        color: #fff0c6;
+        font-size: 25px;
+      }
+
+      .shield-rose {
+        color: #8b3e68;
+        font-size: 88px;
+        text-shadow: 0 3px 12px #41213977;
+      }
+
+      .shield-bottom {
+        color: #fff0c6;
+        font-family: "Cinzel", serif;
+        font-size: 18px;
+      }
+
+      .emblem-ribbon {
+        margin-top: 20px;
+        padding: 9px 25px;
+        background: linear-gradient(90deg, #78513d, #d6b27a, #78513d);
+        color: #251827;
+        font-family: "Cinzel", serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      .emblem-stars {
+        color: #e9d5a4;
+        margin-top: 20px;
+      }
+
+      .emblem-description {
+        padding: 15px;
+      }
+
+      .emblem-kicker {
+        color: #d49bb5;
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      .emblem-description h3 {
+        color: #f0d5b0;
+        font-family: "Cinzel", serif;
+        font-size: 25px;
+        margin: 18px 0;
+      }
+
+      .emblem-divider {
+        width: 100px;
+        height: 1px;
+        background: #c9a45e;
+        margin: 20px 0;
+      }
+
+      .emblem-quote {
+        color: #edc7d7 !important;
+        font-family: "Cinzel", serif;
+        font-size: 13px !important;
+        line-height: 2.2;
+        margin-bottom: 20px;
+      }
+
+      .emblem-description > p:not(.emblem-quote) {
+        font-size: 11px;
+        line-height: 2.3;
+      }
+
+      .emblem-details {
+        margin-top: 25px;
+        border-top: 1px solid #956b8055;
+      }
+
+      .emblem-details div {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 14px 0;
+        border-bottom: 1px solid #956b8044;
+      }
+
+      .emblem-details span {
+        color: #ca91ab;
+        font-family: "Cinzel", serif;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .emblem-details strong {
+        color: #e9d5c0;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 700px) {
+        .matriarch-values,
+        .royal-emblem-section {
+          padding: 65px 0 !important;
+        }
+
+        .values-showcase {
+          grid-template-columns: 1fr;
+          gap: 30px;
+          padding: 25px 18px;
+        }
+
+        .values-emblem {
+          width: 210px;
+          height: 210px;
+        }
+
+        .emblem-inner {
+          width: 155px;
+          height: 155px;
+        }
+
+        .emblem-inner strong {
+          font-size: 50px;
+        }
+
+        .royal-emblem {
+          grid-template-columns: 1fr;
+          padding: 25px 18px;
+          gap: 35px;
+        }
+
+        .emblem-frame {
+          min-height: 350px;
+        }
+
+        .emblem-description {
+          padding: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .emblem-orbit {
+          animation: none;
+        }
+      }
+
+      /* ROYAL DISTRICT INTERACTION */
+
+      .map-building {
+        cursor: pointer;
+      }
+
+      .map-building:focus-visible {
+        outline: 2px solid var(--pink-light);
+        outline-offset: 5px;
+        border-radius: 10px;
+      }
+
+      .district-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        place-items: center;
+        padding: 20px;
+        background: rgba(8, 5, 12, 0.86);
+        backdrop-filter: blur(12px);
+      }
+
+      .district-modal.is-open {
+        display: grid;
+        animation: districtFade 0.3s ease;
+      }
+
+      .district-modal-panel {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: min(900px, 100%);
+        max-height: 85vh;
+        overflow: auto;
+        background: #1b121e;
+        border: 1px solid rgba(232, 169, 197, 0.45);
+        box-shadow: 0 25px 100px #000;
+        animation: districtRise 0.4s ease;
+      }
+
+      .district-close {
+        position: absolute;
+        top: 14px;
+        right: 17px;
+        z-index: 2;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        color: #fff;
+        background: rgba(15, 8, 17, 0.7);
+        font-size: 27px;
+        cursor: pointer;
+      }
+
+      .district-image {
+        position: relative;
+        min-height: 420px;
+        background: #241526;
+      }
+
+      .district-image img {
+        width: 100%;
+        height: 100%;
+        min-height: 420px;
+        object-fit: cover;
+      }
+
+      .district-image span {
+        position: absolute;
+        left: 22px;
+        bottom: 22px;
+        padding: 9px 15px;
+        color: #fff0f7;
+        background: rgba(25, 12, 27, 0.8);
+        border: 1px solid rgba(232, 169, 197, 0.5);
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .district-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 55px 42px;
+      }
+
+      .district-overline {
+        color: var(--pink);
+        font-size: 10px;
+        letter-spacing: 3px;
+      }
+
+      .district-content h2 {
+        margin: 20px 0;
+        color: var(--pink-light);
+        font-family: "Cinzel", serif;
+        font-size: clamp(25px, 3vw, 38px);
+      }
+
+      .district-content p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 2;
+      }
+
+      .district-divider {
+        width: 65px;
+        height: 1px;
+        margin: 28px 0;
+        background: var(--gold);
+      }
+
+      .district-signature {
+        color: var(--gold);
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      @keyframes districtFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes districtRise {
+        from {
+          opacity: 0;
+          transform: translateY(25px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (max-width: 650px) {
+        .district-modal-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .district-image,
+        .district-image img {
+          min-height: 230px;
+          max-height: 250px;
+        }
+
+        .district-content {
+          padding: 32px 25px;
+        }
+      }
+
+      /* =================================
+   AUREVAYNE PAGE NAVIGATION
+================================= */
+
+      [data-city-page].city-page-hidden {
+        display: none !important;
+      }
+
+      [data-city-page].city-page-active {
+        animation: cityPageEnter 0.45s ease both;
+      }
+
+      .city-bottom-nav {
+        position: fixed;
+        z-index: 900;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: center;
+        justify-items: stretch;
+        gap: 8px;
+
+        width: min(850px, calc(100% - 30px));
+        padding: 12px;
+
+        background: rgba(24, 14, 27, 0.96);
+        border: 1px solid rgba(232, 169, 197, 0.35);
+        border-radius: 20px;
+
+        box-shadow: 0 12px 45px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(18px);
+      }
+
+      .city-nav-item {
+        width: 100%;
+        min-width: 0;
+        min-height: 68px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+
+        border: 1px solid transparent;
+        border-radius: 13px;
+        background: transparent;
+
+        color: #bdaab9;
+        cursor: pointer;
+        transition: 0.25s ease;
+      }
+
+      .city-nav-item span {
+        font-size: 20px;
+        color: #d7b8cb;
+      }
+
+      .city-nav-item small {
+        font-family: "Cinzel", serif;
+        font-size: 9px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+      .city-nav-item:hover {
+        background: rgba(232, 169, 197, 0.09);
+        color: #fff0f7;
+      }
+
+      .city-nav-item.active {
+        background: linear-gradient(
+          145deg,
+          rgba(232, 169, 197, 0.2),
+          rgba(185, 154, 203, 0.09)
+        );
+        border-color: rgba(232, 169, 197, 0.4);
+        color: #fff0f7;
+      }
+
+      .city-nav-item.active span {
+        color: #f0c4d9;
+      }
+
+      body {
+        padding-bottom: 125px;
+      }
+
+      @keyframes cityPageEnter {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 600px) {
+        .city-bottom-nav {
+          bottom: 8px;
+          width: calc(100% - 16px);
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 3px;
+          padding: 7px;
+          border-radius: 16px;
+        }
+        .city-nav-item {
+          min-height: 55px;
+          gap: 4px;
+          border-radius: 10px;
+        }
+
+        .city-nav-item span {
+          font-size: 17px;
+        }
+        .city-nav-item small {
+          font-size: 7px;
+          letter-spacing: 0.4px;
+        }
+
+        body {
+          padding-bottom: 100px;
+        }
+      }
+      /* FORCE FIX — AUREVAYNE NAVIGATION */
+
+      .city-bottom-nav {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(2, 65px) !important;
+        width: min(850px, calc(100% - 30px)) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 8px !important;
+        padding: 12px !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+      }
+
+      .city-bottom-nav .city-nav-item {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 65px !important;
+        flex: none !important;
+        margin: 0 !important;
+      }
+
+      @media (max-width: 600px) {
+        .city-bottom-nav {
+          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+          grid-template-rows: repeat(2, 55px) !important;
+          gap: 4px !important;
+          padding: 7px !important;
+        }
+
+        .city-bottom-nav .city-nav-item {
+          height: 55px !important;
+        }
+      }
+      /* AUREVAYNE NAV — FINAL OVERRIDE */
+
+      #cityBottomNav {
+        position: fixed !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: 18px !important;
+        top: auto !important;
+        transform: translateX(-50%) !important;
+
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(2, 65px) !important;
+
+        width: min(850px, calc(100% - 30px)) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 8px !important;
+        padding: 12px !important;
+
+        align-items: stretch !important;
+        justify-content: stretch !important;
+        box-sizing: border-box !important;
+      }
+
+      #cityBottomNav > .city-nav-item {
+        display: flex !important;
+        flex: none !important;
+        width: 100% !important;
+        height: 65px !important;
+        min-height: 0 !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      @media (max-width: 600px) {
+        #cityBottomNav {
+          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+          grid-template-rows: repeat(2, 55px) !important;
+          gap: 4px !important;
+          padding: 7px !important;
+          bottom: 8px !important;
+          width: calc(100% - 16px) !important;
+        }
+
+        #cityBottomNav > .city-nav-item {
+          height: 55px !important;
+        }
+      }
     </style>
     <style>
       body.auth-checking {
@@ -1328,188 +3274,485 @@
     <main>
       <!-- HERO -->
 
-      <section class="hero">
-        <small>REGNUM EVERELLIS DE VALMONT</small>
+      <!-- AUREVAYNE GRAND HERO -->
+      <section class="hero aurevayne-hero" id="top" data-city-page="overview">
+        <div class="hero-overlay"></div>
+        <div class="hero-frame"></div>
 
-        <div class="ornament">✧ ❀ ✧</div>
+        <div class="hero-content">
+          <div class="hero-crown">♛</div>
 
-        <h1>AUREVAYNE</h1>
+          <div class="hero-eyebrow">REGNUM EVERELLIS DE VALMONT</div>
 
-        <div class="subtitle">АУРЕВЭЙН · ЭХИЙН ЭРХТ ХОТ</div>
+          <div class="hero-divider">
+            <span>✧</span>
+          </div>
 
-        <div class="line"></div>
+          <h1>AUREVAYNE</h1>
 
-        <p class="hero-description">
-          Эхийн удам, эмэгтэйчүүдийн эрх мэдэл, өв уламжлалыг дээдэлдэг
-          Эвереллисийн эрхэмсэг хот. Энд угсаа залгамжлал, гэр бүлийн нэр төр,
-          эхийн өв соёл үеэс үед уламжлагдан хадгалагддаг.
-        </p>
+          <div class="hero-subtitle">АУРЕВЭЙН · ЭХИЙН ЭРХТ ХОТ</div>
 
-        <div class="hero-symbol">❀</div>
+          <p class="hero-description">
+            Эхийн удам, эмэгтэйчүүдийн эрх мэдэл, өв уламжлалын сүр жавхланг
+            хадгалсан Эвереллисийн эрхэмсэг хот.
+          </p>
 
-        <a href="#history" class="hero-button">ХОТТОЙ ТАНИЛЦАХ</a>
+          <a href="#history" class="hero-button" data-target="history">
+            <span>ХОТЫН ЕРТӨНЦӨД НЭВТРЭХ</span>
+            <span class="button-arrow">→</span>
+          </a>
+
+          <div class="hero-bottom">
+            <span>EST. 1500</span>
+            <span>✧</span>
+            <span>THE MATERNAL DYNASTY</span>
+          </div>
+        </div>
+
+        <div class="hero-side-label">THE CITY OF ROSES</div>
+
+        <div class="hero-bottom-hint">
+          SCROLL TO DISCOVER
+          <span>↓</span>
+        </div>
       </section>
 
       <div class="content">
         <!-- HISTORY -->
 
-        <section id="history">
-          <div class="section-label">I · THE ORIGIN</div>
-          <h2>I. ХОТЫН ТҮҮХ</h2>
+        <!-- ROYAL ARCHIVE -->
+        <section id="history" class="royal-archive" data-city-page="history">
+          <div class="archive-heading">
+            <span class="archive-kicker">THE ROYAL CHRONICLES · VOL. I</span>
+            <div class="archive-ornament">✧ ━━━━━ ♛ ━━━━━ ✧</div>
+            <h2>I. THE ORIGIN OF AUREVAYNE</h2>
+            <p>АУРЕВЭЙН ХОТЫН ҮҮСЭЛ, ТҮҮХЭН УЛАМЖЛАЛ</p>
+          </div>
 
-          <div class="history-box">
-            <p>
-              Aurevayne хот нь 1500-аад оны үед Everellis улс анх байгуулагдахад
-              Аурелиа Вэйн хэмээх эмэгтэй язгууртны үндэслэн босгосон, улсын
-              баруун хэсэгт орших 300 жилийн түүхтэй эртний хот юм.
-            </p>
+          <div class="archive-layout">
+            <div class="archive-image">
+              <img
+                src="images/cards/aurevayne/palace.jpg"
+                alt="Aurevayne Royal Palace"
+                loading="lazy"
+              />
 
-            <p>
-              Гурван зууны туршид Эхийн эрхт ёсоо хамгаалан, урлаг, худалдаа,
-              хувцас загварын төв болон хөгжиж, сүрлэг архитектур, цэцэгсийн
-              хүрээлэнгээрээ алдаршжээ. Өдгөө 1837 он гэхэд хот нь соёл,
-              уламжлал, язгууртны дэг жаягаа хадгалсан хүчирхэг хот болсон байв.
-            </p>
+              <div class="image-caption">
+                <span>FIGURE I</span>
+                <span>THE ROYAL PALACE</span>
+              </div>
+
+              <div class="image-corner">✧</div>
+            </div>
+
+            <div class="archive-text">
+              <div class="archive-date">
+                <span>ESTABLISHED</span>
+                <strong>1500</strong>
+              </div>
+
+              <h3>THE MATERNAL DYNASTY</h3>
+
+              <div class="archive-line"></div>
+
+              <p>
+                Aurevayne хот нь 1500-аад оны үед Everellis улс анх
+                байгуулагдахад Аурелиа Вэйн хэмээх эмэгтэй язгууртны үндэслэн
+                босгосон, улсын баруун хэсэгт орших эртний хот юм.
+              </p>
+
+              <p>
+                Гурван зууны туршид Эхийн эрхт ёсоо хамгаалан, урлаг, худалдаа,
+                хувцас загварын төв болон хөгжиж, сүрлэг архитектур, цэцэгсийн
+                хүрээлэнгээрээ алдаршжээ.
+              </p>
+
+              <p>
+                Өдгөө 1837 онд тус хот нь соёл, уламжлал, язгууртны дэг жаягаа
+                хадгалсан, Эвереллисийн хамгийн онцгой хотуудын нэг болон оршин
+                тогтнож байна.
+              </p>
+
+              <div class="archive-signature">
+                <span>THE LEGACY OF AURELIA VEYNE</span>
+                <strong>✧ AUREVAYNE ✧</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-footer">
+            <span>REGNUM EVERELLIS DE VALMONT</span>
+            <span>✧</span>
+            <span>ROYAL HISTORICAL RECORD</span>
           </div>
         </section>
 
         <!-- MATRIARCHY -->
 
-        <section>
-          <div class="section-label">II · MATRIARCHAL TRADITION</div>
-          <h2>II. ЭХИЙН ЭРХТ ЁС</h2>
+        <!-- MATRIARCHAL TRADITION -->
+        <section class="matriarchal-section" data-city-page="matriarchal">
+          <div class="matriarchal-heading">
+            <span class="archive-kicker">THE FOUR PILLARS OF AUREVAYNE</span>
 
-          <p>
-            Ауревэйн хотын нийгэм нь эхийн эрхт ёсны уламжлалд тулгуурладаг.
-            Эмэгтэйчүүд гэр бүл, нийгэм, хотын удирдлагад чухал байр суурь
-            эзэлж, удам угсаа болон гэр бүлийн өвийг хадгалан хамгаална.
-          </p>
+            <div class="archive-ornament">✧ ━━━ ❀ ━━━ ✧</div>
 
-          <div class="matriarchy-grid">
-            <article class="matriarchy-card">
-              <div class="icon">♛</div>
+            <h2>II. THE MATRIARCHAL ORDER</h2>
+
+            <p>ЭХИЙН УДАМ · ӨВ УЛАМЖЛАЛ · ЭМЭГТЭЙЧҮҮДИЙН МАНЛАЙЛАЛ</p>
+          </div>
+
+          <div class="matriarchal-intro">
+            <span class="intro-quote">“</span>
+
+            <p>
+              Ауревэйн хотын хүч чадал нь зөвхөн титэмд бус, эхээс охинд дамжин
+              ирсэн удам угсаа, гэр бүлийн нэр төр, үе дамжсан өвд оршдог.
+            </p>
+
+            <span class="intro-quote closing">”</span>
+          </div>
+
+          <div class="matriarchal-grid">
+            <article class="matriarchal-card">
+              <div class="matriarchal-number">01</div>
+              <div class="matriarchal-icon">♛</div>
+              <div class="matriarchal-card-line"></div>
+
               <h3>ЭХИЙН УДАМ</h3>
+
+              <span class="card-subtitle">THE MATERNAL LINE</span>
+
               <p>
                 Гэр бүлийн нэр, угсаа залгамжлал болон өв уламжлал эхийн
                 шугамаар дамжин хадгалагдана.
               </p>
+
+              <div class="card-flower">❀</div>
             </article>
 
-            <article class="matriarchy-card">
-              <div class="icon">❀</div>
+            <article class="matriarchal-card">
+              <div class="matriarchal-number">02</div>
+              <div class="matriarchal-icon">❀</div>
+              <div class="matriarchal-card-line"></div>
+
               <h3>ЭМЭГТЭЙЧҮҮДИЙН МАНЛАЙЛАЛ</h3>
+
+              <span class="card-subtitle">THE POWER OF WOMEN</span>
+
               <p>
                 Эмэгтэйчүүд хотын нийгэм, гэр бүл, соёлын хөгжилд манлайлах
                 үүрэгтэй оролцоно.
               </p>
+
+              <div class="card-flower">✧</div>
             </article>
 
-            <article class="matriarchy-card">
-              <div class="icon">◇</div>
+            <article class="matriarchal-card">
+              <div class="matriarchal-number">03</div>
+              <div class="matriarchal-icon">◇</div>
+              <div class="matriarchal-card-line"></div>
+
               <h3>ГЭР БҮЛИЙН ӨВ</h3>
+
+              <span class="card-subtitle">THE NOBLE LEGACY</span>
+
               <p>
                 Гэр бүлийн хөрөнгө, нэр төр, уламжлалыг дараагийн үед өвлүүлэн
                 үлдээхийг эрхэмлэнэ.
               </p>
+
+              <div class="card-flower">❀</div>
             </article>
 
-            <article class="matriarchy-card">
-              <div class="icon">✧</div>
+            <article class="matriarchal-card">
+              <div class="matriarchal-number">04</div>
+              <div class="matriarchal-icon">✧</div>
+              <div class="matriarchal-card-line"></div>
+
               <h3>ЭХИЙН ЗӨВЛӨЛ</h3>
+
+              <span class="card-subtitle">THE MATERNAL COUNCIL</span>
+
               <p>
                 Удам угсаа, гэр бүлийн уламжлал, хотын ёс заншлыг хамгаалах нэр
                 хүндтэй зөвлөл.
               </p>
+
+              <div class="card-flower">♛</div>
             </article>
           </div>
         </section>
 
         <!-- GEOGRAPHY -->
 
-        <section>
-          <div class="section-label">III · GEOGRAPHY</div>
-          <h2>III. ГАЗАРЗҮЙН ОНЦЛОГ</h2>
+        <!-- III · THE ENCHANTED LANDS -->
+        <section class="enchanted-section" data-city-page="geography">
+          <div class="enchanted-heading">
+            <span class="archive-kicker">BEYOND THE ROYAL GATES</span>
+            <div class="archive-ornament">✧ ━━━━━ ❀ ━━━━━ ✧</div>
+            <h2>III. THE ENCHANTED LANDS</h2>
+            <p>АУРЕВЭЙН ХОТЫН БАЙГАЛЬ, АРХИТЕКТУР</p>
+          </div>
 
-          <p>
-            Ауревэйн нь цэцэгт хөндий, тунгалаг гол мөрөн, намхан толгод,
-            үзэсгэлэнт цэцэрлэгт хүрээлэнгээр хүрээлэгдсэн нутаг юм.
-          </p>
+          <div class="enchanted-hero">
+            <img
+              src="images/cards/aurevayne/garden.jpg"
+              alt="Aurevayne royal gardens"
+              loading="lazy"
+            />
 
-          <p>
-            Хотын төвд язгууртны ордон, эхийн өвийн ордон, уламжлалт цэцэрлэгүүд
-            байрлах бөгөөд хотын архитектур нь уран хийц, цэцгэн хээ, нуман
-            багануудаараа онцлог.
-          </p>
+            <div class="enchanted-overlay">
+              <span>THE LAND OF ETERNAL BLOSSOMS</span>
+              <h3>THE BEAUTY OF AUREVAYNE</h3>
+              <p>
+                Цэцэгт хөндий, тунгалаг гол мөрөн, сүрлэг орд харш, нууцлаг
+                цэцэрлэгүүдийн нутаг.
+              </p>
+            </div>
+
+            <div class="enchanted-corner">✧</div>
+          </div>
+
+          <div class="geography-features">
+            <article class="geography-feature">
+              <span class="geo-icon">❀</span>
+              <div>
+                <span class="geo-label">THE BLOOMING VALLEY</span>
+                <h3>ЦЭЦЭГТ ХӨНДИЙ</h3>
+                <p>
+                  Өнгө өнгийн цэцэгс, ногоон толгод, байгалийн үзэсгэлэнгээр
+                  хүрээлэгдсэн нутаг.
+                </p>
+              </div>
+            </article>
+
+            <article class="geography-feature">
+              <span class="geo-icon">♧</span>
+              <div>
+                <span class="geo-label">THE SILVER RIVER</span>
+                <h3>МӨНГӨН ГОЛ</h3>
+                <p>
+                  Хотын дундуур урсах тунгалаг гол нь худалдаа, аялал, хотын
+                  амьдралын чухал хэсэг.
+                </p>
+              </div>
+            </article>
+
+            <article class="geography-feature">
+              <span class="geo-icon">♜</span>
+              <div>
+                <span class="geo-label">ROYAL ARCHITECTURE</span>
+                <h3>ХААНЫ АРХИТЕКТУР</h3>
+                <p>
+                  Нуман багана, цэцгэн хээ, гоёмсог ордон харшаараа алдартай.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="geography-quote">
+            <span>✧</span>
+            <p>
+              “Байгалийн гоо үзэсгэлэн, язгууртны сүр жавхлан энд нэгэн ертөнц
+              болон нэгддэг.”
+            </p>
+            <small>— THE CHRONICLES OF AUREVAYNE</small>
+          </div>
         </section>
 
         <!-- CULTURE -->
 
-        <section>
-          <div class="section-label">IV · CITY LIFE</div>
-          <h2>IV. НИЙГЭМ, СОЁЛ</h2>
+        <!-- IV · THE NOBLE SOCIETY -->
+        <section class="noble-society" data-city-page="culture">
+          <div class="society-heading">
+            <span class="archive-kicker">A WORLD OF GRACE AND PRESTIGE</span>
+            <div class="archive-ornament">✧ ━━━━━ ♛ ━━━━━ ✧</div>
+            <h2>IV. THE NOBLE SOCIETY</h2>
+            <p>АУРЕВЭЙН ХОТЫН НИЙГЭМ, СОЁЛ, АМЬДРАЛЫН ХЭВ МАЯГ</p>
+          </div>
 
-          <div class="culture-grid">
-            <article class="culture-card">
-              <h3>ГЭР БҮЛИЙН УЛАМЖЛАЛ</h3>
+          <div class="society-feature">
+            <div class="society-feature-image">
+              <img
+                src="images/cards/aurevayne/theatre.jpg"
+                alt="Royal Theatre"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="society-feature-text">
+              <span>THE ART OF NOBILITY</span>
+              <h3>ЯЗГУУРТНЫ СОЁЛ</h3>
+              <div class="archive-line"></div>
+
               <p>
-                Удам угсаа, гэр бүлийн нэр төр, үе дамжсан өв соёлыг хамгаалж,
-                хүндэтгэнэ.
+                Ауревэйн хотын нийгэм нь боловсрол, урлаг, гоо зүй, гэр бүлийн
+                уламжлалыг эрхэмлэдэг. Язгууртны ёслол, театр, уран зураг,
+                хөгжим нь хотын амьдралын салшгүй хэсэг юм.
               </p>
+
+              <div class="society-signature">
+                <span>THE CULTURAL HEART OF AUREVAYNE</span>
+                <strong>❀</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="society-grid">
+            <article class="society-card">
+              <div class="society-image">
+                <img
+                  src="images/cards/aurevayne/museum.jpg"
+                  alt="Royal Museum"
+                  loading="lazy"
+                />
+                <span class="society-image-icon">◇</span>
+              </div>
+
+              <div class="society-card-content">
+                <span>01 · FAMILY HERITAGE</span>
+                <h3>ГЭР БҮЛИЙН УЛАМЖЛАЛ</h3>
+                <p>
+                  Удам угсаа, гэр бүлийн нэр төр, үе дамжсан өв соёлыг хамгаалж,
+                  хүндэтгэнэ.
+                </p>
+              </div>
             </article>
 
-            <article class="culture-card">
-              <h3>УРЛАГ, ГОЁЛ ЧИМЭГЛЭЛ</h3>
-              <p>
-                Үнэт эдлэл, торгон нэхмэл, цэцгэн хээтэй гар урлал болон уран
-                зургийн соёл хөгжсөн.
-              </p>
+            <article class="society-card">
+              <div class="society-image">
+                <img
+                  src="images/cards/aurevayne/theatre.jpg"
+                  alt="Royal Theatre"
+                  loading="lazy"
+                />
+                <span class="society-image-icon">♬</span>
+              </div>
+
+              <div class="society-card-content">
+                <span>02 · ARTS AND CRAFTS</span>
+                <h3>УРЛАГ, ГОЁЛ ЧИМЭГЛЭЛ</h3>
+                <p>
+                  Үнэт эдлэл, торгон нэхмэл, цэцгэн хээтэй гар урлал, уран
+                  зургийн соёл хөгжсөн.
+                </p>
+              </div>
             </article>
 
-            <article class="culture-card">
-              <h3>БОЛОВСРОЛ, ЁС ЗҮЙ</h3>
-              <p>
-                Гэр бүлийн түүх, ёс заншил, нийгмийн хариуцлагыг залуу үед
-                өвлүүлнэ.
-              </p>
+            <article class="society-card">
+              <div class="society-image">
+                <img
+                  src="images/cards/aurevayne/garden.jpg"
+                  alt="Royal Gardens"
+                  loading="lazy"
+                />
+                <span class="society-image-icon">✧</span>
+              </div>
+
+              <div class="society-card-content">
+                <span>03 · EDUCATION AND ETHICS</span>
+                <h3>БОЛОВСРОЛ, ЁС ЗҮЙ</h3>
+                <p>
+                  Гэр бүлийн түүх, ёс заншил, нийгмийн хариуцлагыг залуу үед
+                  өвлүүлэн уламжлуулна.
+                </p>
+              </div>
             </article>
 
-            <article class="culture-card">
-              <h3>ЁСЛОЛ, БАЯР НААДАМ</h3>
-              <p>
-                Эхийн өв, гэр бүлийн нэгдэл, эмэгтэйчүүдийн манлайллыг хүндэтгэх
-                ёслол зохион байгуулна.
-              </p>
+            <article class="society-card">
+              <div class="society-image">
+                <img
+                  src="images/cards/aurevayne/palace.jpg"
+                  alt="Royal Palace"
+                  loading="lazy"
+                />
+                <span class="society-image-icon">♛</span>
+              </div>
+
+              <div class="society-card-content">
+                <span>04 · CEREMONIES AND FESTIVALS</span>
+                <h3>ЁСЛОЛ, БАЯР НААДАМ</h3>
+                <p>
+                  Эхийн өв, гэр бүлийн нэгдэл, эмэгтэйчүүдийн манлайллыг
+                  хүндэтгэх ёслол зохион байгуулна.
+                </p>
+              </div>
             </article>
           </div>
         </section>
 
-        <!-- VALUES -->
+        <!-- V · THE VALUES OF THE MATRIARCH -->
+        <section class="matriarch-values" data-city-page="values">
+          <div class="values-heading">
+            <span>THE FOUNDATION OF AUREVAYNE</span>
+            <div class="values-ornament">✧ ━━━━━ ❀ ━━━━━ ✧</div>
+            <h2>V. THE VALUES OF THE MATRIARCH</h2>
+            <p>АУРЕВЭЙН ХОТЫН ҮНЭТ ЗҮЙЛС, ҮЗЭЛ САНАА</p>
+          </div>
 
-        <section>
-          <div class="section-label">V · CITY VALUES</div>
-          <h2>V. ХОТЫН ҮНЭТ ЗҮЙЛС</h2>
-
-          <div class="values">
-            <div class="value">
-              <span>❀</span>
-              <h3>ЭХИЙН ӨВ</h3>
+          <div class="values-showcase">
+            <div class="values-emblem">
+              <div class="emblem-orbit orbit-one"></div>
+              <div class="emblem-orbit orbit-two"></div>
+              <div class="emblem-inner">
+                <span>♛</span>
+                <strong>❀</strong>
+                <small>AUREVAYNE</small>
+              </div>
             </div>
 
-            <div class="value">
-              <span>♛</span>
-              <h3>МАНЛАЙЛАЛ</h3>
-            </div>
+            <div class="values-list">
+              <article class="value-entry">
+                <span class="value-number">01</span>
+                <div>
+                  <span class="value-en">MATERNAL HERITAGE</span>
+                  <h3>ЭХИЙН ӨВ</h3>
+                  <p>
+                    Эхийн удам, өв уламжлал, гэр бүлийн түүхийг үеэс үед
+                    хадгална.
+                  </p>
+                </div>
+                <span class="value-symbol">❀</span>
+              </article>
 
-            <div class="value">
-              <span>◇</span>
-              <h3>УДАМ УГСАА</h3>
+              <article class="value-entry">
+                <span class="value-number">02</span>
+                <div>
+                  <span class="value-en">NOBLE LEADERSHIP</span>
+                  <h3>МАНЛАЙЛАЛ</h3>
+                  <p>
+                    Хариуцлага, ухаалаг шийдвэр, эмэгтэйчүүдийн манлайллыг
+                    эрхэмлэнэ.
+                  </p>
+                </div>
+                <span class="value-symbol">♛</span>
+              </article>
+
+              <article class="value-entry">
+                <span class="value-number">03</span>
+                <div>
+                  <span class="value-en">BLOODLINE AND LEGACY</span>
+                  <h3>УДАМ УГСАА</h3>
+                  <p>
+                    Гэр бүлийн нэр төр, өв хөрөнгө, язгуур угсааны үнэ цэнийг
+                    хамгаална.
+                  </p>
+                </div>
+                <span class="value-symbol">◇</span>
+              </article>
             </div>
+          </div>
+
+          <div class="values-motto">
+            <span>THE MATRIARCHAL CREED</span>
+            <p>“ӨВӨӨ ХАДГАЛЖ, ИРЭЭДҮЙГ БҮТЭЭНЭ.”</p>
+            <div>✧</div>
           </div>
         </section>
 
         <!-- CITY MAP -->
 
-        <section id="city-map">
+        <section id="city-map" data-city-page="map">
           <div class="section-label">VI · EXPLORE THE CITY</div>
           <h2>VI. АУРЕВЭЙН ХОТЫН ГАЗРЫН ЗУРАГ</h2>
 
@@ -1518,198 +3761,303 @@
             байгууламжуудын байршил.
           </p>
 
-          <div class="map-scroll"></div>
+          <!-- EMBLEM -->
+
+          <div class="map-scroll">
+            <div class="map-mobile-hint">
+              Газрын зургийг хуруугаараа гүйлгэж үзээрэй
+            </div>
+            <div class="map-viewport">
+              <div class="map-zoom">
+                <div class="map-board">
+                  <div class="map-title">AUREVAYNE · ROYAL CITY</div>
+
+                  <div class="map-compass">
+                    N
+                    <span>✥</span>
+                  </div>
+
+                  <!-- Ногоон бүс -->
+                  <div class="map-forest forest-west"></div>
+                  <div class="map-forest forest-east"></div>
+                  <div class="map-forest forest-south"></div>
+
+                  <!-- Гол -->
+                  <div class="map-river"></div>
+                  <div class="river-label">THE SILVER RIVER</div>
+
+                  <!-- Гол замууд -->
+                  <div class="map-road road-main-ns"></div>
+                  <div class="map-road road-main-ew"></div>
+                  <div class="map-road road-northwest"></div>
+                  <div class="map-road road-northeast"></div>
+                  <div class="map-road road-southwest"></div>
+                  <div class="map-road road-southeast"></div>
+
+                  <!-- Хойд хэсэг -->
+
+                  <div
+                    class="map-building map-palace"
+                    data-place="palace"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <img
+                      class="building-photo"
+                      src="images/cards/aurevayne/palace.jpg"
+                      alt="Royal Palace"
+                      loading="lazy"
+                    />
+                    <span class="building-icon">♛</span>
+                    <h3>ROYAL PALACE</h3>
+                    <p>Хааны ордон</p>
+                  </div>
+
+                  <div
+                    class="map-building map-garden"
+                    data-place="garden"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <img
+                      class="building-photo"
+                      src="images/cards/aurevayne/garden.jpg"
+                      alt="Gardenial"
+                      loading="lazy"
+                    />
+                    <span class="building-icon">❀</span>
+                    <h3>GARDENIAL</h3>
+                    <p>Цэцгийн хүрээлэн</p>
+                  </div>
+
+                  <div
+                    class="map-building map-theatre"
+                    data-place="theatre"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <img
+                      class="building-photo"
+                      src="images/cards/aurevayne/theatre.jpg"
+                      alt="Royal Theatre"
+                      loading="lazy"
+                    />
+                    <span class="building-icon">♬</span>
+                    <h3>ROYAL THEATRE</h3>
+                    <p>Хааны театр</p>
+                  </div>
+
+                  <div
+                    class="map-building map-museum"
+                    data-place="museum"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <img
+                      class="building-photo"
+                      src="images/cards/aurevayne/museum.jpg"
+                      alt="Royal Museum"
+                      loading="lazy"
+                    />
+                    <span class="building-icon">🏛</span>
+                    <h3>ROYAL MUSEUM</h3>
+                    <p>Хааны музей</p>
+                  </div>
+
+                  <!-- Голын гүүр -->
+                  <div class="map-bridge"></div>
+                  <div class="bridge-label">ROYAL BRIDGE</div>
+
+                  <!-- Өмнөд худалдаа, үйлдвэрлэлийн хэсэг -->
+
+                  <!-- THE GRAND ELYSIAN COMPLEX -->
+                  <div
+                    class="map-building map-elysian"
+                    data-place="elysian"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <span class="building-icon">✧</span>
+
+                    <h3>THE GRAND ELYSIAN COMPLEX</h3>
+
+                    <p>Их Элизиений цогцолбор</p>
+                  </div>
+                  <!-- Овгуудын гудамж -->
+                  <!-- CENTRAL POST OFFICE -->
+                  <div
+                    class="map-building map-post"
+                    data-place="post"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <img
+                      class="building-photo"
+                      src="images/cards/aurevayne/post-office.jpg"
+                      alt="Royal Post Office"
+                      loading="lazy"
+                    />
+
+                    <span class="building-icon">✉</span>
+
+                    <h3>ROYAL POST OFFICE</h3>
+
+                    <p>Төв шуудан</p>
+                  </div>
+
+                  <div class="clan-street">
+                    <h3>THE NOBLE CLAN DISTRICT</h3>
+
+                    <!-- Гудамжны хойд талын байшингууд -->
+                    <div class="clan-side top">
+                      <div class="clan-house">Овог 01</div>
+                      <div class="clan-house">Овог 02</div>
+                      <div class="clan-house">Овог 03</div>
+                    </div>
+
+                    <!-- Байшингуудын дундах зам -->
+                    <div class="clan-road"></div>
+
+                    <!-- Гудамжны өмнөд талын байшингууд -->
+                    <div class="clan-side bottom">
+                      <div class="clan-house">Овог 04</div>
+                      <div class="clan-house">Овог 05</div>
+                      <div class="clan-house">Овог 06</div>
+                    </div>
+                  </div>
+
+                  <!-- Хотын өмнөд зах -->
+                  <div
+                    class="map-building map-hospital"
+                    data-place="hospital"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <img
+                      class="building-photo"
+                      src="images/cards/aurevayne/hospital.jpg"
+                      alt="Saint Elora Hospital"
+                      loading="lazy"
+                    />
+                    <span class="building-icon">✚</span>
+                    <h3>SAINT ELORA HOSPITAL</h3>
+                    <p>Гэгээн Элора эмнэлэг</p>
+                  </div>
+
+                  <div
+                    class="map-building map-station"
+                    data-place="station"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <img
+                      class="building-photo"
+                      src="images/cards/aurevayne/station.jpg"
+                      alt="Imperial Railway"
+                      loading="lazy"
+                    />
+                    <span class="building-icon">⚑</span>
+                    <h3>IMPERIAL RAILWAY</h3>
+                    <p>Төв галт тэрэгний буудал</p>
+                  </div>
+
+                  <div class="map-scale">0 ━━━━━ 500 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <!-- EMBLEM -->
+        <div class="district-modal" id="districtModal" aria-hidden="true">
+          <div
+            class="district-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="districtTitle"
+          >
+            <button
+              class="district-close"
+              id="districtClose"
+              aria-label="Close"
+            ></button>
 
-        <div class="map-scroll">
-          <div class="map-mobile-hint">
-            Газрын зургийг хуруугаараа гүйлгэж үзээрэй
-          </div>
-          <div class="map-viewport">
-            <div class="map-zoom">
-              <div class="map-board">
-                <div class="map-title">AUREVAYNE · ROYAL CITY</div>
+            <div class="district-image">
+              <img id="districtImage" src="" alt="" />
+              <span id="districtCategory"></span>
+            </div>
 
-                <div class="map-compass">
-                  N
-                  <span>✥</span>
-                </div>
-
-                <!-- Ногоон бүс -->
-                <div class="map-forest forest-west"></div>
-                <div class="map-forest forest-east"></div>
-                <div class="map-forest forest-south"></div>
-
-                <!-- Гол -->
-                <div class="map-river"></div>
-                <div class="river-label">THE SILVER RIVER</div>
-
-                <!-- Гол замууд -->
-                <div class="map-road road-main-ns"></div>
-                <div class="map-road road-main-ew"></div>
-                <div class="map-road road-northwest"></div>
-                <div class="map-road road-northeast"></div>
-                <div class="map-road road-southwest"></div>
-                <div class="map-road road-southeast"></div>
-
-                <!-- Хойд хэсэг -->
-
-                <div class="map-building map-palace">
-                  <img
-                    class="building-photo"
-                    src="images/cards/aurevayne/palace.jpg"
-                    alt="Royal Palace"
-                    loading="lazy"
-                  />
-                  <span class="building-icon">♛</span>
-                  <h3>ROYAL PALACE</h3>
-                  <p>Хааны ордон</p>
-                </div>
-
-                <div class="map-building map-garden">
-                  <img
-                    class="building-photo"
-                    src="images/cards/aurevayne/garden.jpg"
-                    alt="Gardenial"
-                    loading="lazy"
-                  />
-                  <span class="building-icon">❀</span>
-                  <h3>GARDENIAL</h3>
-                  <p>Цэцгийн хүрээлэн</p>
-                </div>
-
-                <div class="map-building map-theatre">
-                  <img
-                    class="building-photo"
-                    src="images/cards/aurevayne/theatre.jpg"
-                    alt="Royal Theatre"
-                    loading="lazy"
-                  />
-                  <span class="building-icon">♬</span>
-                  <h3>ROYAL THEATRE</h3>
-                  <p>Хааны театр</p>
-                </div>
-
-                <div class="map-building map-museum">
-                  <img
-                    class="building-photo"
-                    src="images/cards/aurevayne/museum.jpg"
-                    alt="Royal Museum"
-                    loading="lazy"
-                  />
-                  <span class="building-icon">🏛</span>
-                  <h3>ROYAL MUSEUM</h3>
-                  <p>Хааны музей</p>
-                </div>
-
-                <!-- Голын гүүр -->
-                <div class="map-bridge"></div>
-                <div class="bridge-label">ROYAL BRIDGE</div>
-
-                <!-- Өмнөд худалдаа, үйлдвэрлэлийн хэсэг -->
-
-                <!-- THE GRAND ELYSIAN COMPLEX -->
-                <div class="map-building map-elysian">
-                  <span class="building-icon">✧</span>
-
-                  <h3>THE GRAND ELYSIAN COMPLEX</h3>
-
-                  <p>Их Элизиений цогцолбор</p>
-                </div>
-                <!-- Овгуудын гудамж -->
-                <!-- CENTRAL POST OFFICE -->
-                <div class="map-building map-post">
-                  <img
-                    class="building-photo"
-                    src="images/cards/aurevayne/post-office.jpg"
-                    alt="Royal Post Office"
-                    loading="lazy"
-                  />
-
-                  <span class="building-icon">✉</span>
-
-                  <h3>ROYAL POST OFFICE</h3>
-
-                  <p>Төв шуудан</p>
-                </div>
-
-                <div class="clan-street">
-                  <h3>THE NOBLE CLAN DISTRICT</h3>
-
-                  <!-- Гудамжны хойд талын байшингууд -->
-                  <div class="clan-side top">
-                    <div class="clan-house">Овог 01</div>
-                    <div class="clan-house">Овог 02</div>
-                    <div class="clan-house">Овог 03</div>
-                  </div>
-
-                  <!-- Байшингуудын дундах зам -->
-                  <div class="clan-road"></div>
-
-                  <!-- Гудамжны өмнөд талын байшингууд -->
-                  <div class="clan-side bottom">
-                    <div class="clan-house">Овог 04</div>
-                    <div class="clan-house">Овог 05</div>
-                    <div class="clan-house">Овог 06</div>
-                  </div>
-                </div>
-
-                <!-- Хотын өмнөд зах -->
-                <div class="map-building map-hospital">
-                  <img
-                    class="building-photo"
-                    src="images/cards/aurevayne/hospital.jpg"
-                    alt="Saint Elora Hospital"
-                    loading="lazy"
-                  />
-                  <span class="building-icon">✚</span>
-                  <h3>SAINT ELORA HOSPITAL</h3>
-                  <p>Гэгээн Элора эмнэлэг</p>
-                </div>
-
-                <div class="map-building map-station">
-                  <img
-                    class="building-photo"
-                    src="images/cards/aurevayne/station.jpg"
-                    alt="Imperial Railway"
-                    loading="lazy"
-                  />
-                  <span class="building-icon">⚑</span>
-                  <h3>IMPERIAL RAILWAY</h3>
-                  <p>Төв галт тэрэгний буудал</p>
-                </div>
-
-                <div class="map-scale">0 ━━━━━ 500 m</div>
-              </div>
+            <div class="district-content">
+              <span class="district-overline">AUREVAYNE · ROYAL DISTRICT</span>
+              <h2 id="districtTitle"></h2>
+              <p id="districtDescription"></p>
+              <div class="district-divider"></div>
+              <span class="district-signature">
+                REGNUM EVERELLIS DE VALMONT
+              </span>
             </div>
           </div>
         </div>
 
-        <section>
-          <div class="section-label">VII · CITY EMBLEM</div>
-          <h2>VII. ХОТЫН БЭЛГЭДЭЛ</h2>
-
-          <div class="symbol-box">
-            <div class="symbol">❀</div>
-
-            <h3>THE MATERNAL ROSE</h3>
-
-            <div class="line"></div>
-
-            <p>“УДАМ УГСААНААС ӨВ, ЭХИЙН ӨВӨӨС ИРЭЭДҮЙ.”</p>
-
-            <p><b>Тэмдэг:</b> Алтан титэмт сарнай.</p>
-
-            <p>
-              <b>Бэлгэдэл:</b> Эхийн хайр, хүч чадал, удам угсаа, үе дамжсан өв
-              уламжлал.
-            </p>
+        <!-- VII · THE MATERNAL ROSE -->
+        <section class="royal-emblem-section" data-city-page="emblem">
+          <div class="emblem-heading">
+            <span>THE ROYAL IDENTITY</span>
+            <div class="values-ornament">✧ ━━━━━ ♛ ━━━━━ ✧</div>
+            <h2>VII. THE MATERNAL ROSE</h2>
+            <p>THE OFFICIAL EMBLEM OF AUREVAYNE</p>
           </div>
-        </section>
 
-        <a href="map.html" class="back">← ГАЗРЫН ЗУРАГ РУУ БУЦАХ</a>
+          <div class="royal-emblem">
+            <div class="emblem-frame">
+              <div class="emblem-crown">♛</div>
+
+              <div class="emblem-shield">
+                <div class="shield-decoration">✧</div>
+                <div class="shield-rose">❀</div>
+                <div class="shield-bottom">A</div>
+              </div>
+
+              <div class="emblem-ribbon">MATERNAL ROSE</div>
+
+              <div class="emblem-stars">✦　✧　✦</div>
+            </div>
+
+            <div class="emblem-description">
+              <span class="emblem-kicker">THE SYMBOL OF A LEGACY</span>
+
+              <h3>THE MATERNAL ROSE</h3>
+
+              <div class="emblem-divider"></div>
+
+              <p class="emblem-quote">
+                “УДАМ УГСААНААС ӨВ, ЭХИЙН ӨВӨӨС ИРЭЭДҮЙ.”
+              </p>
+
+              <p>
+                Алтан титэмт сарнай нь Ауревэйн хотын эхийн эрхт ёс, гэр бүлийн
+                нэгдэл, үе дамжсан өв уламжлалыг бэлгэдэнэ.
+              </p>
+
+              <div class="emblem-details">
+                <div>
+                  <span>SYMBOL</span>
+                  <strong>Алтан титэмт сарнай</strong>
+                </div>
+
+                <div>
+                  <span>MEANING</span>
+                  <strong>Эхийн өв, хүч чадал</strong>
+                </div>
+
+                <div>
+                  <span>IDENTITY</span>
+                  <strong>THE MATRIARCHAL CITY</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="map.html" class="back">← ГАЗРЫН ЗУРАГ РУУ БУЦАХ</a>
+        </section>
       </div>
     </main>
 
@@ -1948,6 +4296,221 @@
 
         fitMap();
       }
+
+      const districtData = {
+        palace: {
+          title: "The Royal Palace",
+          category: "ROYAL RESIDENCE",
+          image: "images/cards/aurevayne/palace.jpg",
+          description:
+            "Ауревэйний хааны ордон бол хотын эрх мэдэл, уламжлал, язгууртны соёлын төв юм. Энд хааны гэр бүл болон төрийн ёслолын чухал үйл ажиллагаанууд зохион байгуулагддаг.",
+        },
+
+        garden: {
+          title: "The Royal Garden",
+          category: "ROYAL GARDEN",
+          image: "images/cards/aurevayne/garden.jpg",
+          description:
+            "Хааны цэцэрлэг нь цэцэгс, усан оргилуур, нууцлаг жимээр хүрээлэгдсэн амгалан орон зай юм. Энэ газар хотын гоо зүй, байгальтайгаа зохицон амьдрах уламжлалыг илэрхийлнэ.",
+        },
+
+        theatre: {
+          title: "The Grand Theatre",
+          category: "ARTS & CULTURE",
+          image: "images/cards/aurevayne/theatre.jpg",
+          description:
+            "Хотын урлаг, хөгжим, жүжиг, бүжгийн соёлын гол төв. Энд язгууртны хүлээн авалт болон соёлын томоохон арга хэмжээнүүд болдог.",
+        },
+
+        museum: {
+          title: "The Royal Museum",
+          category: "HISTORY & HERITAGE",
+          image: "images/cards/aurevayne/museum.jpg",
+          description:
+            "Ауревэйний түүх, хаадын өв, гэр бүлийн уламжлал, үнэт дурсгалуудыг хадгалдаг музей.",
+        },
+
+        elysian: {
+          title: "The Elysian Complex",
+          category: "NOBLE DISTRICT",
+          image: "images/cards/aurevayne/palace.jpg",
+          description:
+            "Элит оршин суугчид, язгууртны нийгэмлэг, хааны ордонтой холбоотой байгууллагууд байрладаг онцгой цогцолбор.",
+        },
+
+        post: {
+          title: "The Royal Post",
+          category: "PUBLIC SERVICE",
+          image: "images/cards/aurevayne/post-office.jpg",
+          description:
+            "Хотын оршин суугчдын захидал, бичиг баримт, албан ёсны мэдээ харилцааг хариуцдаг шуудангийн төв.",
+        },
+
+        hospital: {
+          title: "Royal Hospital",
+          category: "HEALTHCARE",
+          image: "images/cards/aurevayne/hospital.jpg",
+          description:
+            "Ауревэйний иргэдийн эрүүл мэнд, эмчилгээ, асаргааны үйлчилгээг хариуцдаг хотын эмнэлэг.",
+        },
+
+        station: {
+          title: "The Royal Station",
+          category: "TRANSPORTATION",
+          image: "images/cards/aurevayne/station.jpg",
+          description:
+            "Хот хоорондын зорчих хөдөлгөөн болон худалдаа, тээврийн холбоог хангадаг гол өртөө.",
+        },
+      };
+
+      const districtModal = document.getElementById("districtModal");
+      const districtClose = document.getElementById("districtClose");
+      const districtImage = document.getElementById("districtImage");
+      const districtTitle = document.getElementById("districtTitle");
+      const districtCategory = document.getElementById("districtCategory");
+      const districtDescription = document.getElementById(
+        "districtDescription",
+      );
+
+      let lastDistrictTrigger = null;
+
+      function openDistrict(place, trigger) {
+        const data = districtData[place];
+
+        if (!data || !districtModal) return;
+
+        lastDistrictTrigger = trigger;
+
+        districtTitle.textContent = data.title;
+        districtCategory.textContent = data.category;
+        districtDescription.textContent = data.description;
+        districtImage.src = data.image;
+        districtImage.alt = data.title;
+
+        districtModal.classList.add("is-open");
+        districtModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        districtClose.focus();
+      }
+
+      function closeDistrict() {
+        if (!districtModal) return;
+
+        districtModal.classList.remove("is-open");
+        districtModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+
+        if (lastDistrictTrigger) {
+          lastDistrictTrigger.focus();
+        }
+      }
+
+      document
+        .querySelectorAll(".map-building[data-place]")
+        .forEach((building) => {
+          building.addEventListener("click", () => {
+            openDistrict(building.dataset.place, building);
+          });
+
+          building.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openDistrict(building.dataset.place, building);
+            }
+          });
+        });
+
+      districtClose?.addEventListener("click", closeDistrict);
+
+      districtModal?.addEventListener("click", (event) => {
+        if (event.target === districtModal) {
+          closeDistrict();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          districtModal?.classList.contains("is-open")
+        ) {
+          closeDistrict();
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const pages = document.querySelectorAll("[data-city-page]");
+        const navItems = document.querySelectorAll(".city-nav-item");
+
+        if (!pages.length || !navItems.length) {
+          console.error("City page navigation: sections or buttons not found.");
+          return;
+        }
+
+        pages.forEach((page) => {
+          const isActive = page.dataset.cityPage === pageName;
+
+          page.classList.toggle("city-page-active", isActive);
+          page.classList.toggle("city-page-hidden", !isActive);
+        });
+
+        function showCityPage(pageName) {
+          const targetPage = document.querySelector(
+            `[data-city-page="${pageName}"]`,
+          );
+
+          if (!targetPage) {
+            console.error("City page not found:", pageName);
+            return;
+          }
+
+          pages.forEach((page) => {
+            page.classList.toggle(
+              "city-page-active",
+              page.dataset.cityPage === pageName,
+            );
+          });
+
+          navItems.forEach((button) => {
+            const isActive = button.dataset.target === pageName;
+
+            button.classList.toggle("active", isActive);
+            button.setAttribute("aria-current", isActive ? "page" : "false");
+          });
+
+          window.scrollTo({
+            top: 0,
+            behavior: "instant",
+          });
+
+          history.replaceState(null, "", `#${pageName}`);
+        }
+
+        navItems.forEach((button) => {
+          button.addEventListener("click", () => {
+            showCityPage(button.dataset.target);
+          });
+        });
+
+        const initialPage = location.hash.replace("#", "");
+        const validInitialPage = [...pages].some(
+          (page) => page.dataset.cityPage === initialPage,
+        );
+
+        showCityPage(validInitialPage ? initialPage : "overview");
+      });
+      document
+        .querySelectorAll(".hero-button[data-target]")
+        .forEach((button) => {
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            const target = button.dataset.target;
+            document
+              .querySelector(`.city-nav-item[data-target="${target}"]`)
+              ?.click();
+          });
+        });
     </script>
   </body>
 </html>
